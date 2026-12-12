@@ -10,6 +10,12 @@ import {
   submitLead,
   submitAppointment,
 } from "@/lib/data";
+import {
+  CENTRAL_EMAIL,
+  CENTRAL_PHONE,
+  CENTRAL_PHONE_LABEL,
+  centralWhatsAppUrl,
+} from "@/lib/contact";
 import { formatMAD } from "@/lib/utils";
 import { ListingDescription } from "@/components/biens/ListingDescription";
 import { motion } from "framer-motion";
@@ -587,15 +593,15 @@ export default function BienPage() {
                       {/* Boutons contact */}
                       <div className="space-y-2">
                         <a
-                          href={`tel:${agentData.telephone || "+212653535156"}`}
+                          href={`tel:${CENTRAL_PHONE}`}
                           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors shadow-sm shadow-black/5"
                         >
                           <Phone size={16} />
-                          {agentData.telephone || "+212 6 53 53 51 56"}
+                          {CENTRAL_PHONE_LABEL}
                         </a>
                         <div className="grid grid-cols-2 gap-2">
                           <a
-                            href={`https://wa.me/${(agentData.telephone || "212653535156").replace(/\D/g, "")}?text=${whatsappMessage}`}
+                            href={centralWhatsAppUrl(whatsappMessage)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border-2 border-foreground/80 text-foreground font-semibold text-xs hover:bg-foreground hover:text-background transition-colors"
@@ -605,41 +611,25 @@ export default function BienPage() {
                             </svg>
                             WhatsApp
                           </a>
-                          {agentData.email ? (
-                            <a
-                              href={`mailto:${agentData.email}`}
-                              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-border text-foreground/70 font-semibold text-xs hover:border-primary hover:text-primary transition-colors"
-                            >
-                              <Mail size={14} />
-                              Email
-                            </a>
-                          ) : (
-                            <button
-                              onClick={() => {
-                                setRdvOpen(true);
-                                setRdvSuccess(false);
-                                setRdvError("");
-                              }}
-                              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-primary/40 bg-primary/5 text-primary font-semibold text-xs hover:bg-primary hover:text-white transition-colors"
-                            >
-                              <Calendar size={14} />
-                              RDV
-                            </button>
-                          )}
-                        </div>
-                        {agentData.email && (
-                          <button
-                            onClick={() => {
-                              setRdvOpen(true);
-                              setRdvSuccess(false);
-                              setRdvError("");
-                            }}
-                            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-primary/40 bg-primary/5 text-primary font-semibold text-sm hover:bg-primary hover:text-white transition-colors"
+                          <a
+                            href={`mailto:${CENTRAL_EMAIL}`}
+                            className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-border text-foreground/70 font-semibold text-xs hover:border-primary hover:text-primary transition-colors"
                           >
-                            <Calendar size={15} />
-                            Prendre rendez-vous
-                          </button>
-                        )}
+                            <Mail size={14} />
+                            Email
+                          </a>
+                        </div>
+                        <button
+                          onClick={() => {
+                            setRdvOpen(true);
+                            setRdvSuccess(false);
+                            setRdvError("");
+                          }}
+                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-primary/40 bg-primary/5 text-primary font-semibold text-sm hover:bg-primary hover:text-white transition-colors"
+                        >
+                          <Calendar size={15} />
+                          Prendre rendez-vous
+                        </button>
                       </div>
 
                       {/* Lien profil */}
