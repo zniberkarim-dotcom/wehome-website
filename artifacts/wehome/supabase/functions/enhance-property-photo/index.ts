@@ -25,6 +25,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const STORAGE_BUCKET = Deno.env.get("ENHANCED_PHOTOS_BUCKET") ?? "agent-properties";
 const OPENAI_MODEL = "gpt-image-1";
+const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 
 const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
@@ -61,9 +62,19 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+/** True only for a signed-in user. The public key passes the gateway's JWT
+ *  check but carries no user, so it is refused here. */
+async function isSignedIn(req: Request): Promise<boolean> {
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!token) return false;
+  const { data, error } = await createClient(SUPABASE_URL, SUPABASE_ANON_KEY).auth.getUser(token);
+  return !error && !!data.user;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!(await isSignedIn(req))) return json({ error: "Unauthorized" }, 401);
 
   if (!OPENAI_API_KEY) {
     return json({ error: "OPENAI_API_KEY not configured on server" }, 500);

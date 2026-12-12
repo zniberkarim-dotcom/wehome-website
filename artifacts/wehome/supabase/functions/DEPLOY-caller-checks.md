@@ -1,13 +1,14 @@
 # Caller checks on `generate-property-description` and `notify-lead`
 
 `generate-property-description` accepts a signed-in user only. `notify-lead`
-accepts the `x-webhook-secret` header only. Merging changes nothing in
+accepts the `x-webhook-secret` header only.
+`enhance-property-photo` is not deployed; it accepts a signed-in user only. Merging changes nothing in
 production: the functions must be deployed.
 
 ## Deploy
 
-1. Set the secret `NOTIFY_LEAD_SECRET` (Supabase dashboard → Edge Functions →
-   Secrets) to a long random value. Do not commit it.
+1. Apply the CRM migration `notify_lead_secret`: it creates the secret in the
+   database vault. Never copy the value out.
 2. Deploy both functions, keeping JWT verification on:
 
        supabase functions deploy generate-property-description
