@@ -5,7 +5,13 @@ import { Phone, Mail, Loader2, Building2, ArrowLeft, ExternalLink } from "lucide
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { fetchAgentBySlug, fetchAgentProperties, mapSupabaseProperty } from "@/lib/data";
+import { fetchAgentBySlug, fetchAgentListings } from "@/lib/data";
+import {
+  CENTRAL_EMAIL,
+  CENTRAL_PHONE,
+  CENTRAL_PHONE_LABEL,
+  centralWhatsAppUrl,
+} from "@/lib/contact";
 import { PropertyCard } from "@/components/home/PropertyCard";
 
 export default function AgentProfilePage() {
@@ -18,19 +24,16 @@ export default function AgentProfilePage() {
     enabled: !!params.slug,
   });
 
-  const { data: agentProps = [], isLoading: propsLoading } = useQuery({
-    queryKey: ["agent-properties", agent?.id],
-    queryFn: () => fetchAgentProperties(agent!.id),
+  const { data: properties = [], isLoading: propsLoading } = useQuery({
+    queryKey: ["agent-listings", agent?.id],
+    queryFn: () => fetchAgentListings(agent!.id),
     enabled: !!agent?.id,
   });
 
-  // Map to Property shape for PropertyCard — filter only active ones
-  const properties = agentProps
-    .filter((p) => p.actif !== false)
-    .map((p, i) => mapSupabaseProperty(p as any, i));
-
-  const whatsappUrl = agent?.telephone
-    ? `https://wa.me/${agent.telephone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Bonjour ${agent.prenom}, je vous contacte via WeHome.`)}`
+  const whatsappUrl = agent
+    ? centralWhatsAppUrl(
+        encodeURIComponent(`Bonjour, je souhaite contacter ${agent.prenom} via WeHome.`)
+      )
     : null;
 
   if (agentLoading) {
@@ -127,15 +130,13 @@ export default function AgentProfilePage() {
                   </p>
                 )}
                 <div className="flex flex-wrap gap-3 mt-5">
-                  {agent.telephone && (
-                    <a
-                      href={`tel:${agent.telephone}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition-colors"
-                    >
-                      <Phone size={16} />
-                      {agent.telephone}
-                    </a>
-                  )}
+                  <a
+                    href={`tel:${CENTRAL_PHONE}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition-colors"
+                  >
+                    <Phone size={16} />
+                    {CENTRAL_PHONE_LABEL}
+                  </a>
                   {whatsappUrl && (
                     <a
                       href={whatsappUrl}
@@ -147,7 +148,7 @@ export default function AgentProfilePage() {
                     </a>
                   )}
                   <a
-                    href={`mailto:${agent.email}`}
+                    href={`mailto:${CENTRAL_EMAIL}`}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-foreground/70 font-semibold text-sm hover:bg-secondary transition-colors"
                   >
                     <Mail size={16} />

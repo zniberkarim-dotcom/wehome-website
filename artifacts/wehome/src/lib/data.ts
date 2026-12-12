@@ -780,6 +780,22 @@ export interface Agent {
   listings_limit?: number;
 }
 
+/** What a visitor may know about an agent: no contact details, role or plan. */
+export type PublicAgent = Pick<
+  Agent,
+  | "id"
+  | "slug"
+  | "prenom"
+  | "nom"
+  | "photo_url"
+  | "bio"
+  | "specialites"
+  | "ville"
+  | "nom_agence"
+  | "logo_agence_url"
+  | "created_at"
+>;
+
 export interface AgentProperty {
   id: string;
   titre?: string; // → titre column (custom listing title)
@@ -807,26 +823,40 @@ export interface AgentProperty {
 
 // ── Agent CRUD ────────────────────────────────────────────────────────────────
 
-export async function fetchAgents(): Promise<Agent[]> {
+export async function fetchAgents(): Promise<PublicAgent[]> {
+  // The view already keeps active agents only.
   const { data, error } = await supabase
-    .from("agents")
+    .from("agents_public")
     .select("*")
-    .eq("actif", true)
     .order("created_at", { ascending: false });
   if (error) throw error;
-  return (data ?? []) as Agent[];
+  return (data ?? []) as PublicAgent[];
 }
 
-export async function fetchAgentBySlug(slug: string): Promise<Agent | null> {
-  const { data, error } = await supabase.from("agents").select("*").eq("slug", slug).single();
+export async function fetchAgentBySlug(slug: string): Promise<PublicAgent | null> {
+  const { data, error } = await supabase
+    .from("agents_public")
+    .select("*")
+    .eq("slug", slug)
+    .single();
   if (error) return null;
-  return data as Agent;
+  return data as PublicAgent;
 }
 
-export async function fetchAgentById(agentId: string): Promise<Agent | null> {
-  const { data, error } = await supabase.from("agents").select("*").eq("id", agentId).single();
+export async function fetchAgentById(agentId: string): Promise<PublicAgent | null> {
+  const { data, error } = await supabase
+    .from("agents_public")
+    .select("*")
+    .eq("id", agentId)
+    .single();
   if (error) return null;
-  return data as Agent;
+  return data as PublicAgent;
+}
+
+/** An agent's published listings, for their public profile page. */
+export async function fetchAgentListings(agentId: string): Promise<Property[]> {
+  const dtos = await apiFetchProperties({ agentId });
+  return dtos.map((p, i) => mapApiProperty(p, i));
 }
 
 export async function fetchMyAgent(userId: string): Promise<Agent | null> {
