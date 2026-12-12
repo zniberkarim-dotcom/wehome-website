@@ -16,6 +16,10 @@
 //      shipping a new frontend build
 //   3. Easy to extend with DeepL translation later (Phase 2)
 
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const ANTHROPIC_MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-haiku-4-5-20251001";
 
@@ -47,6 +51,15 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+/** True only for a signed-in user. The public key passes the gateway's JWT
+ *  check but carries no user, so it is refused here. */
+async function isSignedIn(req: Request): Promise<boolean> {
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!token) return false;
+  const { data, error } = await createClient(SUPABASE_URL, SUPABASE_ANON_KEY).auth.getUser(token);
+  return !error && !!data.user;
+}
+
 Deno.serve(async (req) => {
   // Preflight
   if (req.method === "OPTIONS") {
@@ -55,6 +68,10 @@ Deno.serve(async (req) => {
 
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
+  }
+
+  if (!(await isSignedIn(req))) {
+    return json({ error: "Unauthorized" }, 401);
   }
 
   if (!ANTHROPIC_API_KEY) {

@@ -7,7 +7,12 @@
 // Deploy:
 //   supabase functions deploy notify-lead
 //
+// Callers must send the header `x-webhook-secret`, equal to NOTIFY_LEAD_SECRET.
+// Without the secret configured, every call is refused. The webhook therefore
+// needs two headers: Authorization (for the gateway) and x-webhook-secret.
+//
 // Env vars required (set in Supabase dashboard → Edge Functions → Secrets):
+//   NOTIFY_LEAD_SECRET          — long random string shared with the webhook
 //   SUPABASE_URL                — auto-injected
 //   SUPABASE_SERVICE_ROLE_KEY   — auto-injected
 //   WHATSAPP_API_TOKEN          — your WhatsApp Cloud API / Whapi / Twilio token
@@ -23,6 +28,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const NOTIFY_LEAD_SECRET = Deno.env.get("NOTIFY_LEAD_SECRET") ?? "";
 const WHATSAPP_API_TOKEN = Deno.env.get("WHATSAPP_API_TOKEN") ?? "";
 const WHATSAPP_PHONE_NUMBER_ID = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID") ?? "";
 const WHATSAPP_FALLBACK_NUMBER = Deno.env.get("WHATSAPP_FALLBACK_NUMBER") ?? "+212653535156";
@@ -49,7 +55,22 @@ interface WebhookPayload {
   record: LeadRecord;
 }
 
+/** Compares digests so that the time taken says nothing about the secret. */
+async function hasWebhookSecret(req: Request): Promise<boolean> {
+  if (!NOTIFY_LEAD_SECRET) return false;
+  const digest = async (s: string) =>
+    new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  const [a, b] = await Promise.all([
+    digest(req.headers.get("x-webhook-secret") ?? ""),
+    digest(NOTIFY_LEAD_SECRET),
+  ]);
+  return a.reduce((diff, byte, i) => diff | (byte ^ b[i]), 0) === 0;
+}
+
 Deno.serve(async (req) => {
+  if (!(await hasWebhookSecret(req))) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
+  }
   try {
     const payload = (await req.json()) as WebhookPayload;
     if (payload.type !== "INSERT" || payload.table !== "leads") {
