@@ -59,7 +59,7 @@ function Overline({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="text-xs font-bold tracking-[0.2em] uppercase mb-4"
-      style={{ color: "var(--primary, #5C1428)" }}
+      style={{ color: "hsl(var(--primary))" }}
     >
       {children}
     </p>
@@ -187,7 +187,7 @@ export default function AProposPage() {
               {/* Burgundy vertical line */}
               <div
                 className="w-[2px] rounded-full shrink-0 self-stretch"
-                style={{ background: "var(--primary, #5C1428)", minHeight: "100%" }}
+                style={{ background: "hsl(var(--primary))", minHeight: "100%" }}
               />
 
               {/* Manifesto text */}
@@ -213,7 +213,7 @@ export default function AProposPage() {
 
                 <p className="text-foreground/75">{t("about.manifesto_p3")}</p>
 
-                <p className="font-semibold" style={{ color: "var(--primary, #5C1428)" }}>
+                <p className="font-semibold" style={{ color: "hsl(var(--primary))" }}>
                   {t("about.manifesto_p4")}
                 </p>
 
@@ -227,7 +227,7 @@ export default function AProposPage() {
 
                 <p className="font-medium text-foreground/90">
                   {t("about.manifesto_p6_part1")}{" "}
-                  <span style={{ color: "var(--primary, #5C1428)" }}>
+                  <span style={{ color: "hsl(var(--primary))" }}>
                     {t("about.manifesto_p6_part2")}
                   </span>{" "}
                   {t("about.manifesto_p6_part3")}
@@ -317,7 +317,7 @@ export default function AProposPage() {
               </p>
               <div
                 className="mt-8 h-0.5 w-16 rounded-full"
-                style={{ background: "var(--primary, #5C1428)" }}
+                style={{ background: "hsl(var(--primary))" }}
               />
             </FadeIn>
           </div>
@@ -366,7 +366,7 @@ export default function AProposPage() {
                     className="w-14 h-14 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300"
                     style={{ background: "rgba(139,26,46,0.07)" }}
                   >
-                    <Icon size={24} style={{ color: "var(--primary, #5C1428)" }} />
+                    <Icon size={24} style={{ color: "hsl(var(--primary))" }} />
                   </div>
                   <h3 className="font-display font-bold text-foreground text-xl mb-5">{title}</h3>
                   <p className="text-muted-foreground leading-[1.8] text-sm flex-grow">{body}</p>
@@ -427,12 +427,12 @@ export default function AProposPage() {
                     className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6"
                     style={{ background: "rgba(139,26,46,0.08)" }}
                   >
-                    <Icon size={22} style={{ color: "var(--primary, #5C1428)" }} />
+                    <Icon size={22} style={{ color: "hsl(var(--primary))" }} />
                   </div>
                   <div className="mb-6">
                     <span
                       className="font-display font-bold text-2xl"
-                      style={{ color: "var(--primary, #5C1428)" }}
+                      style={{ color: "hsl(var(--primary))" }}
                     >
                       {brand}
                     </span>
@@ -445,7 +445,7 @@ export default function AProposPage() {
                     <Link
                       href={cta.href}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
-                      style={{ color: "var(--primary, #5C1428)" }}
+                      style={{ color: "hsl(var(--primary))" }}
                     >
                       {cta.label} →
                     </Link>
@@ -546,7 +546,7 @@ export default function AProposPage() {
                 href="/contact"
                 className="px-9 py-4 rounded-2xl font-bold text-base text-white shadow-xl hover:-translate-y-1 hover:shadow-sm transition-all duration-300"
                 style={{
-                  background: "var(--primary, #5C1428)",
+                  background: "hsl(var(--primary))",
                   boxShadow: "0 8px 32px rgba(139,26,46,0.45)",
                 }}
               >

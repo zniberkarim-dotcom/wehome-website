@@ -53,7 +53,7 @@ function Overline({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="text-xs font-bold tracking-[0.2em] uppercase mb-4"
-      style={{ color: "var(--primary, #5C1428)" }}
+      style={{ color: "hsl(var(--primary))" }}
     >
       {children}
     </p>
@@ -213,7 +213,7 @@ export default function PartenairesPage() {
             onClick={scrollToForm}
             className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
             style={{
-              background: "var(--primary, #5C1428)",
+              background: "hsl(var(--primary))",
               boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
             }}
           >
@@ -267,7 +267,7 @@ export default function PartenairesPage() {
                     className="w-12 h-12 rounded-2xl flex items-center justify-center"
                     style={{ background: "rgba(139,26,46,0.08)" }}
                   >
-                    <Icon size={22} style={{ color: "var(--primary, #5C1428)" }} />
+                    <Icon size={22} style={{ color: "hsl(var(--primary))" }} />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-foreground text-xl mb-3">{title}</h3>
@@ -314,7 +314,7 @@ export default function PartenairesPage() {
                       animate={{ scale: 1 }}
                       transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
                     >
-                      <CheckCircle2 size={34} style={{ color: "var(--primary, #5C1428)" }} />
+                      <CheckCircle2 size={34} style={{ color: "hsl(var(--primary))" }} />
                     </motion.div>
                   </div>
                   <h3 className="font-display font-bold text-foreground text-2xl mb-3">
@@ -341,7 +341,7 @@ export default function PartenairesPage() {
                   {/* Nom */}
                   <div>
                     <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                      {t("partenaires.f_name")} <span style={{ color: "var(--primary)" }}>*</span>
+                      {t("partenaires.f_name")} <span style={{ color: "hsl(var(--primary))" }}>*</span>
                     </label>
                     <input
                       type="text"
@@ -356,7 +356,7 @@ export default function PartenairesPage() {
                   {/* Nom agence */}
                   <div>
                     <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                      {t("partenaires.f_agency")} <span style={{ color: "var(--primary)" }}>*</span>
+                      {t("partenaires.f_agency")} <span style={{ color: "hsl(var(--primary))" }}>*</span>
                     </label>
                     <input
                       type="text"
@@ -373,7 +373,7 @@ export default function PartenairesPage() {
                   {/* Ville */}
                   <div>
                     <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                      {t("partenaires.f_city")} <span style={{ color: "var(--primary)" }}>*</span>
+                      {t("partenaires.f_city")} <span style={{ color: "hsl(var(--primary))" }}>*</span>
                     </label>
                     <div className="relative">
                       <select
@@ -403,7 +403,7 @@ export default function PartenairesPage() {
                     <div>
                       <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
                         {t("partenaires.f_phone")}{" "}
-                        <span style={{ color: "var(--primary)" }}>*</span>
+                        <span style={{ color: "hsl(var(--primary))" }}>*</span>
                       </label>
                       <input
                         type="tel"
@@ -419,7 +419,7 @@ export default function PartenairesPage() {
                     <div>
                       <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
                         {t("partenaires.f_email")}{" "}
-                        <span style={{ color: "var(--primary)" }}>*</span>
+                        <span style={{ color: "hsl(var(--primary))" }}>*</span>
                       </label>
                       <input
                         type="email"
@@ -445,7 +445,7 @@ export default function PartenairesPage() {
                     disabled={loading}
                     className="w-full py-4 rounded-xl font-bold text-base text-white flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 mt-2"
                     style={{
-                      background: "var(--primary, #5C1428)",
+                      background: "hsl(var(--primary))",
                       boxShadow: "0 4px 20px rgba(139,26,46,0.25)",
                     }}
                   >
@@ -538,7 +538,7 @@ export default function PartenairesPage() {
             onClick={scrollToForm}
             className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
             style={{
-              background: "var(--primary, #5C1428)",
+              background: "hsl(var(--primary))",
               boxShadow: "0 8px 32px rgba(139,26,46,0.45)",
             }}
           >
