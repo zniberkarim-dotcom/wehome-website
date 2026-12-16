@@ -24,7 +24,7 @@
  * preview build without the variable set still renders real listings rather
  * than an empty catalogue.
  */
-const API_BASE = (
+export const API_BASE = (
   (import.meta.env.VITE_WEHOME_API_URL as string | undefined) ?? "https://crm.wehome.ma"
 ).replace(/\/+$/, "");
 
