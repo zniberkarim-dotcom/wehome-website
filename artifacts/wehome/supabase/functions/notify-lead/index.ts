@@ -17,7 +17,8 @@
 //   SUPABASE_SERVICE_ROLE_KEY   — auto-injected
 //   WHATSAPP_API_TOKEN          — your WhatsApp Cloud API / Whapi / Twilio token
 //   WHATSAPP_PHONE_NUMBER_ID    — your WhatsApp sender ID (Meta Cloud API)
-//   WHATSAPP_FALLBACK_NUMBER    — default agent number if no source routing
+//   WHATSAPP_FALLBACK_NUMBER    — optional, number used when the source has no
+//                                 routing. Unset: no WhatsApp for that lead.
 //   SLACK_WEBHOOK_URL           — optional, posts a Slack message
 //   RESEND_API_KEY              — optional, sends email via Resend
 //
@@ -30,7 +31,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const WHATSAPP_API_TOKEN = Deno.env.get("WHATSAPP_API_TOKEN") ?? "";
 const WHATSAPP_PHONE_NUMBER_ID = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID") ?? "";
-const WHATSAPP_FALLBACK_NUMBER = Deno.env.get("WHATSAPP_FALLBACK_NUMBER") ?? "+212653535156";
+const WHATSAPP_FALLBACK_NUMBER = Deno.env.get("WHATSAPP_FALLBACK_NUMBER") ?? "";
 const SLACK_WEBHOOK_URL = Deno.env.get("SLACK_WEBHOOK_URL") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 
@@ -81,7 +82,7 @@ Deno.serve(async (req) => {
       .eq("source", lead.source)
       .maybeSingle();
 
-    const whatsappTo = routing?.whatsapp ?? WHATSAPP_FALLBACK_NUMBER;
+    const whatsappTo = routing?.whatsapp || WHATSAPP_FALLBACK_NUMBER;
     const emailTo = routing?.email ?? null;
     const agentName = routing?.agent_name ?? "Équipe WeHome";
 
@@ -135,7 +136,7 @@ function buildMessage(lead: LeadRecord, agentName: string): string {
   ];
   if (lead.property_reference) lines.push(`*Réf bien :* ${lead.property_reference}`);
   if (lead.notes) lines.push(``, `*Détails :*`, lead.notes);
-  lines.push(``, `_CRM : https://wehome-crm.vercel.app/leads/${lead.id}_`);
+  lines.push(``, `_CRM : https://crm.wehome.ma/leads/${lead.id}_`);
   return lines.join("\n");
 }
 
