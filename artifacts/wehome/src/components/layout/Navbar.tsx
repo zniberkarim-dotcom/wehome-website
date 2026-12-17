@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./Logo";
+import { InstallApp } from "@/components/InstallApp";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -94,7 +95,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
               className={cn(
                 !solid && "drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]",
                 // The coloured wordmark is unreadable on a dark header: white.
-                !solid && !mobileMenuOpen && "brightness-0 invert",
+                !solid && !mobileMenuOpen && "brightness-0 invert"
               )}
             />
           </Link>
@@ -284,7 +285,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
           <button
             className={cn(
               "xl:hidden p-2 z-50 relative",
-              !solid && !mobileMenuOpen ? "text-white" : "text-foreground",
+              !solid && !mobileMenuOpen ? "text-white" : "text-foreground"
             )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={t("nav.open_menu")}
@@ -356,6 +357,8 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
               </span>
               <LanguageSwitcher />
             </div>
+
+            <InstallApp className="px-1 text-muted-foreground" />
 
             {/* Agent zone — mobile */}
             <div className="mt-2 border-t border-border/40 pt-4">

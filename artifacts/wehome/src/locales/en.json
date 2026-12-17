@@ -804,5 +804,9 @@
     "price_on_request": "Price on request",
     "finished_ribbon": "This month's pick",
     "finished_cta": "View the pick"
+  },
+  "pwa": {
+    "install": "Install the app",
+    "ios_hint": "Tap Share, then Add to Home Screen"
   }
 }

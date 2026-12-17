@@ -1,7 +1,10 @@
 {
+  "id": "/",
   "name": "WeHome",
   "short_name": "WeHome",
+  "lang": "fr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#A02243",
@@ -21,6 +24,11 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/wehome-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

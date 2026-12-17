@@ -682,5 +682,9 @@
   "stats": {
     "estimate_value": "免费估价",
     "estimate_label": "由经纪人提供"
+  },
+  "pwa": {
+    "install": "安装应用",
+    "ios_hint": "点击“分享”,然后选择“添加到主屏幕”"
   }
 }

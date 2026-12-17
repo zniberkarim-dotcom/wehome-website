@@ -1,3 +1,4 @@
+import { InstallApp } from "@/components/InstallApp";
 import { Link } from "wouter";
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -105,6 +106,9 @@ export function Footer() {
                 <Link href="/network" className="hover:text-primary transition-colors">
                   {t("footer.join_network")}
                 </Link>
+              </li>
+              <li className="empty:hidden">
+                <InstallApp />
               </li>
             </ul>
           </div>
