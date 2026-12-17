@@ -1,29 +1,26 @@
 // supabase/functions/notify-lead/index.ts
 //
-// Edge Function — invoked by the `lead_created_notify` Database Webhook every
-// time a new row is inserted into `leads`. Forwards the lead to whichever
-// channels you've configured via env vars (WhatsApp, Slack, email).
+// Alerts the team about new leads, by email (Resend) and WhatsApp (Meta Cloud
+// API). Called by the database trigger `lead_created_notify` on `leads`.
 //
-// Deploy:
-//   supabase functions deploy notify-lead
+// Who receives what is data: `lead_source_routing`, one row per source, with the
+// row '*' as the default so that no source is ever silent.
 //
-// Callers must send the header `x-webhook-secret`. The value lives in the
-// database vault as `notify_lead_secret` and is checked there
-// (check_notify_lead_secret), so it is never copied into an env var. The webhook
-// needs two headers: Authorization (for the gateway) and x-webhook-secret.
+// Callers must send `x-webhook-secret`. The value lives in the database vault as
+// `notify_lead_secret` and is checked there (check_notify_lead_secret). The
+// gateway additionally requires a JWT (verify_jwt stays on).
 //
-// Env vars required (set in Supabase dashboard → Edge Functions → Secrets):
-//   SUPABASE_URL                — auto-injected
-//   SUPABASE_SERVICE_ROLE_KEY   — auto-injected
-//   WHATSAPP_API_TOKEN          — your WhatsApp Cloud API / Whapi / Twilio token
-//   WHATSAPP_PHONE_NUMBER_ID    — your WhatsApp sender ID (Meta Cloud API)
-//   WHATSAPP_FALLBACK_NUMBER    — optional, number used when the source has no
-//                                 routing. Unset: no WhatsApp for that lead.
-//   SLACK_WEBHOOK_URL           — optional, posts a Slack message
-//   RESEND_API_KEY              — optional, sends email via Resend
+// Payloads:
+//   { type: "INSERT", table: "leads", record }   one lead
+//   { type: "SUMMARY", table: "leads", count }   many at once (import, burst)
+//   { type: "STATUS", ids?: string[] }           Resend domain + delivery status
 //
-// Note: the WhatsApp call below uses the Meta Cloud API shape. If you use
-// Whapi or Twilio, swap the `sendWhatsApp` function body — the rest is reusable.
+// Secrets (Edge Functions → Secrets):
+//   RESEND_API_KEY              email
+//   WHATSAPP_API_TOKEN          WhatsApp stays off until both are set
+//   WHATSAPP_PHONE_NUMBER_ID
+//   WHATSAPP_TEMPLATE_NAME      optional, default "nouveau_lead" (language fr)
+//   SLACK_WEBHOOK_URL           optional
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
@@ -31,29 +28,43 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const WHATSAPP_API_TOKEN = Deno.env.get("WHATSAPP_API_TOKEN") ?? "";
 const WHATSAPP_PHONE_NUMBER_ID = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID") ?? "";
-const WHATSAPP_FALLBACK_NUMBER = Deno.env.get("WHATSAPP_FALLBACK_NUMBER") ?? "";
+const WHATSAPP_TEMPLATE_NAME = Deno.env.get("WHATSAPP_TEMPLATE_NAME") || "nouveau_lead";
 const SLACK_WEBHOOK_URL = Deno.env.get("SLACK_WEBHOOK_URL") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
+
+const FROM = "WeHome Alertes <alertes@wehome.ma>";
+const CRM = "https://crm.wehome.ma/leads";
 
 const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
 interface LeadRecord {
   id: string;
-  name: string;
-  phone: string;
-  email: string;
-  source: string;
-  status: string;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  source: string | null;
   notes: string | null;
+  city?: string | null;
+  property_type?: string | null;
   property_reference?: string | null;
-  created_at: string;
+  property_interest?: string | null;
+  metadata?: Record<string, unknown> | null;
 }
 
-interface WebhookPayload {
-  type: "INSERT";
-  table: "leads";
-  record: LeadRecord;
+/** One alert, already worded. */
+interface Alert {
+  leadId: string | null;
+  source: string;
+  name: string;
+  phone: string;
+  property: string;
+  link: string;
+  subject: string;
+  body: string;
 }
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
 /** The database compares the header with the vault secret. Any error refuses. */
 async function hasWebhookSecret(req: Request): Promise<boolean> {
@@ -63,87 +74,138 @@ async function hasWebhookSecret(req: Request): Promise<boolean> {
   return !error && data === true;
 }
 
+/** City and property, from whichever columns the form filled in. */
+function propertyLine(lead: LeadRecord): string {
+  const meta = lead.metadata ?? {};
+  const parts = [
+    lead.property_reference,
+    lead.property_interest,
+    lead.property_type || meta.type_bien,
+    lead.city || meta.ville,
+    meta.quartier,
+    meta.superficie ? `${meta.superficie} m²` : null,
+  ];
+  return parts.filter(Boolean).join(" · ") || "—";
+}
+
+function leadAlert(lead: LeadRecord): Alert {
+  const source = lead.source || "Source inconnue";
+  const name = lead.name || "Sans nom";
+  const phone = lead.phone || "—";
+  const property = propertyLine(lead);
+  const link = `${CRM}/${lead.id}`;
+  return {
+    leadId: lead.id,
+    source,
+    name,
+    phone,
+    property,
+    link,
+    subject: `Nouveau lead : ${source} - ${name}`,
+    body: [
+      `Source : ${source}`,
+      `Nom : ${name}`,
+      `Téléphone : ${phone}`,
+      `Email : ${lead.email || "—"}`,
+      `Ville / bien : ${property}`,
+      `Message : ${lead.notes || "—"}`,
+      ``,
+      `Fiche : ${link}`,
+    ].join("\n"),
+  };
+}
+
+function summaryAlert(count: number): Alert {
+  const what = count > 1 ? `${count} nouveaux leads` : "plusieurs nouveaux leads";
+  return {
+    leadId: null,
+    source: "Plusieurs",
+    name: what,
+    phone: "—",
+    property: "—",
+    link: CRM,
+    subject: `Nouveaux leads : ${what}`,
+    body: `${what} viennent d'arriver. Ils ne sont pas envoyés un par un.\n\nVoir : ${CRM}`,
+  };
+}
+
 Deno.serve(async (req) => {
-  if (!(await hasWebhookSecret(req))) {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
-  }
+  if (!(await hasWebhookSecret(req))) return json({ error: "Unauthorized" }, 401);
   try {
-    const payload = (await req.json()) as WebhookPayload;
-    if (payload.type !== "INSERT" || payload.table !== "leads") {
-      return new Response(JSON.stringify({ skipped: true }), { status: 200 });
+    const payload = await req.json();
+    if (payload.type === "STATUS") return json(await resendStatus(payload.ids ?? []));
+    if (payload.table !== "leads") return json({ skipped: true });
+
+    let alert: Alert;
+    if (payload.type === "INSERT") alert = leadAlert(payload.record as LeadRecord);
+    else if (payload.type === "SUMMARY") alert = summaryAlert(Number(payload.count) || 0);
+    else return json({ skipped: true });
+
+    const route = await routeFor(alert.source);
+    if (!route) {
+      console.error("notify-lead: no route and no default route");
+      return json({ notified: false }, 500);
     }
 
-    const lead = payload.record;
-
-    // Look up routing (which agent should get this lead)
-    const { data: routing } = await supabase
-      .from("lead_source_routing")
-      .select("*")
-      .eq("source", lead.source)
-      .maybeSingle();
-
-    const whatsappTo = routing?.whatsapp || WHATSAPP_FALLBACK_NUMBER;
-    const emailTo = routing?.email ?? null;
-    const agentName = routing?.agent_name ?? "Équipe WeHome";
-
-    const message = buildMessage(lead, agentName);
-
-    // ── 1. WhatsApp notification ──────────────────────────────────────────
-    if (WHATSAPP_API_TOKEN && WHATSAPP_PHONE_NUMBER_ID && whatsappTo) {
-      try {
-        await sendWhatsApp(whatsappTo, message);
-        await logNotification(lead.id, "whatsapp", "sent", whatsappTo);
-      } catch (err) {
-        await logNotification(lead.id, "whatsapp", "failed", whatsappTo, String(err));
-      }
+    // Each channel stands alone: one failing does not stop the others.
+    if (WHATSAPP_API_TOKEN && WHATSAPP_PHONE_NUMBER_ID && route.whatsapp) {
+      await attempt(alert, "whatsapp", route.whatsapp, () => sendWhatsApp(route.whatsapp!, alert));
     }
-
-    // ── 2. Slack notification ────────────────────────────────────────────
     if (SLACK_WEBHOOK_URL) {
-      try {
-        await sendSlack(message, lead);
-        await logNotification(lead.id, "slack", "sent", SLACK_WEBHOOK_URL);
-      } catch (err) {
-        await logNotification(lead.id, "slack", "failed", SLACK_WEBHOOK_URL, String(err));
-      }
+      await attempt(alert, "slack", "slack", () => sendSlack(alert));
+    }
+    if (RESEND_API_KEY && route.email) {
+      await attempt(alert, "email", route.email, () => sendEmail(route.email!, alert));
     }
 
-    // ── 3. Email notification ────────────────────────────────────────────
-    if (RESEND_API_KEY && emailTo) {
-      try {
-        await sendEmail(emailTo, lead, message);
-        await logNotification(lead.id, "email", "sent", emailTo);
-      } catch (err) {
-        await logNotification(lead.id, "email", "failed", emailTo, String(err));
-      }
-    }
-
-    return new Response(JSON.stringify({ notified: true }), { status: 200 });
+    return json({ notified: true });
   } catch (err) {
     console.error("notify-lead error", err);
-    return new Response(JSON.stringify({ error: String(err) }), { status: 500 });
+    return json({ error: String(err) }, 500);
   }
 });
 
-function buildMessage(lead: LeadRecord, agentName: string): string {
-  const lines = [
-    `🔔 *Nouveau lead — ${lead.source}*`,
-    ``,
-    `*Pour :* ${agentName}`,
-    `*Nom :* ${lead.name}`,
-    `*Téléphone :* ${lead.phone}`,
-    `*Email :* ${lead.email}`,
-  ];
-  if (lead.property_reference) lines.push(`*Réf bien :* ${lead.property_reference}`);
-  if (lead.notes) lines.push(``, `*Détails :*`, lead.notes);
-  lines.push(``, `_CRM : https://crm.wehome.ma/leads/${lead.id}_`);
-  return lines.join("\n");
+async function routeFor(source: string) {
+  const { data } = await supabase
+    .from("lead_source_routing")
+    .select("source, whatsapp, email")
+    .in("source", [source, "*"]);
+  return data?.find((r) => r.source === source) ?? data?.find((r) => r.source === "*") ?? null;
 }
 
-async function sendWhatsApp(to: string, message: string) {
-  // Meta Cloud API shape. Swap for Whapi/Twilio if you use those instead.
-  const url = `https://graph.facebook.com/v20.0/${WHATSAPP_PHONE_NUMBER_ID}/messages`;
-  const res = await fetch(url, {
+/** Sends, then records the outcome. `send` returns the provider's message id. */
+async function attempt(
+  alert: Alert,
+  channel: "whatsapp" | "slack" | "email",
+  recipient: string,
+  send: () => Promise<string | null>
+) {
+  let id: string | null = null;
+  let error: string | null = null;
+  try {
+    id = await send();
+  } catch (err) {
+    error = String(err);
+  }
+  const { error: logError } = await supabase.from("lead_notifications_log").insert({
+    lead_id: alert.leadId,
+    channel,
+    status: error ? "failed" : "sent",
+    recipient,
+    provider_id: id,
+    error_message: error,
+  });
+  if (logError) console.error("notify-lead log error", logError.message);
+}
+
+/**
+ * A business-initiated WhatsApp message must use a template approved by Meta.
+ * Body variables: {{1}} source, {{2}} name, {{3}} phone, {{4}} property, {{5}} link.
+ */
+async function sendWhatsApp(to: string, alert: Alert): Promise<string | null> {
+  // Template variables may not contain line breaks, tabs or long runs of spaces.
+  const clean = (v: string) => v.replace(/\s+/g, " ").trim().slice(0, 200) || "—";
+  const res = await fetch(`https://graph.facebook.com/v20.0/${WHATSAPP_PHONE_NUMBER_ID}/messages`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${WHATSAPP_API_TOKEN}`,
@@ -151,61 +213,70 @@ async function sendWhatsApp(to: string, message: string) {
     },
     body: JSON.stringify({
       messaging_product: "whatsapp",
-      to: to.replace(/[^\d+]/g, ""),
-      type: "text",
-      text: { body: message },
+      to: to.replace(/\D/g, ""),
+      type: "template",
+      template: {
+        name: WHATSAPP_TEMPLATE_NAME,
+        language: { code: "fr" },
+        components: [
+          {
+            type: "body",
+            parameters: [alert.source, alert.name, alert.phone, alert.property, alert.link].map(
+              (v) => ({ type: "text", text: clean(v) })
+            ),
+          },
+        ],
+      },
     }),
   });
   if (!res.ok) throw new Error(`WhatsApp API ${res.status}: ${await res.text()}`);
+  return (await res.json()).messages?.[0]?.id ?? null;
 }
 
-async function sendSlack(message: string, lead: LeadRecord) {
+async function sendSlack(alert: Alert): Promise<string | null> {
   const res = await fetch(SLACK_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      text: `Nouveau lead — ${lead.source}`,
-      blocks: [
-        { type: "header", text: { type: "plain_text", text: `🔔 ${lead.source}` } },
-        {
-          type: "section",
-          text: { type: "mrkdwn", text: message },
-        },
-      ],
-    }),
+    body: JSON.stringify({ text: `${alert.subject}\n${alert.body}` }),
   });
-  if (!res.ok) throw new Error(`Slack ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new Error(`Slack ${res.status}`);
+  return null;
 }
 
-async function sendEmail(to: string, lead: LeadRecord, message: string) {
+async function sendEmail(to: string, alert: Alert): Promise<string | null> {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      from: "WeHome Leads <leads@wehome.ma>",
-      to,
-      subject: `🔔 Nouveau lead — ${lead.source} — ${lead.name}`,
-      text: message,
-    }),
+    body: JSON.stringify({ from: FROM, to, subject: alert.subject, text: alert.body }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  return (await res.json()).id ?? null;
 }
 
-async function logNotification(
-  leadId: string,
-  channel: "whatsapp" | "slack" | "email",
-  status: "sent" | "failed",
-  recipient: string,
-  error?: string
-) {
-  await supabase.from("lead_notifications_log").insert({
-    lead_id: leadId,
-    channel,
-    status,
-    recipient,
-    error_message: error ?? null,
-  });
+/** Read-only check of the sending domain and of messages already sent. */
+async function resendStatus(ids: string[]) {
+  if (!RESEND_API_KEY) return { key: "missing" };
+  const get = async (path: string) => {
+    const res = await fetch(`https://api.resend.com${path}`, {
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+    });
+    return { code: res.status, data: await res.json().catch(() => null) };
+  };
+  const domains = await get("/domains");
+  const domain = domains.data?.data?.find((d: { name: string }) => d.name === "wehome.ma");
+  const messages = [];
+  for (const id of ids.slice(0, 10)) {
+    const m = await get(`/emails/${encodeURIComponent(id)}`);
+    messages.push({ code: m.code, last_event: m.data?.last_event ?? m.data?.name ?? null });
+  }
+  return {
+    key: "present",
+    domains_code: domains.code,
+    domains_error: domains.code === 200 ? null : (domains.data?.name ?? null),
+    wehome_ma: domain?.status ?? null,
+    messages,
+  };
 }
