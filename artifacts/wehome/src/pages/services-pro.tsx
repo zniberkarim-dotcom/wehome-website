@@ -77,7 +77,7 @@ const SALE_PACKS: SalePack[] = [
     key: "signature",
     name: "Signature",
     price: "6 990 MAD",
-    tagline: "Le pack que choisissent 7 vendeurs sur 10. Niveau agence, sans la commission.",
+    tagline: "Niveau agence, sans la commission.",
     highlight: "Le plus choisi",
     icon: Crown,
     featured: true,

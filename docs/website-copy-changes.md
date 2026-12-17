@@ -267,3 +267,47 @@ Where this differs from the list above, this section is current.
 - Toast « Notre équipe vous contacte sous 2h (jour ouvré). À très vite ! » → success card « Demande envoyée. Nous vous recontactons rapidement. »
 - « Formulaire ou WhatsApp. Réponse sous 2h en jour ouvré. » → « Formulaire ou WhatsApp. Nous vous recontactons rapidement. »
 - « Notre équipe vous rappelle sous 2h. Aucun engagement avant le shooting. » → « Nous vous recontactons rapidement. Aucun engagement avant le shooting. »
+
+# Follow-up 3
+
+## Home
+- « Prix de référence dans les principales villes du Maroc » and « Mis à jour chaque semaine · Prix du marché actualisés » → « Estimation gratuite · par un agent » (fr, en, zh)
+
+## /estimer
+- (fr) « Obtenez une estimation précise basée sur les transactions réelles du marché casablancais — par un agent WeHome expert de votre quartier. » → « Une estimation à partir des prix du marché dans votre quartier et de l'avis d'un agent. »
+- (fr) « Basé sur les vraies transactions du marché » → « À partir des prix du marché dans votre quartier et de l'avis d'un agent »
+- (fr) « Basée sur les vraies transactions » → « Prix du marché et avis d'un agent »
+- (fr) « Nous accédons aux données des transactions effectivement réalisées à Casablanca — pas aux prix affichés. » → « À partir des prix du marché dans votre quartier et de l'avis d'un agent. »
+- (fr) « Contrairement aux estimateurs automatiques, votre bien est analysé par un agent qui connaît votre quartier, ses prix réels, et les transactions récentes — pas seulement des moyennes nationales. » → « Contrairement aux estimateurs automatiques, votre bien est analysé par un agent qui connaît votre quartier et ses prix — pas seulement des moyennes nationales. »
+- (fr) « Notre agent analyse les transactions réelles récentes dans votre quartier, compare votre bien à des propriétés similaires vendues, et tient compte des spécificités de votre logement (étage, état, vue, équipements). » → « Notre agent part des prix du marché dans votre quartier, compare votre bien à des biens similaires et tient compte des spécificités de votre logement (étage, état, vue, équipements). »
+- (en) « Get an accurate estimate based on real Casablanca market transactions — by a WeHome agent who knows your neighborhood. » → « A valuation based on market prices in your neighbourhood and an agent's opinion. »
+- (en) « Based on real market transactions » → « Based on market prices in your neighbourhood and an agent's opinion »
+- (en) « Based on real transactions » → « Market prices and an agent's opinion »
+- (en) « We access data on actual transactions completed in Casablanca — not asking prices. » → « Based on market prices in your neighbourhood and an agent's opinion. »
+- (en) « Unlike automatic estimators, your property is analyzed by an agent who knows your neighborhood, its real prices, and recent transactions — not just national averages. » → « Unlike automatic estimators, your property is analysed by an agent who knows your neighbourhood and its prices — not just national averages. »
+- (en) « Our agent analyzes recent real transactions in your neighborhood, compares your property to similar sold properties, and accounts for the specifics of your home (floor, condition, view, features). » → « Our agent starts from market prices in your neighbourhood, compares your property with similar ones and accounts for the specifics of your home (floor, condition, view, features). »
+- (zh) « 基于卡萨布兰卡市场真实交易数据,由熟悉您街区的 WeHome 专家经纪人提供精准估价。 » → « 基于您街区的市场价格和经纪人意见的估价。 »
+- (zh) « 基于真实市场交易 » → « 基于您街区的市场价格和经纪人意见 »
+- (zh) « 基于真实交易 » → « 市场价格与经纪人意见 »
+- (zh) « 我们获取卡萨布兰卡实际完成交易的数据 — 而不是挂牌价格。 » → « 基于您街区的市场价格和经纪人意见。 »
+- (zh) « 与自动估价器不同, 您的房产由熟悉您街区、真实价格和最近交易的经纪人分析 — 而不仅仅是全国平均水平。 » → « 与自动估价器不同,您的房产由熟悉您街区及其价格的经纪人分析 — 而不仅仅是全国平均水平。 »
+- (zh) « 我们的经纪人会分析您街区最近的真实交易, 将您的房产与已售类似房产进行比较, 并考虑您住房的具体情况 (楼层、状况、视野、配套设施)。 » → « 我们的经纪人以您街区的市场价格为基础,将您的房产与类似房产进行比较,并考虑您住房的具体情况(楼层、状况、视野、配套设施)。 »
+- (fr) « Données de marché réelles » → « Prix du marché et avis d'un agent »
+- (fr) « Nous publions les prix au m² par ville et par quartier chaque mois. Pas des estimations. Les vraies transactions du marché marocain. » → « À partir des prix du marché dans votre quartier et de l'avis d'un agent. »
+- (fr) « basée sur les transactions réelles de votre quartier » → « à partir des prix du marché dans votre quartier et de l'avis d'un agent »
+- (en) « Real market data » → « Market prices and an agent's opinion »
+- (en) « We publish prices per m² by city and neighbourhood every month. Not estimates. Real Moroccan market transactions. » → « Based on market prices in your neighbourhood and an agent's opinion. »
+- (en) « based on real transactions in your neighbourhood » → « based on market prices in your neighbourhood and an agent's opinion »
+
+## /services-pro
+- « Le pack que choisissent 7 vendeurs sur 10. » → (removed)
+
+## /network
+- Header photo: Toronto skyline → Casablanca Finance City
+
+### Image credit
+- `public/images/network-casablanca.jpg`: « Casa finance city 6 » by Chah.salah, Wikimedia Commons, CC0 1.0 (public domain dedication).
+  https://commons.wikimedia.org/wiki/File:Casa_finance_city_6.jpg
+
+## /publier (form and success screen)
+- Service Pro promo blocks (banner and post-submit card, with prices) → one small link « Améliorer mes photos (Service Pro) » (fr, en, zh)
