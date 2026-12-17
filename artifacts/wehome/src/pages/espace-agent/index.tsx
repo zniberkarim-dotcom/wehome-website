@@ -114,8 +114,7 @@ export default function EspaceAgentPage() {
               className="text-white/55 text-lg leading-relaxed max-w-2xl mx-auto mb-10"
             >
               Le portail agent WeHome vous donne accès à une plateforme professionnelle pour lister
-              vos biens, suivre vos performances, et rejoindre le premier réseau immobilier partagé
-              du Maroc.
+              vos biens et suivre vos performances.
             </motion.p>
 
             <motion.div
@@ -135,14 +134,14 @@ export default function EspaceAgentPage() {
                 Se connecter
               </Link>
               <Link
-                href="/espace-agent/inscription"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg"
                 style={{
                   background: "hsl(var(--primary))",
                   boxShadow: "0 8px 32px rgba(192,57,43,0.4)",
                 }}
               >
-                Devenir agent partenaire
+                Nous contacter
                 <ArrowRight size={17} />
               </Link>
             </motion.div>
@@ -197,10 +196,10 @@ export default function EspaceAgentPage() {
                   l'infrastructure WeHome — données, visibilité, et outils de suivi.
                 </p>
                 <Link
-                  href="/espace-agent/inscription"
+                  href="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-colors"
                 >
-                  Rejoindre le réseau
+                  Nous contacter
                   <ArrowRight size={16} />
                 </Link>
               </FadeUp>
@@ -231,22 +230,21 @@ export default function EspaceAgentPage() {
           <div className="max-w-2xl mx-auto px-4 text-center">
             <FadeUp>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-5">
-                Prêt à rejoindre le réseau ?
+                Une question sur l'espace agent ?
               </h2>
               <p className="text-white/50 mb-10 text-lg">
-                Soumettez votre demande en 3 minutes. Notre équipe l'examine et vous active sous
-                48h.
+                Écrivez-nous. Nous vous recontactons rapidement.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href="/espace-agent/inscription"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-white hover:-translate-y-0.5 transition-all"
                   style={{
                     background: "hsl(var(--primary))",
                     boxShadow: "0 8px 32px rgba(192,57,43,0.4)",
                   }}
                 >
-                  Créer mon compte <ArrowRight size={17} />
+                  Nous contacter <ArrowRight size={17} />
                 </Link>
                 <Link
                   href="/espace-agent/login"

@@ -258,7 +258,7 @@ export default function PublierPage() {
                   {t("publier.upsell_badge", "Service Pro WeHome")}
                 </div>
                 <h3 className="text-xl md:text-2xl font-display font-bold text-foreground leading-tight">
-                  {t("publier.upsell_title_part1", "Tu veux que ton annonce")}{" "}
+                  {t("publier.upsell_title_part1", "Vous voulez que votre annonce")}{" "}
                   <span className="text-primary">
                     {t("publier.upsell_title_part2", "performe vraiment")}
                   </span>{" "}
@@ -267,7 +267,7 @@ export default function PublierPage() {
                 <p className="text-sm md:text-base text-muted-foreground mt-2 leading-relaxed max-w-2xl">
                   {t(
                     "publier.upsell_subtitle",
-                    "Photos retouchées par IA, home staging virtuel, immersion 3D et conseils pro — vends ou loue 2 à 3× plus vite."
+                    "Photos retouchées par IA, home staging virtuel, immersion 3D et conseils pro pour mieux présenter votre bien."
                   )}{" "}
                   <strong className="text-foreground">
                     {t("publier.upsell_price", "À partir de 1 990 MAD.")}
@@ -860,12 +860,12 @@ function SuccessState({ onPublishAnother }: { onPublishAnother: () => void }) {
                 {t("publier.success_upsell_badge", "Prochaine étape")}
               </div>
               <h3 className="text-xl md:text-2xl font-display font-bold text-foreground leading-tight">
-                {t("publier.success_upsell_title", "Booste ton annonce avec Service Pro")}
+                {t("publier.success_upsell_title", "Mettez votre annonce en valeur avec Service Pro")}
               </h3>
               <p className="text-sm md:text-base text-muted-foreground mt-2 leading-relaxed">
                 {t(
                   "publier.success_upsell_subtitle",
-                  "Tu viens de publier — fais-toi vendre ou louer 2 à 3× plus vite avec nos packs Pro : photos retouchées par IA, home staging virtuel, visite 3D, et diffusion premium sur tous les portails."
+                  "Votre demande est envoyée. Avec nos packs Pro : photos retouchées par IA, home staging virtuel, visite 3D et diffusion sur les portails."
                 )}
               </p>
 

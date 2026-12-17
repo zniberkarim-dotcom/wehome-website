@@ -204,10 +204,10 @@ export default function PortalLoginPage() {
         <p className="text-center text-sm text-muted-foreground mt-6">
           Pas encore partenaire ?{" "}
           <Link
-            href="/espace-agent/inscription"
+            href="/contact"
             className="text-primary font-semibold hover:underline"
           >
-            Rejoindre le réseau →
+            Nous contacter →
           </Link>
         </p>
       </motion.div>

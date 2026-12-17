@@ -956,66 +956,6 @@ export default function EstimerPage() {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════════════
-          SECTION 4 — TESTIMONIALS
-      ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 md:py-32" style={{ background: "#f7f6f5" }}>
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-8">
-          <FadeIn className="text-center max-w-xl mx-auto mb-14">
-            <h2 className="font-display font-bold text-foreground text-3xl md:text-4xl">
-              {t("estimer.testimonials_title")}
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: t("estimer.testimonial_1_quote"),
-                author: "Karim B.",
-                location: "Maarif",
-                delay: 0,
-              },
-              {
-                quote: t("estimer.testimonial_2_quote"),
-                author: "Sophia M.",
-                location: "Racine",
-                delay: 0.1,
-              },
-              {
-                quote: t("estimer.testimonial_3_quote"),
-                author: "Ahmed R.",
-                location: "Gauthier",
-                delay: 0.2,
-              },
-            ].map(({ quote, author, location, delay }) => (
-              <FadeIn key={author} delay={delay}>
-                <div className="bg-white rounded-3xl p-8 shadow-sm flex flex-col gap-6 hover:shadow-md transition-shadow duration-300">
-                  <div className="flex gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className="text-sm" style={{ color: "#F59E0B" }}>
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-foreground/80 leading-[1.75] text-sm flex-grow">"{quote}"</p>
-                  <div className="flex items-center gap-3 pt-2 border-t border-border/40">
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-                      style={{ background: "hsl(var(--primary))" }}
-                    >
-                      {author[0]}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">{author}</p>
-                      <p className="text-xs text-muted-foreground">{location}</p>
-                    </div>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ══════════════════════════════════════════════════════════════════════
           SECTION 5 — FAQ

@@ -83,7 +83,7 @@ export default function ContactPage() {
             Parlons de votre projet
           </h1>
           <p className="text-lg md:text-xl mt-5 opacity-95 leading-relaxed max-w-2xl mx-auto">
-            Une question, un projet, une opportunité ? Notre équipe vous répond sous 24 h ouvrées.
+            Une question, un projet, une opportunité ? Nous vous recontactons rapidement.
           </p>
         </div>
       </section>
@@ -107,7 +107,7 @@ export default function ContactPage() {
                     Message envoyé !
                   </h2>
                   <p className="text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
-                    Merci pour votre message. Nous vous répondons sous 24 h ouvrées à l'adresse
+                    Merci pour votre message. Nous vous recontactons rapidement à l'adresse
                     indiquée.
                   </p>
                   <button

@@ -71,7 +71,7 @@ const BRANDS: Brand[] = [
     bulletsFallbacks: [
       "Adresses prestige Casa / Rabat / Tanger",
       "Off-market exclusif",
-      "Brief pro, options ciblées sous 24h",
+      "Brief pro, nous vous recontactons rapidement",
     ],
     ctaInternal: {
       href: WEOFFICE_INTERNAL,

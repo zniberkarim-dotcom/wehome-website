@@ -72,8 +72,6 @@ export default function NetworkPage() {
   ];
 
   const STATS = [
-    { value: "+50", label: t("network.stat_agents") },
-    { value: "+200", label: t("network.stat_biens") },
     { value: t("network.stat_villes_value"), label: t("network.stat_villes_label") },
   ];
   const [form, setForm] = useState<FormState>(emptyForm);

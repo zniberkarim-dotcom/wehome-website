@@ -1011,8 +1011,8 @@ function Step3PhotosPublish({
               <Sparkles size={11} />
               Conseil
             </p>
-            Améliore tes photos avec l'IA pour un rendu pro (lumière, netteté, couleurs). ~30
-            secondes par photo. Tu peux toujours revenir à l'original.
+            Améliorez vos photos avec l'IA pour un rendu pro (lumière, netteté, couleurs). ~30
+            secondes par photo. Vous pouvez toujours revenir à l'original.
           </div>
         )}
       </div>

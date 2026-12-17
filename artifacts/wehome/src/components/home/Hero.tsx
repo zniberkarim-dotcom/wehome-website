@@ -670,7 +670,7 @@ function VendreCta({ t }: { t: (key: string) => string }) {
       <p className="text-base text-muted-foreground mt-3 max-w-xl mx-auto leading-relaxed">
         {fallback(
           "hero.vendre_sub",
-          "Décrivez votre bien, ajoutez vos photos, c'est tout. Notre équipe valide votre annonce sous 24 h et la diffuse à notre réseau d'acheteurs qualifiés."
+          "Décrivez votre bien, ajoutez vos photos, c'est tout. Notre équipe vérifie votre annonce avant de la publier. Nous vous recontactons rapidement."
         )}
       </p>
 
@@ -681,7 +681,7 @@ function VendreCta({ t }: { t: (key: string) => string }) {
         />
         <Pill
           icon={<Clock size={14} />}
-          label={fallback("hero.vendre_pill_24h", "Mise en ligne sous 24 h")}
+          label={fallback("hero.vendre_pill_24h", "Nous vous recontactons rapidement")}
         />
         <Pill
           icon={<CheckCircle2 size={14} />}

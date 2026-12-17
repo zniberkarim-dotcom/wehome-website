@@ -154,7 +154,7 @@ const SECTIONS: LegalSection[] = [
         <H3>Validation par WeHome</H3>
         <P>
           Chaque annonce est soumise à une <strong>modération préalable</strong> par l'équipe
-          WeHome. Cette validation, généralement sous 24 heures ouvrées, ne constitue pas une
+          WeHome. Cette validation ne constitue pas une
           garantie de l'exactitude du contenu. WeHome se réserve le droit de refuser, modifier ou
           supprimer toute annonce, sans avoir à se justifier, notamment en cas de&nbsp;:
         </P>

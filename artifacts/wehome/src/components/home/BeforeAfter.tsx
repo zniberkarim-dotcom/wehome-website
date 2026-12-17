@@ -143,7 +143,7 @@ export function BeforeAfter() {
           <p className="text-lg text-muted-foreground mt-5 leading-relaxed">
             {fallback(
               "before_after.subtitle",
-              "Glisse la barre pour voir ce que notre équipe peut faire avec tes photos. Retouche IA, home staging virtuel, ciel bleu garanti — la différence se voit en 5 secondes."
+              "Faites glisser la barre pour voir ce que notre équipe peut faire avec vos photos : retouche IA et home staging virtuel."
             )}
           </p>
         </motion.div>
@@ -238,7 +238,7 @@ export function BeforeAfter() {
           <div className="text-center mt-4">
             <p className="inline-flex items-center gap-2 text-xs text-muted-foreground font-medium">
               <Move size={12} />
-              {fallback("before_after.hint", "Glisse la barre pour comparer")}
+              {fallback("before_after.hint", "Faites glisser la barre pour comparer")}
             </p>
           </div>
         </motion.div>

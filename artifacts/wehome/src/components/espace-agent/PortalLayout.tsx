@@ -45,7 +45,7 @@ function PendingScreen() {
           Bonjour <strong>{agent?.prenom}</strong>, votre demande est en cours d'examen.
         </p>
         <p className="text-muted-foreground text-sm mb-8">
-          Notre équipe examine votre profil et vous contactera sous 48h pour activer votre accès.
+          Notre équipe examine votre profil avant d'activer votre accès. Nous vous recontactons rapidement.
           Vous recevrez un email à <strong>{agent?.email}</strong>.
         </p>
         <a

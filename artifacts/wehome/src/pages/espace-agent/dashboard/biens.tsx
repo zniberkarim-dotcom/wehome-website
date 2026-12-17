@@ -611,7 +611,7 @@ export default function PortalBiensPage() {
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {p.type} · {p.adresse ?? p.ville ?? "—"} ·{" "}
-                      {p.prix ? `${Number(p.prix).toLocaleString("fr-MA")} MAD` : "—"}
+                      {p.prix ? `${Number(p.prix).toLocaleString("fr-FR")} MAD` : "—"}
                     </p>
                     {p.portal_statut === "rejeté" && p.rejection_reason && (
                       <p className="text-xs text-red-600 mt-1 flex items-center gap-1">

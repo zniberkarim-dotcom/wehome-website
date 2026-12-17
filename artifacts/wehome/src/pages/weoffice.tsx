@@ -338,7 +338,7 @@ export default function WeOfficePage() {
                 title={fallback("weoffice.benefit_2_title", "Brief précis, options ciblées")}
                 description={fallback(
                   "weoffice.benefit_2_desc",
-                  "Tu nous donnes ton besoin (équipe, image, budget, zone). On revient avec 3 options qui matchent vraiment."
+                  "Vous nous donnez votre besoin (équipe, image, budget, zone). Nous revenons avec 3 options adaptées."
                 )}
               />
               <BenefitDark
@@ -354,7 +354,7 @@ export default function WeOfficePage() {
                 title={fallback("weoffice.benefit_4_title", "Juridique & financier")}
                 description={fallback(
                   "weoffice.benefit_4_desc",
-                  "Négociation du bail, conditions suspensives, vérifications, garanties. On reste à tes côtés jusqu'à la signature."
+                  "Négociation du bail, conditions suspensives, vérifications, garanties. Nous restons à vos côtés jusqu'à la signature."
                 )}
               />
               <BenefitDark
@@ -404,7 +404,7 @@ export default function WeOfficePage() {
                   <p className="text-base md:text-lg text-muted-foreground mt-4 leading-relaxed">
                     {fallback(
                       "weoffice.brief_subtitle",
-                      "Nous traitons votre demande sous 24h. Confidentiel, sans engagement."
+                      "Nous vous recontactons rapidement. Confidentiel, sans engagement."
                     )}
                   </p>
                 </motion.div>
@@ -803,7 +803,7 @@ function SuccessState() {
         <CheckCircle2 size={40} />
       </div>
       <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-        {fallback("weoffice.success_title", "Brief reçu. On revient sous 24h.")}
+        {fallback("weoffice.success_title", "Brief reçu. Nous vous recontactons rapidement.")}
       </h2>
       <p className="text-lg text-muted-foreground mt-4 max-w-xl mx-auto leading-relaxed">
         {fallback(

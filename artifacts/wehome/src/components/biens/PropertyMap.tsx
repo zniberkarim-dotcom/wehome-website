@@ -50,14 +50,14 @@ const MAP_STYLES: google.maps.MapTypeStyle[] = [
 function formatPrice(price: number, isRental: boolean): string {
   if (isRental) {
     if (price >= 1_000) return `${Math.round(price / 1_000)}k/m`;
-    return `${price.toLocaleString("fr-MA")}/m`;
+    return `${price.toLocaleString("fr-FR")}/m`;
   }
   if (price >= 1_000_000) {
     const m = price / 1_000_000;
     return `${m % 1 === 0 ? m : m.toFixed(1)}M`;
   }
   if (price >= 1_000) return `${Math.round(price / 1_000)}k`;
-  return price.toLocaleString("fr-MA");
+  return price.toLocaleString("fr-FR");
 }
 
 function makePillSvg(label: string, highlighted = false): string {
@@ -110,8 +110,8 @@ function makeInfoHtml(p: Property): string {
     : `<div style="width:100%;height:80px;background:#f0ebe6;display:flex;align-items:center;justify-content:center;font-size:28px;">🏠</div>`;
 
   const priceStr = p.isRental
-    ? `${p.price.toLocaleString("fr-MA")} MAD/mois`
-    : `${p.price.toLocaleString("fr-MA")} MAD`;
+    ? `${p.price.toLocaleString("fr-FR")} MAD/mois`
+    : `${p.price.toLocaleString("fr-FR")} MAD`;
 
   const specs: string[] = [];
   if (p.beds) specs.push(`${p.beds} ch.`);
