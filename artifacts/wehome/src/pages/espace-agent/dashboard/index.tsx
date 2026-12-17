@@ -149,7 +149,7 @@ export default function PortalDashboardHome() {
                 validation WeHome
               </p>
               <p className="text-xs text-amber-700 mt-0.5">
-                Notre équipe examine vos listings sous 48h.
+                Notre équipe examine vos annonces. Nous vous recontactons rapidement.
               </p>
             </div>
           </motion.div>

@@ -6,9 +6,10 @@ import zh from "../locales/zh.json";
 
 export const SUPPORTED_LANGS = ["fr", "en", "zh"] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
-const STORAGE_KEY = "wehome-lang";
+// A new key: the old one also held languages guessed from the browser.
+const STORAGE_KEY = "wehome-lang-choice";
 
-/** Resolve initial language: ?lang= → localStorage → navigator → "fr". */
+/** Resolve initial language: ?lang= → the visitor's own choice → "fr". */
 function detectInitialLang(): Lang {
   if (typeof window === "undefined") return "fr";
 
@@ -20,10 +21,6 @@ function detectInitialLang(): Lang {
   const saved = window.localStorage.getItem(STORAGE_KEY);
   if (saved && (SUPPORTED_LANGS as readonly string[]).includes(saved)) return saved as Lang;
 
-  // 3. Browser language (zh-CN, zh-TW, etc. → zh)
-  const nav = navigator.language?.toLowerCase() ?? "";
-  if (nav.startsWith("zh")) return "zh";
-  if (nav.startsWith("en")) return "en";
   return "fr";
 }
 
@@ -41,13 +38,10 @@ void i18n.use(initReactI18next).init({
   react: { useSuspense: false },
 });
 
-/** Apply <html lang> and persist preference on every language change. */
+/** Apply <html lang> on every language change. Only a choice is saved. */
 function applyLangSideEffects(lang: string) {
   if (typeof document !== "undefined") {
     document.documentElement.setAttribute("lang", lang);
-  }
-  if (typeof window !== "undefined") {
-    window.localStorage.setItem(STORAGE_KEY, lang);
   }
 }
 applyLangSideEffects(initialLang);
@@ -57,6 +51,7 @@ i18n.on("languageChanged", applyLangSideEffects);
 export function setLanguage(lang: Lang) {
   void i18n.changeLanguage(lang);
   if (typeof window !== "undefined") {
+    window.localStorage.setItem(STORAGE_KEY, lang);
     const url = new URL(window.location.href);
     url.searchParams.set("lang", lang);
     window.history.replaceState({}, "", url.toString());

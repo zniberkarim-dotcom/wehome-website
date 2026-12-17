@@ -109,9 +109,9 @@ export default function LoginPage() {
           </form>
 
           <p className="text-center text-sm text-muted-foreground mt-6">
-            Pas encore de compte ?{" "}
-            <Link href="/auth/signup" className="text-primary font-semibold hover:underline">
-              Créer un compte
+            Besoin d'un accès ?{" "}
+            <Link href="/contact" className="text-primary font-semibold hover:underline">
+              Nous contacter
             </Link>
           </p>
         </div>

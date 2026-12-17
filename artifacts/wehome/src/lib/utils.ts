@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatMAD(amount: number) {
-  return new Intl.NumberFormat("fr-MA", {
+  return new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency: "MAD",
     maximumFractionDigits: 0,

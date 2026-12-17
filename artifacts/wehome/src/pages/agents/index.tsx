@@ -71,16 +71,16 @@ export default function AgentsPage() {
                 <p className="text-lg md:text-xl mt-6 opacity-95 leading-relaxed max-w-xl">
                   {fallback(
                     "agents.hero_subtitle",
-                    "Rejoins le premier réseau immobilier marocain qui te donne des outils IA, des leads pré-qualifiés et une marque premium qui fait la différence."
+                    "WeHome travaille avec des agents immobiliers autour de données de marché, d'annonces vérifiées et d'une estimation gratuite pour les vendeurs."
                   )}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 mt-8">
                   <Link
-                    href="/espace-agent/inscription"
+                    href="/contact"
                     className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white text-primary shadow-sm hover:shadow-3xl hover:-translate-y-0.5 transition-all"
                   >
-                    {fallback("agents.hero_cta_primary", "Rejoindre le réseau")}
+                    {fallback("agents.hero_cta_primary", "Nous contacter")}
                     <ArrowRight
                       size={18}
                       className="group-hover:translate-x-1 transition-transform"
@@ -97,21 +97,11 @@ export default function AgentsPage() {
                   </a>
                 </div>
 
-                {/* Trust strip */}
-                <div className="grid grid-cols-3 gap-4 md:gap-6 mt-10 pt-8 border-t border-white/15 max-w-md">
-                  <Stat
-                    value={fallback("agents.stat_1_value", "+50")}
-                    label={fallback("agents.stat_1_label", "Agents partenaires")}
-                  />
-                  <Stat
-                    value={fallback("agents.stat_2_value", "500+")}
-                    label={fallback("agents.stat_2_label", "Leads / mois")}
-                  />
-                  <Stat
-                    value={fallback("agents.stat_3_value", "2-3×")}
-                    label={fallback("agents.stat_3_label", "Vendus plus vite")}
-                  />
-                </div>
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-10 pt-8 border-t border-white/15 max-w-md text-sm opacity-90">
+                  <li>Données de marché</li>
+                  <li>Annonces vérifiées</li>
+                  <li>Estimation gratuite</li>
+                </ul>
               </motion.div>
 
               {/* Visual — floating cards */}
@@ -128,7 +118,7 @@ export default function AgentsPage() {
                   title={fallback("agents.float_card_1_title", "Photos retouchées IA")}
                   description={fallback(
                     "agents.float_card_1_desc",
-                    "Tes annonces 3× plus attractives"
+                    "Des annonces mieux présentées"
                   )}
                 />
                 <FloatingCard
@@ -136,7 +126,7 @@ export default function AgentsPage() {
                   delay={0.6}
                   icon={<Target size={18} />}
                   title={fallback("agents.float_card_2_title", "Leads qualifiés")}
-                  description={fallback("agents.float_card_2_desc", "Pré-filtrés par notre équipe")}
+                  description={fallback("agents.float_card_2_desc", "Transmis par notre équipe")}
                   accent="amber"
                 />
                 <FloatingCard
@@ -166,15 +156,15 @@ export default function AgentsPage() {
             >
               <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide mb-4">
                 <Sparkles size={12} />
-                {fallback("agents.benefits_badge", "Ce que tu obtiens")}
+                {fallback("agents.benefits_badge", "Ce que vous obtenez")}
               </div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground leading-tight">
-                {fallback("agents.benefits_title", "Tout ce dont tu as besoin pour vendre vite.")}
+                {fallback("agents.benefits_title", "Les outils pour travailler vos mandats.")}
               </h2>
               <p className="text-lg text-muted-foreground mt-5 leading-relaxed">
                 {fallback(
                   "agents.benefits_subtitle",
-                  "Ton métier c'est de vendre. Le nôtre c'est de te donner les meilleurs outils, leads et marque pour exploser ton volume."
+                  "Votre métier, c'est la vente. Le nôtre, c'est de vous fournir des données de marché, des outils et une marque commune."
                 )}
               </p>
             </motion.div>
@@ -185,7 +175,7 @@ export default function AgentsPage() {
                 title={fallback("agents.benefit_1_title", "Outils IA inclus")}
                 description={fallback(
                   "agents.benefit_1_desc",
-                  "Retouche photo IA, home staging virtuel, visite 3D — accès illimité à nos outils premium pour tes annonces."
+                  "Retouche photo IA, home staging virtuel et visite 3D pour présenter vos annonces."
                 )}
                 tags={[
                   fallback("agents.benefit_1_tag1", "Photos IA"),
@@ -198,9 +188,8 @@ export default function AgentsPage() {
                 title={fallback("agents.benefit_2_title", "Leads pré-qualifiés")}
                 description={fallback(
                   "agents.benefit_2_desc",
-                  "Tu reçois des contacts d'acheteurs et vendeurs déjà filtrés par notre équipe. Plus de temps à chasser, juste à closer."
+                  "Vous recevez des contacts d'acheteurs et de vendeurs filtrés par notre équipe."
                 )}
-                tags={[fallback("agents.benefit_2_tag1", "+500 leads/mois")]}
                 accent="amber"
               />
               <BenefitCard
@@ -208,7 +197,7 @@ export default function AgentsPage() {
                 title={fallback("agents.benefit_3_title", "Marque premium")}
                 description={fallback(
                   "agents.benefit_3_desc",
-                  "Tes biens portent la marque WeHome — perçue comme moderne, sérieuse, haut de gamme. Le contraire d'Avito."
+                  "Vos biens portent la marque WeHome, avec des annonces vérifiées avant publication."
                 )}
               />
               <BenefitCard
@@ -216,7 +205,7 @@ export default function AgentsPage() {
                 title={fallback("agents.benefit_4_title", "Dashboard complet")}
                 description={fallback(
                   "agents.benefit_4_desc",
-                  "Espace agent dédié : gestion de tes biens, suivi des leads, statistiques de performance, alertes."
+                  "Espace agent dédié : gestion de vos biens, suivi des leads, statistiques de performance, alertes."
                 )}
               />
               <BenefitCard
@@ -224,7 +213,7 @@ export default function AgentsPage() {
                 title={fallback("agents.benefit_5_title", "Formation continue")}
                 description={fallback(
                   "agents.benefit_5_desc",
-                  "Webinaires, scripts de vente, négociation, juridique — tu montes en compétence pendant que tu vends."
+                  "Webinaires, scripts de vente, négociation et juridique."
                 )}
               />
               <BenefitCard
@@ -232,7 +221,7 @@ export default function AgentsPage() {
                 title={fallback("agents.benefit_6_title", "Support & juridique")}
                 description={fallback(
                   "agents.benefit_6_desc",
-                  "Une équipe back-office qui gère paperasse, notaires, vérifications. Tu te concentres sur le terrain."
+                  "Une équipe qui vous accompagne sur les démarches, les notaires et les vérifications."
                 )}
               />
             </div>
@@ -250,20 +239,20 @@ export default function AgentsPage() {
               className="text-center max-w-3xl mx-auto mb-14"
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground leading-tight">
-                {fallback("agents.how_title", "Rejoindre WeHome en 3 étapes")}
+                {fallback("agents.how_title", "Travailler avec WeHome en 3 étapes")}
               </h2>
               <p className="text-lg text-muted-foreground mt-4">
-                {fallback("agents.how_subtitle", "Process rapide, validation sous 48h.")}
+                {fallback("agents.how_subtitle", "Nous vous recontactons rapidement.")}
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <StepCard
                 number="1"
-                title={fallback("agents.step_1_title", "Tu postules en ligne")}
+                title={fallback("agents.step_1_title", "Vous nous contactez")}
                 description={fallback(
                   "agents.step_1_desc",
-                  "Remplis le formulaire d'inscription en 5 minutes — quelques infos sur ton expérience et tes spécialités."
+                  "Présentez-nous votre expérience et vos secteurs via le formulaire de contact."
                 )}
               />
               <StepCard
@@ -271,86 +260,27 @@ export default function AgentsPage() {
                 title={fallback("agents.step_2_title", "Entretien rapide")}
                 description={fallback(
                   "agents.step_2_desc",
-                  "Notre équipe te contacte sous 48h pour un entretien (téléphone ou visio) — qu'on apprenne à se connaître."
+                  "Nous vous recontactons rapidement pour un échange, par téléphone ou en visio."
                 )}
               />
               <StepCard
                 number="3"
-                title={fallback("agents.step_3_title", "Tu démarres")}
+                title={fallback("agents.step_3_title", "Vous démarrez")}
                 description={fallback(
                   "agents.step_3_desc",
-                  "Accès au dashboard, aux outils IA, à ta page agent publique. Tes premiers leads arrivent dans la semaine."
+                  "Accès à l'espace agent, aux outils et à votre page agent publique."
                 )}
               />
             </div>
 
             <div className="text-center mt-12">
               <Link
-                href="/espace-agent/inscription"
+                href="/contact"
                 className="group inline-flex items-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-primary text-white shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition-all"
               >
-                {fallback("agents.how_cta", "Commencer ma candidature")}
+                {fallback("agents.how_cta", "Nous contacter")}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── PROFITS / TYPICAL EARNINGS ─────────────────────────────── */}
-        <section className="py-20 md:py-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative rounded-3xl bg-foreground text-background p-8 md:p-14 overflow-hidden">
-              <div className="absolute -right-20 -top-20 w-80 h-80 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="relative grid lg:grid-cols-2 gap-10 items-center">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide mb-4">
-                    <TrendingUp size={12} className="text-amber-300" />
-                    {fallback("agents.earnings_badge", "Ton potentiel")}
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight">
-                    {fallback(
-                      "agents.earnings_title",
-                      "Multiplie ton volume par 2 à 3 dès le premier trimestre."
-                    )}
-                  </h2>
-                  <p className="text-base md:text-lg opacity-80 mt-5 leading-relaxed">
-                    {fallback(
-                      "agents.earnings_desc",
-                      "Nos agents partenaires concluent en moyenne 2 à 3× plus de ventes qu'avant — grâce aux leads pré-qualifiés et aux outils qui font perçevoir tes biens comme premium."
-                    )}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mt-6">
-                    <Pill
-                      icon={<CheckCircle2 size={12} />}
-                      label={fallback("agents.earnings_pill_1", "Commission classique")}
-                    />
-                    <Pill
-                      icon={<CheckCircle2 size={12} />}
-                      label={fallback("agents.earnings_pill_2", "Pas de frais cachés")}
-                    />
-                    <Pill
-                      icon={<CheckCircle2 size={12} />}
-                      label={fallback("agents.earnings_pill_3", "Outils inclus")}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <EarningCard
-                    label={fallback("agents.earning_1_label", "Avant WeHome")}
-                    value={fallback("agents.earning_1_value", "2-3 ventes/an")}
-                    sub={fallback("agents.earning_1_sub", "Stress, prospection, leads pourris")}
-                    muted
-                  />
-                  <EarningCard
-                    label={fallback("agents.earning_2_label", "Avec WeHome")}
-                    value={fallback("agents.earning_2_value", "6-9 ventes/an")}
-                    sub={fallback("agents.earning_2_sub", "Volume, qualité, marque forte")}
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -370,12 +300,12 @@ export default function AgentsPage() {
                 {fallback("agents.directory_badge", "Notre équipe")}
               </div>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground leading-tight">
-                {fallback("agents.directory_title", "Rencontre nos agents partenaires")}
+                {fallback("agents.directory_title", "Nos agents partenaires")}
               </h2>
               <p className="text-lg text-muted-foreground mt-4">
                 {fallback(
                   "agents.directory_subtitle",
-                  "Des professionnels triés sur le volet, partout au Maroc."
+                  "Les professionnels publiés sur WeHome."
                 )}
               </p>
             </motion.div>
@@ -391,13 +321,13 @@ export default function AgentsPage() {
                   {fallback("agents.no_agents", "Pas encore d'agents publiés")}
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">
-                  {fallback("agents.no_agents_sub", "Sois le premier à rejoindre le réseau.")}
+                  {fallback("agents.no_agents_sub", "Contactez-nous pour en savoir plus.")}
                 </p>
                 <Link
-                  href="/espace-agent/inscription"
+                  href="/contact"
                   className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full font-bold bg-primary text-white hover:-translate-y-0.5 transition-all"
                 >
-                  {fallback("agents.no_agents_cta", "Rejoindre")}
+                  {fallback("agents.no_agents_cta", "Nous contacter")}
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -478,24 +408,24 @@ export default function AgentsPage() {
             >
               <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide mb-5 shadow-sm">
                 <Zap size={12} />
-                {fallback("agents.final_badge", "Places limitées")}
+                {fallback("agents.final_badge", "Réseau d'agents")}
               </div>
               <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground leading-tight">
-                {fallback("agents.final_title", "Prêt à passer au niveau supérieur ?")}
+                {fallback("agents.final_title", "Envie de travailler avec nous ?")}
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground mt-5 leading-relaxed">
                 {fallback(
                   "agents.final_subtitle",
-                  "On sélectionne seulement les meilleurs agents pour chaque ville. Postule maintenant pour réserver ta place."
+                  "Parlez-nous de votre activité et de vos secteurs. Nous vous recontactons rapidement."
                 )}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10">
                 <Link
-                  href="/espace-agent/inscription"
+                  href="/contact"
                   className="group inline-flex items-center gap-2 px-8 py-4 rounded-[6px] font-bold bg-primary text-white shadow-xl shadow-black/5 hover:shadow-sm hover:shadow-black/5 hover:-translate-y-0.5 transition-all"
                 >
-                  {fallback("agents.final_cta_primary", "Rejoindre le réseau WeHome")}
+                  {fallback("agents.final_cta_primary", "Nous contacter")}
                   <ArrowRight
                     size={18}
                     className="group-hover:translate-x-1 transition-transform"
@@ -523,17 +453,6 @@ export default function AgentsPage() {
 /* ────────────────────────────────────────────────────────────────────────────
  * Sub-components
  * ────────────────────────────────────────────────────────────────────────── */
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div>
-      <div className="text-2xl md:text-3xl font-display font-bold text-white">{value}</div>
-      <div className="text-[11px] uppercase tracking-wider opacity-70 mt-1 leading-tight">
-        {label}
-      </div>
-    </div>
-  );
-}
 
 function FloatingCard({
   className,
@@ -650,43 +569,4 @@ function StepCard({
   );
 }
 
-function EarningCard({
-  label,
-  value,
-  sub,
-  muted = false,
-}: {
-  label: string;
-  value: string;
-  sub: string;
-  muted?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-2xl p-5 ${
-        muted
-          ? "bg-white/5 border border-white/10 text-white/60"
-          : "bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-xl"
-      }`}
-    >
-      <div
-        className={`text-[10px] font-bold uppercase tracking-wider ${muted ? "opacity-70" : "opacity-90"}`}
-      >
-        {label}
-      </div>
-      <div className="text-2xl font-display font-bold mt-2 leading-tight">{value}</div>
-      <div className={`text-xs mt-1.5 leading-snug ${muted ? "opacity-70" : "opacity-95"}`}>
-        {sub}
-      </div>
-    </div>
-  );
-}
 
-function Pill({ icon, label }: { icon: React.ReactNode; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 bg-white/10 text-white rounded-full px-3 py-1 text-[11px] font-semibold">
-      <span className="text-amber-300">{icon}</span>
-      {label}
-    </span>
-  );
-}

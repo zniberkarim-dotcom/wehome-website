@@ -89,7 +89,14 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="z-50 relative">
-            <Logo height={36} className={!solid ? "drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]" : ""} />
+            <Logo
+              height={36}
+              className={cn(
+                !solid && "drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]",
+                // On a phone the coloured wordmark is unreadable over a photo: white.
+                !solid && !mobileMenuOpen && "max-md:brightness-0 max-md:invert",
+              )}
+            />
           </Link>
 
           {/* Desktop nav */}
@@ -275,7 +282,10 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
 
           {/* Mobile burger */}
           <button
-            className="md:hidden p-2 text-foreground z-50 relative"
+            className={cn(
+              "md:hidden p-2 z-50 relative",
+              !solid && !mobileMenuOpen ? "text-white" : "text-foreground",
+            )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={t("nav.open_menu")}
           >

@@ -422,7 +422,7 @@ export default function FinancementPage() {
                 )}
               </button>
               <p className="text-[11px] text-muted-foreground text-center mt-1.5">
-                {t("financement.lead_cta_hint", "Gratuit · Réponse sous 24h · Sans engagement")}
+                {t("financement.lead_cta_hint", "Gratuit · Nous vous recontactons rapidement · Sans engagement")}
               </p>
             </motion.div>
 
@@ -457,7 +457,7 @@ export default function FinancementPage() {
                 {t("financement.lead_cta_capacity", "Valider ma capacité avec un expert bancaire")}
               </button>
               <p className="text-[11px] text-muted-foreground text-center mt-1.5">
-                {t("financement.lead_cta_hint", "Gratuit · Réponse sous 24h · Sans engagement")}
+                {t("financement.lead_cta_hint", "Gratuit · Nous vous recontactons rapidement · Sans engagement")}
               </p>
             </motion.div>
           </div>
@@ -708,7 +708,7 @@ function FinancementLeadModal({
                 <p className="text-sm text-muted-foreground mt-3 leading-relaxed max-w-sm mx-auto">
                   {fallback(
                     "financement.modal_success_body",
-                    "Notre partenaire bancaire vous contacte sous 24h pour étudier votre dossier en toute confidentialité."
+                    "Notre partenaire bancaire étudie votre dossier en toute confidentialité. Nous vous recontactons rapidement."
                   )}
                 </p>
                 <button
@@ -736,7 +736,7 @@ function FinancementLeadModal({
                   <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
                     {fallback(
                       "financement.modal_subtitle",
-                      "Laissez vos coordonnées : un expert bancaire vous appelle sous 24h pour étudier votre dossier."
+                      "Laissez vos coordonnées pour l'étude de votre dossier. Nous vous recontactons rapidement."
                     )}
                   </p>
                 </div>
@@ -849,7 +849,7 @@ function FinancementLeadModal({
                       </>
                     ) : (
                       <>
-                        {fallback("financement.modal_submit", "Recevoir un appel sous 24h")}
+                        {fallback("financement.modal_submit", "Être recontacté rapidement")}
                         <ArrowRight size={18} />
                       </>
                     )}
