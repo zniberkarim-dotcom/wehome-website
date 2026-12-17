@@ -100,7 +100,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-6">
             {/* Nav links */}
             <div className="flex items-center gap-6">
               {navLinks.map((link) =>
@@ -283,7 +283,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
           {/* Mobile burger */}
           <button
             className={cn(
-              "md:hidden p-2 z-50 relative",
+              "xl:hidden p-2 z-50 relative",
               !solid && !mobileMenuOpen ? "text-white" : "text-foreground",
             )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -302,7 +302,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-0 left-0 w-full h-screen bg-background border-b border-border/50 shadow-sm md:hidden pt-24 px-4 flex flex-col gap-4 overflow-y-auto"
+            className="absolute top-0 left-0 w-full h-screen bg-background border-b border-border/50 shadow-sm xl:hidden pt-24 px-4 flex flex-col gap-4 overflow-y-auto"
           >
             {navLinks.map((link) =>
               link.external ? (
