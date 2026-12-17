@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./Logo";
+import { InstallApp } from "@/components/InstallApp";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -94,7 +95,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
               className={cn(
                 !solid && "drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]",
                 // The coloured wordmark is unreadable on a dark header: white.
-                !solid && !mobileMenuOpen && "brightness-0 invert",
+                !solid && !mobileMenuOpen && "brightness-0 invert"
               )}
             />
           </Link>
@@ -284,7 +285,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
           <button
             className={cn(
               "xl:hidden p-2 z-50 relative",
-              !solid && !mobileMenuOpen ? "text-white" : "text-foreground",
+              !solid && !mobileMenuOpen ? "text-white" : "text-foreground"
             )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={t("nav.open_menu")}
@@ -302,120 +303,128 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-0 left-0 w-full h-screen bg-background border-b border-border/50 shadow-sm xl:hidden pt-24 px-4 flex flex-col gap-4 overflow-y-auto"
+            className="absolute top-0 left-0 w-full h-[100dvh] bg-background border-b border-border/50 shadow-sm xl:hidden pt-20 flex flex-col"
           >
-            {navLinks.map((link) =>
-              link.external ? (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-2xl font-display font-semibold text-foreground py-4 border-b border-border/50"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ) : (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="text-2xl font-display font-semibold text-foreground py-4 border-b border-border/50"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              )
-            )}
-
-            <Link
-              href="/favoris"
-              className="mt-4 px-6 py-4 rounded-xl font-bold text-center border border-border bg-card flex items-center justify-center gap-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Heart size={18} className={favoritesCount > 0 ? "fill-primary text-primary" : ""} />
-              {t("nav.my_favorites")}
-              {favoritesCount > 0 && (
-                <span className="ml-1 px-2 py-0.5 rounded-full bg-primary text-white text-xs font-bold">
-                  {favoritesCount}
-                </span>
-              )}
-            </Link>
-            <Link
-              href="/publier"
-              className="px-6 py-4 rounded-xl font-bold text-center bg-primary text-primary-foreground shadow-lg"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {t("nav.publish_property")}
-            </Link>
-
-            {/* Language switcher (mobile) */}
-            <div className="flex items-center justify-between px-1 py-3 border-t border-border/40 mt-2">
-              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                {t("nav.language")}
-              </span>
-              <LanguageSwitcher />
-            </div>
-
-            {/* Agent zone — mobile */}
-            <div className="mt-2 border-t border-border/40 pt-4">
-              {!loading &&
-                (agent ? (
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-3 mb-2">
-                      {agent.photo_url ? (
-                        <img
-                          src={agent.photo_url}
-                          alt={agent.prenom}
-                          className="w-10 h-10 rounded-full object-cover"
-                        />
-                      ) : (
-                        <span className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white bg-primary">
-                          {agent.prenom?.[0]}
-                          {agent.nom?.[0]}
-                        </span>
-                      )}
-                      <div>
-                        <p className="font-semibold text-foreground">
-                          {agent.prenom} {agent.nom}
-                        </p>
-                        <p className="text-xs text-muted-foreground">Agent WeHome</p>
-                      </div>
-                    </div>
-                    <Link
-                      href="/dashboard"
-                      className="flex items-center gap-2 py-3 text-base font-semibold text-foreground hover:text-primary transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <LayoutDashboard size={18} />
-                      {t("nav.my_dashboard")}
-                    </Link>
-                    <Link
-                      href="/dashboard/proprietes"
-                      className="flex items-center gap-2 py-3 text-base font-semibold text-foreground hover:text-primary transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <User size={18} />
-                      {t("nav.my_properties")}
-                    </Link>
-                    <button
-                      onClick={handleSignOut}
-                      className="flex items-center gap-2 py-3 text-base font-semibold text-red-500 hover:text-red-600 transition-colors"
-                    >
-                      <LogOut size={18} />
-                      {t("nav.logout")}
-                    </button>
-                  </div>
-                ) : (
-                  <Link
-                    href="/auth/login"
-                    className="flex items-center gap-2 py-3 text-base font-semibold text-muted-foreground hover:text-primary transition-colors"
+            {/* Only this part scrolls, so nothing passes under the logo. */}
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-10 flex flex-col gap-4">
+              {navLinks.map((link) =>
+                link.external ? (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-2xl font-display font-semibold text-foreground py-4 border-b border-border/50"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <LogIn size={18} />
-                    {t("nav.agent_portal")}
+                    {link.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className="text-2xl font-display font-semibold text-foreground py-4 border-b border-border/50"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.name}
                   </Link>
-                ))}
+                )
+              )}
+
+              <Link
+                href="/favoris"
+                className="mt-4 px-6 py-4 rounded-xl font-bold text-center border border-border bg-card flex items-center justify-center gap-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Heart
+                  size={18}
+                  className={favoritesCount > 0 ? "fill-primary text-primary" : ""}
+                />
+                {t("nav.my_favorites")}
+                {favoritesCount > 0 && (
+                  <span className="ml-1 px-2 py-0.5 rounded-full bg-primary text-white text-xs font-bold">
+                    {favoritesCount}
+                  </span>
+                )}
+              </Link>
+              <Link
+                href="/publier"
+                className="px-6 py-4 rounded-xl font-bold text-center bg-primary text-primary-foreground shadow-lg"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t("nav.publish_property")}
+              </Link>
+
+              {/* Language switcher (mobile) */}
+              <div className="flex items-center justify-between px-1 py-3 border-t border-border/40 mt-2">
+                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  {t("nav.language")}
+                </span>
+                <LanguageSwitcher />
+              </div>
+
+              <InstallApp className="px-1 text-muted-foreground" />
+
+              {/* Agent zone — mobile */}
+              <div className="mt-2 border-t border-border/40 pt-4">
+                {!loading &&
+                  (agent ? (
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center gap-3 mb-2">
+                        {agent.photo_url ? (
+                          <img
+                            src={agent.photo_url}
+                            alt={agent.prenom}
+                            className="w-10 h-10 rounded-full object-cover"
+                          />
+                        ) : (
+                          <span className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white bg-primary">
+                            {agent.prenom?.[0]}
+                            {agent.nom?.[0]}
+                          </span>
+                        )}
+                        <div>
+                          <p className="font-semibold text-foreground">
+                            {agent.prenom} {agent.nom}
+                          </p>
+                          <p className="text-xs text-muted-foreground">Agent WeHome</p>
+                        </div>
+                      </div>
+                      <Link
+                        href="/dashboard"
+                        className="flex items-center gap-2 py-3 text-base font-semibold text-foreground hover:text-primary transition-colors"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <LayoutDashboard size={18} />
+                        {t("nav.my_dashboard")}
+                      </Link>
+                      <Link
+                        href="/dashboard/proprietes"
+                        className="flex items-center gap-2 py-3 text-base font-semibold text-foreground hover:text-primary transition-colors"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <User size={18} />
+                        {t("nav.my_properties")}
+                      </Link>
+                      <button
+                        onClick={handleSignOut}
+                        className="flex items-center gap-2 py-3 text-base font-semibold text-red-500 hover:text-red-600 transition-colors"
+                      >
+                        <LogOut size={18} />
+                        {t("nav.logout")}
+                      </button>
+                    </div>
+                  ) : (
+                    <Link
+                      href="/auth/login"
+                      className="flex items-center gap-2 py-3 text-base font-semibold text-muted-foreground hover:text-primary transition-colors"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      <LogIn size={18} />
+                      {t("nav.agent_portal")}
+                    </Link>
+                  ))}
+              </div>
             </div>
           </motion.div>
         )}
