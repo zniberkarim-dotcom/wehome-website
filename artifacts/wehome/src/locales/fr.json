@@ -504,7 +504,7 @@
     "why1_title": "Pas un algorithme. Un expert.",
     "why1_body": "Contrairement aux estimateurs automatiques, votre bien est analysé par un agent qui connaît votre quartier, ses prix réels, et les transactions récentes — pas seulement des moyennes nationales.",
     "why2_title": "Basée sur les vraies transactions",
-    "why2_body": "Nous accédons aux données des transactions effectivement réalisées à Casablanca — pas aux prix affichés. La différence peut atteindre 15 à 20% selon le quartier.",
+    "why2_body": "Nous accédons aux données des transactions effectivement réalisées à Casablanca — pas aux prix affichés.",
     "why3_title": "Sans engagement, sans pression",
     "why3_body": "Notre estimation est gratuite et sans obligation. Nous pensons que la confiance se construit avant la signature, pas après.",
     "faq_title": "Questions fréquentes",
@@ -531,7 +531,7 @@
     "adv1_title": "CRM Professionnel Gratuit",
     "adv1_desc": "Gérez vos leads, suivez vos transactions et organisez votre pipeline depuis un seul outil.",
     "adv2_title": "Votre Fiche Agent sur wehome.ma",
-    "adv2_desc": "Votre profil professionnel visible par des milliers d'acheteurs et vendeurs chaque mois.",
+    "adv2_desc": "Votre profil professionnel visible sur wehome.ma par les acheteurs et les vendeurs.",
     "adv3_title": "Leads & Commissions",
     "adv3_desc": "Recevez des leads qualifiés correspondant à vos zones et gagnez des commissions sur chaque transaction.",
     "tiers_title": "Trois niveaux de partenariat",
@@ -724,9 +724,9 @@
   "stats": {
     "clients_value": "Vérifiées",
     "clients_label": "annonces avant publication",
-    "cities_value": "5 villes",
-    "cities_label": "Casa · Rabat · Marra · Tanger · et plus",
-    "prices_value": "Temps réel",
+    "cities_value": "Prix de référence",
+    "cities_label": "dans les principales villes du Maroc",
+    "prices_value": "Mis à jour chaque semaine",
     "prices_label": "Prix du marché actualisés"
   },
   "services": {

@@ -134,7 +134,7 @@ export default function EspaceAgentPage() {
                 Se connecter
               </Link>
               <Link
-                href="/contact"
+                href="/network"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg"
                 style={{
                   background: "hsl(var(--primary))",
@@ -196,7 +196,7 @@ export default function EspaceAgentPage() {
                   l'infrastructure WeHome — données, visibilité, et outils de suivi.
                 </p>
                 <Link
-                  href="/contact"
+                  href="/network"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-colors"
                 >
                   Nous contacter
@@ -230,14 +230,14 @@ export default function EspaceAgentPage() {
           <div className="max-w-2xl mx-auto px-4 text-center">
             <FadeUp>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-5">
-                Une question sur l'espace agent ?
+                Prêt à rejoindre le réseau ?
               </h2>
               <p className="text-white/50 mb-10 text-lg">
-                Écrivez-nous. Nous vous recontactons rapidement.
+                Déposez votre candidature. Nous vous recontactons rapidement.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href="/contact"
+                  href="/network"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-white hover:-translate-y-0.5 transition-all"
                   style={{
                     background: "hsl(var(--primary))",

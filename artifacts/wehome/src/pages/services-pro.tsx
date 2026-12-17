@@ -551,7 +551,7 @@ export default function ServicesProPage() {
                 Sur une vente à 2M MAD, vous économisez environ 25 000 MAD vs agence classique.
               </div>
               <div className="text-sm text-muted-foreground mt-1">
-                Pour le même niveau de service. Et 100 % plus de visibilité qu'Avito seul.
+                Pour le même niveau de service.
               </div>
             </div>
           </div>

@@ -204,7 +204,7 @@ export default function PortalLoginPage() {
         <p className="text-center text-sm text-muted-foreground mt-6">
           Pas encore partenaire ?{" "}
           <Link
-            href="/contact"
+            href="/network"
             className="text-primary font-semibold hover:underline"
           >
             Nous contacter →

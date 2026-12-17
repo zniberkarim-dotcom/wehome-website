@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { AuthProvider } from "@/context/AuthContext";
 import "@/lib/i18n"; // initialise i18next (FR/EN/ZH) — must run before any t() call
+import NetworkPage from "@/pages/network";
 import HomePage from "@/pages/home";
 import BiensPage from "@/pages/biens";
 import BienPage from "@/pages/bien";
@@ -99,7 +100,7 @@ function Router() {
       <Route path="/acheter">{() => <RedirectTo to="/biens?transaction=Vente" />}</Route>
       <Route path="/louer">{() => <RedirectTo to="/biens?transaction=Location" />}</Route>
       <Route path="/bien/:id" component={BienPage} />
-      <Route path="/network">{() => <RedirectTo to="/contact" />}</Route>
+      <Route path="/network" component={NetworkPage} />
       <Route path="/a-propos" component={AProposPage} />
       <Route path="/estimer" component={EstimerPage} />
       <Route path="/financement" component={FinancementPage} />
@@ -121,7 +122,7 @@ function Router() {
       {/* Espace Agent portal */}
       <Route path="/espace-agent" component={EspaceAgentPage} />
       <Route path="/espace-agent/login" component={PortalLoginPage} />
-      <Route path="/espace-agent/inscription">{() => <RedirectTo to="/contact" />}</Route>
+      <Route path="/espace-agent/inscription">{() => <RedirectTo to="/network" />}</Route>
       <Route path="/espace-agent/dashboard" component={PortalDashboardHome} />
       <Route path="/espace-agent/dashboard/biens" component={PortalBiensPage} />
       <Route path="/espace-agent/dashboard/leads" component={PortalLeadsPage} />
@@ -136,7 +137,7 @@ function Router() {
 
       {/* Auth */}
       <Route path="/auth/login" component={LoginPage} />
-      <Route path="/auth/signup">{() => <RedirectTo to="/contact" />}</Route>
+      <Route path="/auth/signup">{() => <RedirectTo to="/network" />}</Route>
 
       {/* Dashboard (protected — each page checks auth internally) */}
       <Route path="/dashboard" component={DashboardIndexPage} />

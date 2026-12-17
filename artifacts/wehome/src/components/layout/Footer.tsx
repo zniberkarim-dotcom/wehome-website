@@ -101,6 +101,11 @@ export function Footer() {
                   {t("footer.about")}
                 </Link>
               </li>
+              <li>
+                <Link href="/network" className="hover:text-primary transition-colors">
+                  {t("footer.join_network")}
+                </Link>
+              </li>
             </ul>
           </div>
 

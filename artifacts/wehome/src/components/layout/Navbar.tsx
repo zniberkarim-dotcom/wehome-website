@@ -93,8 +93,8 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
               height={36}
               className={cn(
                 !solid && "drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]",
-                // On a phone the coloured wordmark is unreadable over a photo: white.
-                !solid && !mobileMenuOpen && "max-md:brightness-0 max-md:invert",
+                // The coloured wordmark is unreadable on a dark header: white.
+                !solid && !mobileMenuOpen && "brightness-0 invert",
               )}
             />
           </Link>

@@ -504,7 +504,7 @@
     "why1_title": "Not an algorithm. An expert.",
     "why1_body": "Unlike automatic estimators, your property is analyzed by an agent who knows your neighborhood, its real prices, and recent transactions — not just national averages.",
     "why2_title": "Based on real transactions",
-    "why2_body": "We access data on actual transactions completed in Casablanca — not asking prices. The difference can reach 15 to 20% depending on the neighborhood.",
+    "why2_body": "We access data on actual transactions completed in Casablanca — not asking prices.",
     "why3_title": "No commitment, no pressure",
     "why3_body": "Our estimate is free and without obligation. We believe trust is built before the signature, not after.",
     "faq_title": "Frequently asked questions",
@@ -531,7 +531,7 @@
     "adv1_title": "Free professional CRM",
     "adv1_desc": "Manage your leads, track your transactions and organize your pipeline from a single tool.",
     "adv2_title": "Your agent profile on wehome.ma",
-    "adv2_desc": "Your professional profile seen by thousands of buyers and sellers every month.",
+    "adv2_desc": "Your professional profile, visible to buyers and sellers on wehome.ma.",
     "adv3_title": "Leads & commissions",
     "adv3_desc": "Receive qualified leads matching your zones and earn commissions on every transaction.",
     "tiers_title": "Three partnership tiers",
@@ -724,9 +724,9 @@
   "stats": {
     "clients_value": "Verified",
     "clients_label": "listings before publication",
-    "cities_value": "5 cities",
-    "cities_label": "Casa · Rabat · Marrakech · Tangier · and more",
-    "prices_value": "Real time",
+    "cities_value": "Reference prices",
+    "cities_label": "in Morocco's main cities",
+    "prices_value": "Updated weekly",
     "prices_label": "Market prices, kept current"
   },
   "services": {
