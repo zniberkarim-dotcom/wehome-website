@@ -22,7 +22,7 @@
 --   2. Deploy the Edge Function `notify-lead` (see template below).
 --   3. Set Edge Function env vars in the dashboard:
 --        - WHATSAPP_API_TOKEN (Whapi/Twilio/360dialog — your choice)
---        - WHATSAPP_AGENT_NUMBERS (comma-separated: +212611111111,+212622222222)
+--        - WHATSAPP_AGENT_NUMBERS (comma-separated, set in the dashboard — never written here)
 --        - SLACK_WEBHOOK_URL (optional)
 --        - RESEND_API_KEY (optional, for email)
 -- ─────────────────────────────────────────────────────────────────────────────
