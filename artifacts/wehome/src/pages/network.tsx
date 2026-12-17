@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { motion } from "framer-motion";
 import { BarChart3, Globe, Coins, Check, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -71,9 +72,7 @@ export default function NetworkPage() {
     },
   ];
 
-  const STATS = [
-    { value: t("network.stat_villes_value"), label: t("network.stat_villes_label") },
-  ];
+  const STATS = [{ value: t("network.stat_villes_value"), label: t("network.stat_villes_label") }];
   const [form, setForm] = useState<FormState>(emptyForm);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -133,92 +132,93 @@ export default function NetworkPage() {
       <Navbar theme="dark" />
 
       {/* ── 1. HERO ── */}
-      <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=80"
-            alt="WeHome Network"
-            className="w-full h-full object-cover object-center"
-            loading="eager"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 50%, rgba(15,15,15,1) 100%)",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-          >
-            <span
+      {!success && (
+        <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=80"
+              alt="WeHome Network"
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+            />
+            <div
+              className="absolute inset-0"
               style={{
-                display: "inline-block",
-                background: "rgba(139,26,46,0.25)",
-                border: "1px solid rgba(139,26,46,0.5)",
-                backdropFilter: "blur(6px)",
-                padding: "5px 16px",
-                borderRadius: "999px",
-                fontSize: "11px",
-                fontWeight: 400,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "rgba(255,255,255,0.75)",
-                marginBottom: "28px",
+                background:
+                  "linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.7) 50%, rgba(15,15,15,1) 100%)",
               }}
+            />
+          </div>
+
+          <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
             >
               <span
                 style={{
-                  color: "hsl(var(--primary))",
-                  fontSize: "7px",
-                  verticalAlign: "middle",
-                  marginRight: "8px",
+                  display: "inline-block",
+                  background: "rgba(139,26,46,0.25)",
+                  border: "1px solid rgba(139,26,46,0.5)",
+                  backdropFilter: "blur(6px)",
+                  padding: "5px 16px",
+                  borderRadius: "999px",
+                  fontSize: "11px",
+                  fontWeight: 400,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.75)",
+                  marginBottom: "28px",
                 }}
               >
-                ◆
+                <span
+                  style={{
+                    color: "hsl(var(--primary))",
+                    fontSize: "7px",
+                    verticalAlign: "middle",
+                    marginRight: "8px",
+                  }}
+                >
+                  ◆
+                </span>
+                {t("network.badge")}
               </span>
-              {t("network.badge")}
-            </span>
 
-            <h1
-              className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] tracking-tight mb-6"
-              style={{ color: "#FFFFFF", textShadow: "0 2px 16px rgba(0,0,0,0.5)" }}
-            >
-              {t("network.hero_title_line1")}
-              <br />
-              <span style={{ color: "hsl(var(--primary))" }}>WeHome</span>{" "}
-              {t("network.hero_title_line2")}
-            </h1>
+              <h1
+                className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] tracking-tight mb-6"
+                style={{ color: "#FFFFFF", textShadow: "0 2px 16px rgba(0,0,0,0.5)" }}
+              >
+                {t("network.hero_title_line1")}
+                <br />
+                <span style={{ color: "#F2B8C2" }}>WeHome</span> {t("network.hero_title_line2")}
+              </h1>
 
-            <p
-              className="text-lg md:text-xl max-w-2xl mx-auto font-medium mb-10"
-              style={{ color: "rgba(255,255,255,0.8)", textShadow: "0 1px 6px rgba(0,0,0,0.4)" }}
-            >
-              {t("network.hero_subtitle_part1")}
-              <span style={{ color: "rgba(255,255,255,0.95)", fontWeight: 600 }}>
-                {" "}
-                {t("network.hero_subtitle_part2")}
-              </span>
-            </p>
+              <p
+                className="text-lg md:text-xl max-w-2xl mx-auto font-medium mb-10"
+                style={{ color: "rgba(255,255,255,0.8)", textShadow: "0 1px 6px rgba(0,0,0,0.4)" }}
+              >
+                {t("network.hero_subtitle_part1")}
+                <span style={{ color: "rgba(255,255,255,0.95)", fontWeight: 600 }}>
+                  {" "}
+                  {t("network.hero_subtitle_part2")}
+                </span>
+              </p>
 
-            <button
-              onClick={scrollToForm}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-[6px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
-              style={{
-                background: "hsl(var(--primary))",
-                boxShadow: "0 8px 32px rgba(139,26,46,0.4)",
-              }}
-            >
-              {t("network.hero_cta")}
-            </button>
-          </motion.div>
-        </div>
-      </section>
+              <button
+                onClick={scrollToForm}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-[6px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                style={{
+                  background: "hsl(var(--primary))",
+                  boxShadow: "0 8px 32px rgba(139,26,46,0.4)",
+                }}
+              >
+                {t("network.hero_cta")}
+              </button>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* ── 2. AVANTAGES ── */}
       <section className="py-24 px-4 sm:px-6 lg:px-8" style={{ background: "#0F0F0F" }}>
@@ -408,24 +408,26 @@ export default function NetworkPage() {
             </div>
 
             {success ? (
-              <div
-                className="rounded-2xl p-12 text-center"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                }}
-              >
+              <SuccessAnchor>
                 <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
-                  style={{ background: "rgba(139,26,46,0.2)" }}
+                  className="rounded-2xl p-12 text-center"
+                  style={{
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                  }}
                 >
-                  <Check size={32} style={{ color: "hsl(var(--primary))" }} />
+                  <div
+                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+                    style={{ background: "rgba(139,26,46,0.2)" }}
+                  >
+                    <Check size={32} style={{ color: "hsl(var(--primary))" }} />
+                  </div>
+                  <h3 className="text-2xl font-display font-bold text-white mb-3">
+                    {t("network.success_title")}
+                  </h3>
+                  <p className="text-white/60 leading-relaxed">{t("network.success_body")}</p>
                 </div>
-                <h3 className="text-2xl font-display font-bold text-white mb-3">
-                  {t("network.success_title")}
-                </h3>
-                <p className="text-white/60 leading-relaxed">{t("network.success_body")}</p>
-              </div>
+              </SuccessAnchor>
             ) : (
               <form
                 onSubmit={handleSubmit}

@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -28,11 +29,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import {
-  PROPERTY_TYPES,
-  submitParticulierProperty,
-  type ParticulierSubmission,
-} from "@/lib/data";
+import { PROPERTY_TYPES, submitParticulierProperty, type ParticulierSubmission } from "@/lib/data";
 import {
   MAX_PHOTOS,
   PHOTO_TYPES,
@@ -121,7 +118,10 @@ export default function PublierPage() {
     }
     setUploadErrors(errors);
     if (queue.length === 0) return;
-    setPhotos((prev) => [...prev, ...queue.map(({ slot }) => ({ slot, url: "", uploading: true }))]);
+    setPhotos((prev) => [
+      ...prev,
+      ...queue.map(({ slot }) => ({ slot, url: "", uploading: true })),
+    ]);
     setProgress((p) => ({ done: p.done, total: p.total + queue.length }));
 
     await inParallel(
@@ -138,9 +138,9 @@ export default function PublierPage() {
           setUploadErrors((prev) => [...prev, { name: file.name, code }]);
         }
         setProgress((p) =>
-          p.done + 1 >= p.total ? { done: 0, total: 0 } : { done: p.done + 1, total: p.total },
+          p.done + 1 >= p.total ? { done: 0, total: 0 } : { done: p.done + 1, total: p.total }
         );
-      }),
+      })
     );
   };
 
@@ -214,106 +214,112 @@ export default function PublierPage() {
   // ── UI ─────────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Navbar theme="dark" />
+      <Navbar theme={success ? "light" : "dark"} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 bg-gradient-to-br from-primary via-primary to-primary/80 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_30%,white_0%,transparent_50%),radial-gradient(circle_at_80%_70%,white_0%,transparent_50%)]" />
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide mb-5">
-            <Sparkles size={14} />
-            {t("publier.hero_badge")}
-          </div>
-          <h1 className="text-4xl md:text-6xl font-display font-bold leading-tight">
-            {t("publier.hero_title")}
-          </h1>
-          <p className="text-lg md:text-xl mt-5 opacity-95 leading-relaxed max-w-2xl mx-auto">
-            {t("publier.hero_subtitle")}
-          </p>
+      {!success && (
+        <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 bg-gradient-to-br from-primary via-primary to-primary/80 text-white overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_30%,white_0%,transparent_50%),radial-gradient(circle_at_80%_70%,white_0%,transparent_50%)]" />
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide mb-5">
+              <Sparkles size={14} />
+              {t("publier.hero_badge")}
+            </div>
+            <h1 className="text-4xl md:text-6xl font-display font-bold leading-tight">
+              {t("publier.hero_title")}
+            </h1>
+            <p className="text-lg md:text-xl mt-5 opacity-95 leading-relaxed max-w-2xl mx-auto">
+              {t("publier.hero_subtitle")}
+            </p>
 
-          <div className="flex flex-wrap justify-center gap-2 mt-8">
-            <Pill icon={<ShieldCheck size={14} />} label={t("publier.pill_validation")} />
-            <Pill icon={<Clock size={14} />} label={t("publier.pill_24h")} />
-            <Pill icon={<CheckCircle2 size={14} />} label={t("publier.pill_free")} />
+            <div className="flex flex-wrap justify-center gap-2 mt-8">
+              <Pill icon={<ShieldCheck size={14} />} label={t("publier.pill_validation")} />
+              <Pill icon={<Clock size={14} />} label={t("publier.pill_24h")} />
+              <Pill icon={<CheckCircle2 size={14} />} label={t("publier.pill_free")} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ─── Service Pro upsell banner ─────────────────────────────────── */}
-      <section className="py-8 md:py-10 bg-gradient-to-br from-amber-50 via-orange-50/40 to-rose-50/30 border-b border-amber-100/60">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="relative bg-white rounded-3xl shadow-xl shadow-black/5/5 border border-amber-200/50 overflow-hidden"
-          >
-            <div className="absolute -right-20 -top-20 w-64 h-64 bg-gradient-to-br from-amber-200/40 to-rose-200/40 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -left-16 -bottom-16 w-56 h-56 bg-gradient-to-tr from-primary/10 to-amber-200/30 rounded-full blur-3xl pointer-events-none" />
+      {!success && (
+        <section className="py-8 md:py-10 bg-gradient-to-br from-amber-50 via-orange-50/40 to-rose-50/30 border-b border-amber-100/60">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="relative bg-white rounded-3xl shadow-xl shadow-black/5/5 border border-amber-200/50 overflow-hidden"
+            >
+              <div className="absolute -right-20 -top-20 w-64 h-64 bg-gradient-to-br from-amber-200/40 to-rose-200/40 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -left-16 -bottom-16 w-56 h-56 bg-gradient-to-tr from-primary/10 to-amber-200/30 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="relative grid lg:grid-cols-[1fr_auto] gap-6 p-6 md:p-8 items-center">
-              <div>
-                <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide mb-3 shadow-sm">
-                  <Sparkles size={12} />
-                  {t("publier.upsell_badge", "Service Pro WeHome")}
-                </div>
-                <h3 className="text-xl md:text-2xl font-display font-bold text-foreground leading-tight">
-                  {t("publier.upsell_title_part1", "Vous voulez que votre annonce")}{" "}
-                  <span className="text-primary">
-                    {t("publier.upsell_title_part2", "performe vraiment")}
-                  </span>{" "}
-                  ?
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground mt-2 leading-relaxed max-w-2xl">
-                  {t(
-                    "publier.upsell_subtitle",
-                    "Photos retouchées par IA, home staging virtuel, immersion 3D et conseils pro pour mieux présenter votre bien."
-                  )}{" "}
-                  <strong className="text-foreground">
-                    {t("publier.upsell_price", "À partir de 1 990 MAD.")}
-                  </strong>
-                </p>
+              <div className="relative grid lg:grid-cols-[1fr_auto] gap-6 p-6 md:p-8 items-center">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide mb-3 shadow-sm">
+                    <Sparkles size={12} />
+                    {t("publier.upsell_badge", "Service Pro WeHome")}
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-foreground leading-tight">
+                    {t("publier.upsell_title_part1", "Vous voulez que votre annonce")}{" "}
+                    <span className="text-primary">
+                      {t("publier.upsell_title_part2", "performe vraiment")}
+                    </span>{" "}
+                    ?
+                  </h3>
+                  <p className="text-sm md:text-base text-muted-foreground mt-2 leading-relaxed max-w-2xl">
+                    {t(
+                      "publier.upsell_subtitle",
+                      "Photos retouchées par IA, home staging virtuel, immersion 3D et conseils pro pour mieux présenter votre bien."
+                    )}{" "}
+                    <strong className="text-foreground">
+                      {t("publier.upsell_price", "À partir de 1 990 MAD.")}
+                    </strong>
+                  </p>
 
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <FeatureChip
-                    icon={<Wand2 size={12} />}
-                    label={t("publier.upsell_feat_ai", "Photos IA")}
-                  />
-                  <FeatureChip
-                    icon={<Sofa size={12} />}
-                    label={t("publier.upsell_feat_staging", "Home staging virtuel")}
-                  />
-                  <FeatureChip
-                    icon={<Box size={12} />}
-                    label={t("publier.upsell_feat_3d", "Visite 3D")}
-                  />
-                  <FeatureChip
-                    icon={<TrendingUp size={12} />}
-                    label={t("publier.upsell_feat_diffusion", "Diffusion premium")}
-                  />
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    <FeatureChip
+                      icon={<Wand2 size={12} />}
+                      label={t("publier.upsell_feat_ai", "Photos IA")}
+                    />
+                    <FeatureChip
+                      icon={<Sofa size={12} />}
+                      label={t("publier.upsell_feat_staging", "Home staging virtuel")}
+                    />
+                    <FeatureChip
+                      icon={<Box size={12} />}
+                      label={t("publier.upsell_feat_3d", "Visite 3D")}
+                    />
+                    <FeatureChip
+                      icon={<TrendingUp size={12} />}
+                      label={t("publier.upsell_feat_diffusion", "Diffusion premium")}
+                    />
+                  </div>
                 </div>
+
+                <Link
+                  href="/services-pro"
+                  className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] font-bold bg-foreground text-background shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all whitespace-nowrap"
+                >
+                  {t("publier.upsell_cta", "Découvrir les packs")}
+                  <ArrowRight
+                    size={16}
+                    className="group-hover:translate-x-0.5 transition-transform"
+                  />
+                </Link>
               </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
-              <Link
-                href="/services-pro"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] font-bold bg-foreground text-background shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all whitespace-nowrap"
-              >
-                {t("publier.upsell_cta", "Découvrir les packs")}
-                <ArrowRight
-                  size={16}
-                  className="group-hover:translate-x-0.5 transition-transform"
-                />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="flex-1 py-10 md:py-16">
+      <section className={`flex-1 py-10 md:py-16 ${success ? "!pt-28" : ""}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
             {success ? (
-              <SuccessState key="success" onPublishAnother={() => location.reload()} />
+              <SuccessAnchor key="success">
+                <SuccessState key="success" onPublishAnother={() => location.reload()} />
+              </SuccessAnchor>
             ) : (
               <motion.form
                 key="form"
@@ -552,7 +558,10 @@ export default function PublierPage() {
 
                     {progress.total > 0 && (
                       <p className="mt-2 text-sm text-muted-foreground" role="status">
-                        {t("publier.photo_progress", { done: progress.done, total: progress.total })}
+                        {t("publier.photo_progress", {
+                          done: progress.done,
+                          total: progress.total,
+                        })}
                       </p>
                     )}
                     {uploadErrors.length > 0 && (
@@ -860,7 +869,10 @@ function SuccessState({ onPublishAnother }: { onPublishAnother: () => void }) {
                 {t("publier.success_upsell_badge", "Prochaine étape")}
               </div>
               <h3 className="text-xl md:text-2xl font-display font-bold text-foreground leading-tight">
-                {t("publier.success_upsell_title", "Mettez votre annonce en valeur avec Service Pro")}
+                {t(
+                  "publier.success_upsell_title",
+                  "Mettez votre annonce en valeur avec Service Pro"
+                )}
               </h3>
               <p className="text-sm md:text-base text-muted-foreground mt-2 leading-relaxed">
                 {t(

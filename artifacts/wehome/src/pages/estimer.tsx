@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -289,7 +290,6 @@ export default function EstimerPage() {
         message: message.trim() || undefined,
       });
       setSuccess(true);
-      setTimeout(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch {
       setSubmitError(t("estimer.err_generic"));
     } finally {
@@ -312,116 +312,118 @@ export default function EstimerPage() {
   // ─────────────────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
-      <Navbar theme="dark" />
+      <Navbar theme={success ? "light" : "dark"} />
 
       {/* ══════════════════════════════════════════════════════════════════════
           SECTION 1 — HERO
       ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-16 overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80"
-            alt="Belle propriété casablancaise"
-            className="w-full h-full object-cover object-center"
-            loading="eager"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.65) 100%)",
-            }}
-          />
-        </div>
+      {!success && (
+        <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-16 overflow-hidden">
+          {/* Background */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80"
+              alt="Belle propriété casablancaise"
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.65) 100%)",
+              }}
+            />
+          </div>
 
-        <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full"
-            style={{
-              background: "rgba(255,255,255,0.1)",
-              border: "1px solid rgba(255,255,255,0.2)",
-            }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-xs font-semibold tracking-wider text-white/80 uppercase">
-              {t("estimer.hero_badge")}
-            </span>
-          </motion.div>
+          <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full"
+              style={{
+                background: "rgba(255,255,255,0.1)",
+                border: "1px solid rgba(255,255,255,0.2)",
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+              <span className="text-xs font-semibold tracking-wider text-white/80 uppercase">
+                {t("estimer.hero_badge")}
+              </span>
+            </motion.div>
 
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-bold text-white leading-[1.1] tracking-tight mb-6"
-            style={{
-              fontSize: "clamp(2.4rem, 6vw, 4.8rem)",
-              textShadow: "0 2px 20px rgba(0,0,0,0.5)",
-            }}
-          >
-            {t("estimer.hero_title_line1")}
-            <br className="hidden sm:block" /> {t("estimer.hero_title_line2")}
-          </motion.h1>
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-bold text-white leading-[1.1] tracking-tight mb-6"
+              style={{
+                fontSize: "clamp(2.4rem, 6vw, 4.8rem)",
+                textShadow: "0 2px 20px rgba(0,0,0,0.5)",
+              }}
+            >
+              {t("estimer.hero_title_line1")}
+              <br className="hidden sm:block" /> {t("estimer.hero_title_line2")}
+            </motion.h1>
 
-          {/* Sub */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="text-base md:text-lg font-light leading-relaxed mb-10 max-w-2xl mx-auto"
-            style={{ color: "rgba(255,255,255,0.72)", textShadow: "0 1px 8px rgba(0,0,0,0.4)" }}
-          >
-            {t("estimer.hero_subtitle")}
-          </motion.p>
+            {/* Sub */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base md:text-lg font-light leading-relaxed mb-10 max-w-2xl mx-auto"
+              style={{ color: "rgba(255,255,255,0.72)", textShadow: "0 1px 8px rgba(0,0,0,0.4)" }}
+            >
+              {t("estimer.hero_subtitle")}
+            </motion.p>
 
-          {/* CTA */}
-          <motion.button
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.56 }}
-            onClick={scrollToForm}
-            className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white shadow-sm hover:-translate-y-1 transition-all duration-300"
-            style={{
-              background: "hsl(var(--primary))",
-              boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
-            }}
-          >
-            {t("estimer.hero_cta")}
-            <ChevronDown size={18} />
-          </motion.button>
+            {/* CTA */}
+            <motion.button
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.56 }}
+              onClick={scrollToForm}
+              className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white shadow-sm hover:-translate-y-1 transition-all duration-300"
+              style={{
+                background: "hsl(var(--primary))",
+                boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
+              }}
+            >
+              {t("estimer.hero_cta")}
+              <ChevronDown size={18} />
+            </motion.button>
 
-          {/* Trust indicators */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8"
-          >
-            {[
-              { icon: Home, text: t("estimer.trust_1") },
-              { icon: User, text: t("estimer.trust_2") },
-              { icon: Zap, text: t("estimer.trust_3") },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2">
-                <Icon size={15} style={{ color: "rgba(255,255,255,0.55)" }} />
-                <span className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  {text}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+            {/* Trust indicators */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8"
+            >
+              {[
+                { icon: Home, text: t("estimer.trust_1") },
+                { icon: User, text: t("estimer.trust_2") },
+                { icon: Zap, text: t("estimer.trust_3") },
+              ].map(({ icon: Icon, text }) => (
+                <div key={text} className="flex items-center gap-2">
+                  <Icon size={15} style={{ color: "rgba(255,255,255,0.55)" }} />
+                  <span className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.6)" }}>
+                    {text}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* ══════════════════════════════════════════════════════════════════════
           SECTION 2 — FORM
       ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-secondary/30" ref={formRef}>
+      <section className={`py-20 bg-secondary/30 ${success ? "!pt-28" : ""}`} ref={formRef}>
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <div className="bg-white rounded-3xl shadow-sm border border-border/40 overflow-hidden">
             {/* ── Progress bar ── */}
@@ -461,58 +463,60 @@ export default function EstimerPage() {
               <AnimatePresence mode="wait" custom={direction}>
                 {success ? (
                   /* ── Success ── */
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="py-8 text-center"
-                  >
-                    <div
-                      className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
-                      style={{ background: "rgba(139,26,46,0.08)" }}
+                  <SuccessAnchor key="success">
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      className="py-8 text-center"
                     >
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                      <div
+                        className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+                        style={{ background: "rgba(139,26,46,0.08)" }}
                       >
-                        <CheckCircle2 size={40} style={{ color: "hsl(var(--primary))" }} />
-                      </motion.div>
-                    </div>
-                    <h2 className="font-display font-bold text-foreground text-2xl mb-3">
-                      {t("estimer.success_title")}
-                    </h2>
-                    <p className="text-muted-foreground leading-relaxed mb-8 max-w-sm mx-auto">
-                      {t("estimer.success_body_part1")} <strong>{prenom}</strong>
-                      {t("estimer.success_body_part2")} <strong>{quartier}</strong>{" "}
-                      {t("estimer.success_body_part3")}
-                      <br />
-                      <br />
-                      {t("estimer.success_body_part4")}
-                    </p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                      <Link
-                        href={
-                          quartier && quartier !== "Autre"
-                            ? `/biens?ville=${encodeURIComponent(quartier)}`
-                            : "/biens"
-                        }
-                        className="px-7 py-3 rounded-xl font-bold text-sm text-white hover:-translate-y-0.5 transition-all duration-200"
-                        style={{ background: "hsl(var(--primary))" }}
-                      >
-                        {quartier && quartier !== "Autre"
-                          ? `${t("estimer.success_see_biens")} ${quartier}`
-                          : t("estimer.success_see_biens_generic", "Voir les biens disponibles")}
-                      </Link>
-                      <Link
-                        href="/"
-                        className="px-7 py-3 rounded-xl font-semibold text-sm text-foreground/70 hover:text-foreground border border-border/50 hover:border-border transition-colors"
-                      >
-                        {t("estimer.success_home")}
-                      </Link>
-                    </div>
-                  </motion.div>
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                        >
+                          <CheckCircle2 size={40} style={{ color: "hsl(var(--primary))" }} />
+                        </motion.div>
+                      </div>
+                      <h2 className="font-display font-bold text-foreground text-2xl mb-3">
+                        {t("estimer.success_title")}
+                      </h2>
+                      <p className="text-muted-foreground leading-relaxed mb-8 max-w-sm mx-auto">
+                        {t("estimer.success_body_part1")} <strong>{prenom}</strong>
+                        {t("estimer.success_body_part2")} <strong>{quartier}</strong>{" "}
+                        {t("estimer.success_body_part3")}
+                        <br />
+                        <br />
+                        {t("estimer.success_body_part4")}
+                      </p>
+                      <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <Link
+                          href={
+                            quartier && quartier !== "Autre"
+                              ? `/biens?ville=${encodeURIComponent(quartier)}`
+                              : "/biens"
+                          }
+                          className="px-7 py-3 rounded-xl font-bold text-sm text-white hover:-translate-y-0.5 transition-all duration-200"
+                          style={{ background: "hsl(var(--primary))" }}
+                        >
+                          {quartier && quartier !== "Autre"
+                            ? `${t("estimer.success_see_biens")} ${quartier}`
+                            : t("estimer.success_see_biens_generic", "Voir les biens disponibles")}
+                        </Link>
+                        <Link
+                          href="/"
+                          className="px-7 py-3 rounded-xl font-semibold text-sm text-foreground/70 hover:text-foreground border border-border/50 hover:border-border transition-colors"
+                        >
+                          {t("estimer.success_home")}
+                        </Link>
+                      </div>
+                    </motion.div>
+                  </SuccessAnchor>
                 ) : step === 1 ? (
                   /* ── Step 1 ── */
                   <motion.div
@@ -955,7 +959,6 @@ export default function EstimerPage() {
           </div>
         </div>
       </section>
-
 
       {/* ══════════════════════════════════════════════════════════════════════
           SECTION 5 — FAQ

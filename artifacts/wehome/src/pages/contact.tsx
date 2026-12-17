@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -73,57 +74,61 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Navbar theme="dark" />
+      <Navbar theme={success ? "light" : "dark"} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 bg-gradient-to-br from-primary via-primary to-primary/80 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_30%,white_0%,transparent_50%),radial-gradient(circle_at_80%_70%,white_0%,transparent_50%)]" />
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-6xl font-display font-bold leading-tight">
-            Parlons de votre projet
-          </h1>
-          <p className="text-lg md:text-xl mt-5 opacity-95 leading-relaxed max-w-2xl mx-auto">
-            Une question, un projet, une opportunité ? Nous vous recontactons rapidement.
-          </p>
-        </div>
-      </section>
+      {!success && (
+        <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 bg-gradient-to-br from-primary via-primary to-primary/80 text-white overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_30%,white_0%,transparent_50%),radial-gradient(circle_at_80%_70%,white_0%,transparent_50%)]" />
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-4xl md:text-6xl font-display font-bold leading-tight">
+              Parlons de votre projet
+            </h1>
+            <p className="text-lg md:text-xl mt-5 opacity-95 leading-relaxed max-w-2xl mx-auto">
+              Une question, un projet, une opportunité ? Nous vous recontactons rapidement.
+            </p>
+          </div>
+        </section>
+      )}
 
-      <section className="flex-1 py-12 md:py-16">
+      <section className={`flex-1 py-12 md:py-16 ${success ? "!pt-28" : ""}`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-8">
             {/* Form */}
             <div className="lg:col-span-3 bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm">
               {success ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.25 }}
-                  className="text-center py-10"
-                >
-                  <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6">
-                    <CheckCircle2 size={40} />
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-                    Message envoyé !
-                  </h2>
-                  <p className="text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
-                    Merci pour votre message. Nous vous recontactons rapidement à l'adresse
-                    indiquée.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setSuccess(false);
-                      setName("");
-                      setEmail("");
-                      setPhone("");
-                      setMessage("");
-                      setSubject("Question générale");
-                    }}
-                    className="mt-6 px-6 py-2.5 rounded-[6px] font-semibold text-sm border-2 border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
+                <SuccessAnchor>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.25 }}
+                    className="text-center py-10"
                   >
-                    Envoyer un autre message
-                  </button>
-                </motion.div>
+                    <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6">
+                      <CheckCircle2 size={40} />
+                    </div>
+                    <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                      Message envoyé !
+                    </h2>
+                    <p className="text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
+                      Merci pour votre message. Nous vous recontactons rapidement à l'adresse
+                      indiquée.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setSuccess(false);
+                        setName("");
+                        setEmail("");
+                        setPhone("");
+                        setMessage("");
+                        setSubject("Question générale");
+                      }}
+                      className="mt-6 px-6 py-2.5 rounded-[6px] font-semibold text-sm border-2 border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
+                    >
+                      Envoyer un autre message
+                    </button>
+                  </motion.div>
+                </SuccessAnchor>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>

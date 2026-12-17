@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { motion } from "framer-motion";
 import {
   Building2,
@@ -125,127 +126,129 @@ export default function WeOfficePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Navbar theme="dark" />
+      <Navbar theme={success ? "light" : "dark"} />
       <main className="flex-grow">
         {/* ─── HERO ─────────────────────────────────────────────── */}
-        <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#3b82f6_0%,transparent_50%),radial-gradient(circle_at_80%_80%,#8b5cf6_0%,transparent_50%)]" />
-          <div className="absolute -right-32 -top-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -left-32 -bottom-32 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+        {!success && (
+          <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+            <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#3b82f6_0%,transparent_50%),radial-gradient(circle_at_80%_80%,#8b5cf6_0%,transparent_50%)]" />
+            <div className="absolute -right-32 -top-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -left-32 -bottom-32 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                {/* Brand logo — large standalone stamp */}
-                <img
-                  src={`${import.meta.env.BASE_URL}images/weoffice-logo.png`}
-                  alt="WeOffice"
-                  className="h-10 md:h-12 w-auto mb-6 opacity-95"
-                  loading="eager"
-                />
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5 border border-white/20">
-                  <Building2 size={14} className="text-blue-300" />
-                  {fallback("weoffice.hero_badge", "Pôle immobilier d'entreprise")}
-                </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] tracking-tight">
-                  {fallback("weoffice.hero_title_part1", "Vos bureaux,")}{" "}
-                  <span className="bg-gradient-to-r from-blue-300 via-purple-300 to-blue-200 bg-clip-text text-transparent">
-                    {fallback("weoffice.hero_title_part2", "à la hauteur de votre ambition.")}
-                  </span>
-                </h1>
-                <p className="text-lg md:text-xl mt-6 opacity-90 leading-relaxed max-w-xl">
-                  {fallback(
-                    "weoffice.hero_subtitle",
-                    "Bureaux, plateaux, espaces de coworking, locaux commerciaux — nous trouvons ou commercialisons les espaces professionnels qui font la différence pour les entreprises au Maroc."
-                  )}
-                </p>
+            <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  {/* Brand logo — large standalone stamp */}
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/weoffice-logo.png`}
+                    alt="WeOffice"
+                    className="h-10 md:h-12 w-auto mb-6 opacity-95"
+                    loading="eager"
+                  />
+                  <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-5 border border-white/20">
+                    <Building2 size={14} className="text-blue-300" />
+                    {fallback("weoffice.hero_badge", "Pôle immobilier d'entreprise")}
+                  </div>
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] tracking-tight">
+                    {fallback("weoffice.hero_title_part1", "Vos bureaux,")}{" "}
+                    <span className="bg-gradient-to-r from-blue-300 via-purple-300 to-blue-200 bg-clip-text text-transparent">
+                      {fallback("weoffice.hero_title_part2", "à la hauteur de votre ambition.")}
+                    </span>
+                  </h1>
+                  <p className="text-lg md:text-xl mt-6 opacity-90 leading-relaxed max-w-xl">
+                    {fallback(
+                      "weoffice.hero_subtitle",
+                      "Bureaux, plateaux, espaces de coworking, locaux commerciaux — nous trouvons ou commercialisons les espaces professionnels qui font la différence pour les entreprises au Maroc."
+                    )}
+                  </p>
 
-                <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                  <a
-                    href="#brief"
-                    className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white text-slate-900 shadow-sm hover:-translate-y-0.5 transition-all"
-                  >
-                    {fallback("weoffice.hero_cta_primary", "Décrire mon besoin")}
-                    <ArrowRight
-                      size={18}
-                      className="group-hover:translate-x-1 transition-transform"
+                  <div className="flex flex-col sm:flex-row gap-3 mt-8">
+                    <a
+                      href="#brief"
+                      className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white text-slate-900 shadow-sm hover:-translate-y-0.5 transition-all"
+                    >
+                      {fallback("weoffice.hero_cta_primary", "Décrire mon besoin")}
+                      <ArrowRight
+                        size={18}
+                        className="group-hover:translate-x-1 transition-transform"
+                      />
+                    </a>
+                    <a
+                      href={WEOFFICE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/20 transition-all"
+                    >
+                      {fallback("weoffice.hero_cta_secondary", "Voir le catalogue")}
+                      <ExternalLink size={16} />
+                    </a>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4 md:gap-6 mt-12 pt-8 border-t border-white/10 max-w-lg">
+                    <Stat
+                      value={fallback("weoffice.stat_1_value", "100+")}
+                      label={fallback("weoffice.stat_1_label", "Espaces référencés")}
                     />
-                  </a>
-                  <a
-                    href={WEOFFICE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/20 transition-all"
-                  >
-                    {fallback("weoffice.hero_cta_secondary", "Voir le catalogue")}
-                    <ExternalLink size={16} />
-                  </a>
-                </div>
+                    <Stat
+                      value={fallback("weoffice.stat_2_value", "200k+")}
+                      label={fallback("weoffice.stat_2_label", "m² commercialisés")}
+                    />
+                    <Stat
+                      value={fallback("weoffice.stat_3_value", "30j")}
+                      label={fallback("weoffice.stat_3_label", "Délai moyen")}
+                    />
+                  </div>
+                </motion.div>
 
-                <div className="grid grid-cols-3 gap-4 md:gap-6 mt-12 pt-8 border-t border-white/10 max-w-lg">
-                  <Stat
-                    value={fallback("weoffice.stat_1_value", "100+")}
-                    label={fallback("weoffice.stat_1_label", "Espaces référencés")}
+                {/* Floating cards */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="hidden lg:block relative h-[460px]"
+                >
+                  <FloatingCard
+                    className="absolute top-0 right-0 w-72"
+                    delay={0.4}
+                    accent="blue"
+                    icon={<Briefcase size={18} />}
+                    title={fallback("weoffice.float_1_title", "Bureaux clé en main")}
+                    description={fallback(
+                      "weoffice.float_1_desc",
+                      "Espaces aménagés et prêts à occuper"
+                    )}
                   />
-                  <Stat
-                    value={fallback("weoffice.stat_2_value", "200k+")}
-                    label={fallback("weoffice.stat_2_label", "m² commercialisés")}
+                  <FloatingCard
+                    className="absolute top-36 left-0 w-72"
+                    delay={0.6}
+                    accent="purple"
+                    icon={<Crown size={18} />}
+                    title={fallback("weoffice.float_2_title", "Plateaux premium")}
+                    description={fallback(
+                      "weoffice.float_2_desc",
+                      "Adresses prestige, finitions haut de gamme"
+                    )}
                   />
-                  <Stat
-                    value={fallback("weoffice.stat_3_value", "30j")}
-                    label={fallback("weoffice.stat_3_label", "Délai moyen")}
+                  <FloatingCard
+                    className="absolute top-72 right-8 w-72"
+                    delay={0.8}
+                    accent="blue"
+                    icon={<Network size={18} />}
+                    title={fallback("weoffice.float_3_title", "Off-market exclusif")}
+                    description={fallback(
+                      "weoffice.float_3_desc",
+                      "Opportunités invisibles ailleurs"
+                    )}
                   />
-                </div>
-              </motion.div>
-
-              {/* Floating cards */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="hidden lg:block relative h-[460px]"
-              >
-                <FloatingCard
-                  className="absolute top-0 right-0 w-72"
-                  delay={0.4}
-                  accent="blue"
-                  icon={<Briefcase size={18} />}
-                  title={fallback("weoffice.float_1_title", "Bureaux clé en main")}
-                  description={fallback(
-                    "weoffice.float_1_desc",
-                    "Espaces aménagés et prêts à occuper"
-                  )}
-                />
-                <FloatingCard
-                  className="absolute top-36 left-0 w-72"
-                  delay={0.6}
-                  accent="purple"
-                  icon={<Crown size={18} />}
-                  title={fallback("weoffice.float_2_title", "Plateaux premium")}
-                  description={fallback(
-                    "weoffice.float_2_desc",
-                    "Adresses prestige, finitions haut de gamme"
-                  )}
-                />
-                <FloatingCard
-                  className="absolute top-72 right-8 w-72"
-                  delay={0.8}
-                  accent="blue"
-                  icon={<Network size={18} />}
-                  title={fallback("weoffice.float_3_title", "Off-market exclusif")}
-                  description={fallback(
-                    "weoffice.float_3_desc",
-                    "Opportunités invisibles ailleurs"
-                  )}
-                />
-              </motion.div>
+                </motion.div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* ─── 3 CATEGORIES ─────────────────────────────────────── */}
         <section className="py-20 md:py-28">
@@ -381,7 +384,9 @@ export default function WeOfficePage() {
         <section id="brief" className="py-20 md:py-28 bg-gradient-to-br from-slate-50 to-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             {success ? (
-              <SuccessState />
+              <SuccessAnchor>
+                <SuccessState />
+              </SuccessAnchor>
             ) : (
               <>
                 <motion.div

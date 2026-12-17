@@ -504,7 +504,7 @@
     "why1_title": "Not an algorithm. An expert.",
     "why1_body": "Unlike automatic estimators, your property is analyzed by an agent who knows your neighborhood, its real prices, and recent transactions — not just national averages.",
     "why2_title": "Based on real transactions",
-    "why2_body": "We access data on actual transactions completed in Casablanca — not asking prices. The difference can reach 15 to 20% depending on the neighborhood.",
+    "why2_body": "We access data on actual transactions completed in Casablanca — not asking prices.",
     "why3_title": "No commitment, no pressure",
     "why3_body": "Our estimate is free and without obligation. We believe trust is built before the signature, not after.",
     "faq_title": "Frequently asked questions",
@@ -523,22 +523,22 @@
     "badge": "Partner program",
     "hero_title_line1": "Join",
     "hero_title_line2": "Network",
-    "hero_subtitle_part1": "Casablanca's first network of real estate agents and advisors. Access qualified leads, a professional CRM and digital visibility —",
+    "hero_subtitle_part1": "Join WeHome's partner real estate agents and advisors. Access qualified leads, a professional CRM and digital visibility —",
     "hero_subtitle_part2": "for free.",
-    "hero_cta": "Join the Network",
+    "hero_cta": "Join the network",
     "advantages_title": "What you get",
     "advantages_subtitle": "Everything you need to grow your real estate business in Casablanca.",
     "adv1_title": "Free professional CRM",
     "adv1_desc": "Manage your leads, track your transactions and organize your pipeline from a single tool.",
     "adv2_title": "Your agent profile on wehome.ma",
-    "adv2_desc": "Your professional profile seen by thousands of buyers and sellers every month.",
+    "adv2_desc": "Your professional profile, visible to buyers and sellers on wehome.ma.",
     "adv3_title": "Leads & commissions",
     "adv3_desc": "Receive qualified leads matching your zones and earn commissions on every transaction.",
     "tiers_title": "Three partnership tiers",
     "tiers_subtitle": "Start free. Grow at the pace of your transactions.",
     "tier_recommended": "Recommended",
     "tier_condition": "Condition: {{cond}}",
-    "tier_join": "Join",
+    "tier_join": "Join the network",
     "tier1_name": "Network",
     "tier2_name": "Network Pro",
     "tier2_cond": "3+ transactions / year",
@@ -548,23 +548,19 @@
       "Free WeHome CRM",
       "Agent profile on wehome.ma",
       "Access to the WeHome portfolio",
-      "Shared inbound leads",
-      "30% commission"
+      "Shared inbound leads"
     ],
     "tier2_perks": [
       "Everything in Network",
       "Priority qualified leads",
       "WeHome social media co-marketing",
-      "Transaction support",
-      "40% commission"
+      "Transaction support"
     ],
     "tier3_perks": [
       "Everything in Network Pro",
       "Exclusive leads in your zones",
       "WeHome co-branded marketing",
-      "Off-market deal access",
-      "Dedicated WeHome support",
-      "50% commission"
+      "Dedicated WeHome support"
     ],
     "stat_agents": "Partner agents",
     "stat_biens": "Properties in portfolio",
@@ -596,7 +592,7 @@
     "err_required": "Please fill in all required fields.",
     "err_generic": "An error occurred. Please retry or contact us directly.",
     "submitting": "Submitting...",
-    "submit": "Join WeHome Network",
+    "submit": "Join the network",
     "success_title": "Request received!",
     "success_body": "Your request has been received. We will get back to you quickly."
   },
@@ -692,7 +688,7 @@
     "find_agent": "Find an agent",
     "contact": "Contact",
     "about": "About",
-    "join_network": "Join the Network",
+    "join_network": "Join the network",
     "media": "Media & Content",
     "info": "Information",
     "terms": "Terms of use",
@@ -724,9 +720,9 @@
   "stats": {
     "clients_value": "Verified",
     "clients_label": "listings before publication",
-    "cities_value": "5 cities",
-    "cities_label": "Casa · Rabat · Marrakech · Tangier · and more",
-    "prices_value": "Real time",
+    "cities_value": "Reference prices",
+    "cities_label": "in Morocco's main cities",
+    "prices_value": "Updated weekly",
     "prices_label": "Market prices, kept current"
   },
   "services": {
