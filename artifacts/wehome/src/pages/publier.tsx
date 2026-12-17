@@ -30,10 +30,19 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import {
   PROPERTY_TYPES,
-  uploadParticulierPhoto,
   submitParticulierProperty,
   type ParticulierSubmission,
 } from "@/lib/data";
+import {
+  MAX_PHOTOS,
+  PHOTO_TYPES,
+  PhotoUploadError,
+  compressPhoto,
+  fileProblem,
+  inParallel,
+  uploadSellerPhoto,
+  type PhotoError,
+} from "@/lib/seller-photos";
 
 /** DB values paired with i18n keys — toggle state continues to use the FR backend value. */
 const FEATURES_LIST: { value: string; labelKey: string }[] = [
@@ -53,8 +62,6 @@ const whatsappVendre = `https://wa.me/212653535156?text=${encodeURIComponent(
   "Bonjour WeHome,\n\nJe préfère parler à un conseiller pour publier mon bien.\n\nMerci !"
 )}`;
 
-const MAX_PHOTOS = 12;
-
 export default function PublierPage() {
   const { t } = useTranslation();
   // ── Form state ─────────────────────────────────────────────────────────────
@@ -71,8 +78,12 @@ export default function PublierPage() {
   const [description, setDescription] = useState("");
   const [features, setFeatures] = useState<string[]>([]);
 
-  const [photos, setPhotos] = useState<{ url: string; uploading?: boolean }[]>([]);
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  // One slot (1 to 15) per photo; the preview is a local address.
+  const [photos, setPhotos] = useState<{ slot: number; url: string; uploading?: boolean }[]>([]);
+  const [uploadErrors, setUploadErrors] = useState<{ name: string; code: PhotoError }[]>([]);
+  const [progress, setProgress] = useState({ done: 0, total: 0 });
+  const photoSession = useRef(crypto.randomUUID());
+  const usedSlots = useRef(new Set<number>());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [vendeurPrenom, setVendeurPrenom] = useState("");
@@ -92,43 +103,50 @@ export default function PublierPage() {
 
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
-    setUploadError(null);
+    const chosen = Array.from(files);
+    if (fileInputRef.current) fileInputRef.current.value = ""; // same file can be retried
+    const errors: { name: string; code: PhotoError }[] = [];
+    const queue: { slot: number; file: File }[] = [];
 
-    const remaining = MAX_PHOTOS - photos.length;
-    const list = Array.from(files).slice(0, remaining);
-
-    for (const file of list) {
-      // Insert placeholder
-      setPhotos((prev) => [...prev, { url: "", uploading: true }]);
-      try {
-        const url = await uploadParticulierPhoto(file);
-        setPhotos((prev) => {
-          // Replace first uploading placeholder with the resolved URL
-          const idx = prev.findIndex((p) => p.uploading && !p.url);
-          if (idx === -1) return prev;
-          const next = [...prev];
-          next[idx] = { url, uploading: false };
-          return next;
-        });
-      } catch (err) {
-        setPhotos((prev) => {
-          const idx = prev.findIndex((p) => p.uploading && !p.url);
-          if (idx === -1) return prev;
-          const next = [...prev];
-          next.splice(idx, 1);
-          return next;
-        });
-        setUploadError(
-          err instanceof Error
-            ? `${t("publier.err_upload_prefix")} ${err.message}`
-            : t("publier.err_upload_generic")
-        );
+    for (const file of chosen) {
+      const problem = fileProblem(file);
+      let slot = 1;
+      while (usedSlots.current.has(slot)) slot++;
+      if (problem) errors.push({ name: file.name, code: problem });
+      else if (slot > MAX_PHOTOS) errors.push({ name: file.name, code: "limit" });
+      else {
+        usedSlots.current.add(slot);
+        queue.push({ slot, file });
       }
     }
+    setUploadErrors(errors);
+    if (queue.length === 0) return;
+    setPhotos((prev) => [...prev, ...queue.map(({ slot }) => ({ slot, url: "", uploading: true }))]);
+    setProgress((p) => ({ done: p.done, total: p.total + queue.length }));
+
+    await inParallel(
+      queue.map(({ slot, file }) => async () => {
+        try {
+          const photo = await compressPhoto(file);
+          await uploadSellerPhoto(photoSession.current, slot, photo);
+          const url = URL.createObjectURL(photo);
+          setPhotos((prev) => prev.map((p) => (p.slot === slot ? { slot, url } : p)));
+        } catch (err) {
+          usedSlots.current.delete(slot);
+          setPhotos((prev) => prev.filter((p) => p.slot !== slot));
+          const code = err instanceof PhotoUploadError ? err.code : "network";
+          setUploadErrors((prev) => [...prev, { name: file.name, code }]);
+        }
+        setProgress((p) =>
+          p.done + 1 >= p.total ? { done: 0, total: 0 } : { done: p.done + 1, total: p.total },
+        );
+      }),
+    );
   };
 
-  const removePhoto = (idx: number) => {
-    setPhotos((prev) => prev.filter((_, i) => i !== idx));
+  const removePhoto = (slot: number) => {
+    usedSlots.current.delete(slot);
+    setPhotos((prev) => prev.filter((p) => p.slot !== slot));
   };
 
   const isValid = (): string | null => {
@@ -167,7 +185,8 @@ export default function PublierPage() {
       meuble: meuble || undefined,
       description: description.trim(),
       features: features.length ? features : undefined,
-      photos: photos.filter((p) => !!p.url).map((p) => p.url),
+      photo_session: photoSession.current,
+      photo_slots: photos.filter((p) => !!p.url).map((p) => p.slot),
       vendeur_nom: vendeurNom.trim(),
       vendeur_prenom: vendeurPrenom.trim(),
       vendeur_email: vendeurEmail.trim(),
@@ -181,8 +200,9 @@ export default function PublierPage() {
       // Scroll up so the user sees the confirmation
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
+      // A network failure is a TypeError with a browser message: not for display.
       setSubmitError(
-        err instanceof Error
+        err instanceof Error && !(err instanceof TypeError)
           ? `${t("publier.err_submit_prefix")} ${err.message}`
           : t("publier.err_submit_generic")
       );
@@ -469,7 +489,7 @@ export default function PublierPage() {
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept="image/*"
+                      accept={PHOTO_TYPES.join(",")}
                       multiple
                       onChange={(e) => handleFiles(e.target.files)}
                       className="hidden"
@@ -478,7 +498,7 @@ export default function PublierPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                       {photos.map((p, i) => (
                         <div
-                          key={i}
+                          key={p.slot}
                           className="relative aspect-square rounded-xl overflow-hidden bg-muted border border-border group"
                         >
                           {p.uploading || !p.url ? (
@@ -499,8 +519,8 @@ export default function PublierPage() {
                               )}
                               <button
                                 type="button"
-                                onClick={() => removePhoto(i)}
-                                className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors opacity-0 group-hover:opacity-100"
+                                onClick={() => removePhoto(p.slot)}
+                                className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors sm:opacity-0 sm:group-hover:opacity-100"
                                 aria-label={t("publier.photo_delete")}
                               >
                                 <X size={14} />
@@ -530,11 +550,19 @@ export default function PublierPage() {
                       })}
                     </p>
 
-                    {uploadError && (
-                      <p className="mt-2 text-xs text-destructive flex items-center gap-1.5">
-                        <AlertCircle size={12} />
-                        {uploadError}
+                    {progress.total > 0 && (
+                      <p className="mt-2 text-sm text-muted-foreground" role="status">
+                        {t("publier.photo_progress", { done: progress.done, total: progress.total })}
                       </p>
+                    )}
+                    {uploadErrors.length > 0 && (
+                      <ul className="mt-2 space-y-1 text-sm text-red-600" role="alert">
+                        {uploadErrors.map((e, n) => (
+                          <li key={n}>
+                            {e.name} : {t(`publier.photo_err_${e.code}`)}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </FormSection>
