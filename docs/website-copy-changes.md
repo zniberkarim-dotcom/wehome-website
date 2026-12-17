@@ -311,3 +311,11 @@ Where this differs from the list above, this section is current.
 
 ## /publier (form and success screen)
 - Service Pro promo blocks (banner and post-submit card, with prices) → one small link « Améliorer mes photos (Service Pro) » (fr, en, zh)
+
+# Follow-up 4
+
+## /estimer FAQ (fr, en, zh)
+- « En moyenne, nos biens trouvent acquéreur en 6 à 10 semaines… La transparence sur le prix est le facteur #1 de rapidité de vente. » → « Le délai dépend du bien, de son quartier et du prix demandé. »
+
+## Header
+- Full menu from 768px → from 1280px; the menu button below that
