@@ -250,3 +250,20 @@ Where this differs from the list above, this section is current.
 
 ## Header
 - White logo on dark headers on phones only → on all screen sizes
+
+# Follow-up 2
+
+## /network
+- « Le premier réseau d'agents et conseillers immobiliers de Casablanca. » → « Rejoignez les agents et conseillers immobiliers partenaires de WeHome. » (fr, en, zh)
+- « Commission 30% », « Commission 40% », « Commission 50% », « Accès deals off-market » → (removed until confirmed; fr, en, zh)
+- « Rejoindre le Network », « Rejoindre », « Rejoindre WeHome Network » → « Rejoindre le réseau » (fr, en, zh)
+- Headline: lighter « WeHome », darker photo overlay
+
+## /agents, /espace-agent, /espace-agent/login, /auth/login, Footer
+- Buttons to the application form: « Nous contacter » / « Rejoindre le Network » → « Rejoindre le réseau »
+
+## /services-pro
+- « Notre équipe vous rappelle sous 2h (jour ouvré) pour caler le shooting. » → « Nous vous recontactons rapidement pour organiser le shooting. »
+- Toast « Notre équipe vous contacte sous 2h (jour ouvré). À très vite ! » → success card « Demande envoyée. Nous vous recontactons rapidement. »
+- « Formulaire ou WhatsApp. Réponse sous 2h en jour ouvré. » → « Formulaire ou WhatsApp. Nous vous recontactons rapidement. »
+- « Notre équipe vous rappelle sous 2h. Aucun engagement avant le shooting. » → « Nous vous recontactons rapidement. Aucun engagement avant le shooting. »

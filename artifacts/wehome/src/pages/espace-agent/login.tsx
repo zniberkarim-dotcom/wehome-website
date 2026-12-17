@@ -203,11 +203,8 @@ export default function PortalLoginPage() {
 
         <p className="text-center text-sm text-muted-foreground mt-6">
           Pas encore partenaire ?{" "}
-          <Link
-            href="/network"
-            className="text-primary font-semibold hover:underline"
-          >
-            Nous contacter →
+          <Link href="/network" className="text-primary font-semibold hover:underline">
+            Rejoindre le réseau →
           </Link>
         </p>
       </motion.div>

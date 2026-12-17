@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -149,7 +150,7 @@ const PROCESS_STEPS = [
   {
     icon: MessageCircle,
     title: "Vous nous contactez",
-    desc: "Formulaire ou WhatsApp. Réponse sous 2h en jour ouvré.",
+    desc: "Formulaire ou WhatsApp. Nous vous recontactons rapidement.",
   },
   {
     icon: Camera,
@@ -243,6 +244,7 @@ const COMPARISON = [
 
 export default function ServicesProPage() {
   const { toast } = useToast();
+  const [success, setSuccess] = useState(false);
   const [selectedPack, setSelectedPack] = useState<PackKey>("signature");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitting, setSubmitting] = useState(false);
@@ -298,10 +300,7 @@ export default function ServicesProPage() {
         created_at: new Date().toISOString(),
       });
       if (error) throw error;
-      toast({
-        title: "Demande envoyée",
-        description: "Notre équipe vous contacte sous 2h (jour ouvré). À très vite !",
-      });
+      setSuccess(true);
       setForm({
         name: "",
         phone: "",
@@ -325,6 +324,7 @@ export default function ServicesProPage() {
 
   function choosePack(key: PackKey) {
     setSelectedPack(key);
+    setSuccess(false);
     const formEl = document.getElementById("service-pro-form");
     if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -334,82 +334,84 @@ export default function ServicesProPage() {
       <Navbar theme="light" />
 
       {/* HERO */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/4 translate-x-1/4" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl translate-y-1/4 -translate-x-1/4" />
+      {!success && (
+        <section className="relative pt-32 pb-20 overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/4 translate-x-1/4" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl translate-y-1/4 -translate-x-1/4" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-              <Sparkles size={16} />
-              Services Pro pour Particuliers
-            </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground mb-6 leading-tight">
-              Vendez comme un particulier,
-              <br />
-              <span className="text-primary">avec les armes d'une agence pro.</span>
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-10">
-              Photos IA retouchées, home staging virtuel, visite 3D immersive, conseil pro. Tout ce
-              qui fait qu'un bien se vend en 30 jours au lieu de 6 mois — pour une fraction de la
-              commission d'une agence.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <button
-                onClick={() =>
-                  document.getElementById("packs")?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                Voir les packs
-                <ArrowRight size={20} />
-              </button>
-              <a
-                href="https://wa.me/212653535156?text=Bonjour%20WeHome%2C%20je%20veux%20en%20savoir%20plus%20sur%20vos%20Services%20Pro"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-8 py-4 bg-secondary text-secondary-foreground border border-border rounded-xl font-bold text-lg flex items-center gap-3 hover:bg-secondary/80 hover:-translate-y-1 transition-all duration-300"
-              >
-                <Phone size={20} />
-                Parler à un conseiller
-              </a>
-            </div>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-center"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+                <Sparkles size={16} />
+                Services Pro pour Particuliers
+              </div>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground mb-6 leading-tight">
+                Vendez comme un particulier,
+                <br />
+                <span className="text-primary">avec les armes d'une agence pro.</span>
+              </h1>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-10">
+                Photos IA retouchées, home staging virtuel, visite 3D immersive, conseil pro. Tout
+                ce qui fait qu'un bien se vend en 30 jours au lieu de 6 mois — pour une fraction de
+                la commission d'une agence.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button
+                  onClick={() =>
+                    document.getElementById("packs")?.scrollIntoView({ behavior: "smooth" })
+                  }
+                  className="px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                >
+                  Voir les packs
+                  <ArrowRight size={20} />
+                </button>
+                <a
+                  href="https://wa.me/212653535156?text=Bonjour%20WeHome%2C%20je%20veux%20en%20savoir%20plus%20sur%20vos%20Services%20Pro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-8 py-4 bg-secondary text-secondary-foreground border border-border rounded-xl font-bold text-lg flex items-center gap-3 hover:bg-secondary/80 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <Phone size={20} />
+                  Parler à un conseiller
+                </a>
+              </div>
 
-            {/* Trust strip */}
-            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
-                  - 50 %
+              {/* Trust strip */}
+              <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
+                    - 50 %
+                  </div>
+                  <div className="text-sm text-muted-foreground">vs commission agence</div>
                 </div>
-                <div className="text-sm text-muted-foreground">vs commission agence</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
-                  48 h
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
+                    48 h
+                  </div>
+                  <div className="text-sm text-muted-foreground">de mise en ligne</div>
                 </div>
-                <div className="text-sm text-muted-foreground">de mise en ligne</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
-                  90 j
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
+                    90 j
+                  </div>
+                  <div className="text-sm text-muted-foreground">garantie résultat</div>
                 </div>
-                <div className="text-sm text-muted-foreground">garantie résultat</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
-                  7+
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
+                    7+
+                  </div>
+                  <div className="text-sm text-muted-foreground">portails de diffusion</div>
                 </div>
-                <div className="text-sm text-muted-foreground">portails de diffusion</div>
               </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* PACKS VENTE */}
       <section id="packs" className="py-20 bg-secondary/30">
@@ -674,133 +676,144 @@ export default function ServicesProPage() {
                 Réservez votre pack
               </h2>
               <p className="text-muted-foreground">
-                Notre équipe vous rappelle sous 2h (jour ouvré) pour caler le shooting.
+                Nous vous recontactons rapidement pour organiser le shooting.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Pack sélectionné — pills */}
-              <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">
-                  Pack souhaité
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {[...SALE_PACKS, ...RENTAL_PACKS].map((p) => (
-                    <button
-                      type="button"
-                      key={p.key}
-                      onClick={() => setSelectedPack(p.key)}
-                      className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
-                        selectedPack === p.key
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background text-foreground border-border hover:border-primary/50"
-                      }`}
-                    >
-                      {p.name}
-                    </button>
-                  ))}
+            {success ? (
+              <SuccessAnchor>
+                <div className="text-center py-6">
+                  <h3 className="text-2xl font-display font-bold text-foreground mb-2">
+                    Demande envoyée
+                  </h3>
+                  <p className="text-muted-foreground">Nous vous recontactons rapidement.</p>
                 </div>
-              </div>
+              </SuccessAnchor>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Pack sélectionné — pills */}
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-3">
+                    Pack souhaité
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {[...SALE_PACKS, ...RENTAL_PACKS].map((p) => (
+                      <button
+                        type="button"
+                        key={p.key}
+                        onClick={() => setSelectedPack(p.key)}
+                        className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
+                          selectedPack === p.key
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-background text-foreground border-border hover:border-primary/50"
+                        }`}
+                      >
+                        {p.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Field label="Nom complet" required>
-                  <input
-                    type="text"
-                    value={form.name}
-                    onChange={setField("name")}
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="Karim El Idrissi"
-                  />
-                </Field>
-                <Field label="Téléphone (WhatsApp de préférence)" required>
-                  <input
-                    type="tel"
-                    value={form.phone}
-                    onChange={setField("phone")}
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="+212 6 XX XX XX XX"
-                  />
-                </Field>
-                <Field label="Email">
-                  <input
-                    type="email"
-                    value={form.email}
-                    onChange={setField("email")}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="karim@example.com"
-                  />
-                </Field>
-                <Field label="Ville du bien">
-                  <input
-                    type="text"
-                    value={form.city}
-                    onChange={setField("city")}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="Casablanca, Rabat, Marrakech…"
-                  />
-                </Field>
-                <Field label="Transaction">
-                  <select
-                    value={form.transaction}
-                    onChange={setField("transaction")}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  >
-                    <option>Vente</option>
-                    <option>Location</option>
-                  </select>
-                </Field>
-                <Field label="Type de bien">
-                  <select
-                    value={form.propertyType}
-                    onChange={setField("propertyType")}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  >
-                    <option>Appartement</option>
-                    <option>Villa</option>
-                    <option>Riad</option>
-                    <option>Maison</option>
-                    <option>Terrain</option>
-                    <option>Local commercial</option>
-                    <option>Bureau</option>
-                  </select>
-                </Field>
-                <Field label="Surface approximative (m²)">
-                  <input
-                    type="text"
-                    value={form.surface}
-                    onChange={setField("surface")}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="120"
-                  />
-                </Field>
-              </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Field label="Nom complet" required>
+                    <input
+                      type="text"
+                      value={form.name}
+                      onChange={setField("name")}
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                      placeholder="Karim El Idrissi"
+                    />
+                  </Field>
+                  <Field label="Téléphone (WhatsApp de préférence)" required>
+                    <input
+                      type="tel"
+                      value={form.phone}
+                      onChange={setField("phone")}
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                      placeholder="+212 6 XX XX XX XX"
+                    />
+                  </Field>
+                  <Field label="Email">
+                    <input
+                      type="email"
+                      value={form.email}
+                      onChange={setField("email")}
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                      placeholder="karim@example.com"
+                    />
+                  </Field>
+                  <Field label="Ville du bien">
+                    <input
+                      type="text"
+                      value={form.city}
+                      onChange={setField("city")}
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                      placeholder="Casablanca, Rabat, Marrakech…"
+                    />
+                  </Field>
+                  <Field label="Transaction">
+                    <select
+                      value={form.transaction}
+                      onChange={setField("transaction")}
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    >
+                      <option>Vente</option>
+                      <option>Location</option>
+                    </select>
+                  </Field>
+                  <Field label="Type de bien">
+                    <select
+                      value={form.propertyType}
+                      onChange={setField("propertyType")}
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    >
+                      <option>Appartement</option>
+                      <option>Villa</option>
+                      <option>Riad</option>
+                      <option>Maison</option>
+                      <option>Terrain</option>
+                      <option>Local commercial</option>
+                      <option>Bureau</option>
+                    </select>
+                  </Field>
+                  <Field label="Surface approximative (m²)">
+                    <input
+                      type="text"
+                      value={form.surface}
+                      onChange={setField("surface")}
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                      placeholder="120"
+                    />
+                  </Field>
+                </div>
 
-              <Field label="Message (optionnel)">
-                <textarea
-                  value={form.message}
-                  onChange={setField("message")}
-                  rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-                  placeholder="Délai souhaité, contraintes particulières, questions…"
-                />
-              </Field>
+                <Field label="Message (optionnel)">
+                  <textarea
+                    value={form.message}
+                    onChange={setField("message")}
+                    rows={4}
+                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                    placeholder="Délai souhaité, contraintes particulières, questions…"
+                  />
+                </Field>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 disabled:opacity-60 disabled:translate-y-0"
-              >
-                {submitting ? "Envoi en cours…" : "Envoyer ma demande"}
-                {!submitting && <ArrowRight size={20} />}
-              </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 disabled:opacity-60 disabled:translate-y-0"
+                >
+                  {submitting ? "Envoi en cours…" : "Envoyer ma demande"}
+                  {!submitting && <ArrowRight size={20} />}
+                </button>
 
-              <p className="text-xs text-muted-foreground text-center">
-                En envoyant ce formulaire, vous acceptez d'être contacté par WeHome au sujet de
-                votre demande. Aucun engagement financier à ce stade.
-              </p>
-            </form>
+                <p className="text-xs text-muted-foreground text-center">
+                  En envoyant ce formulaire, vous acceptez d'être contacté par WeHome au sujet de
+                  votre demande. Aucun engagement financier à ce stade.
+                </p>
+              </form>
+            )}
           </div>
         </div>
       </section>
@@ -859,7 +872,7 @@ export default function ServicesProPage() {
                 Vendez vite. Vendez bien. Vendez sans commission.
               </h2>
               <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Notre équipe vous rappelle sous 2h. Aucun engagement avant le shooting.
+                Nous vous recontactons rapidement. Aucun engagement avant le shooting.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <button

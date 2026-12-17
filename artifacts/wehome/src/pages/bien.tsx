@@ -20,6 +20,7 @@ import { formatMAD } from "@/lib/utils";
 import { ListingDescription } from "@/components/biens/ListingDescription";
 import { motion } from "framer-motion";
 import { useState, useCallback, useEffect, useMemo } from "react";
+import { SuccessAnchor } from "@/components/SuccessAnchor";
 import {
   MapPin,
   Bed,
@@ -697,15 +698,17 @@ export default function BienPage() {
                   ) : null}
 
                   {formSuccess ? (
-                    <div className="text-center py-4">
-                      <CheckCircle size={40} className="text-green-500 mx-auto mb-3" />
-                      <p className="font-display font-bold text-foreground text-lg mb-1">
-                        Message envoyé !
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        Notre équipe vous contactera très prochainement.
-                      </p>
-                    </div>
+                    <SuccessAnchor>
+                      <div className="text-center py-4">
+                        <CheckCircle size={40} className="text-green-500 mx-auto mb-3" />
+                        <p className="font-display font-bold text-foreground text-lg mb-1">
+                          Message envoyé !
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          Notre équipe vous contactera très prochainement.
+                        </p>
+                      </div>
+                    </SuccessAnchor>
                   ) : (
                     <div>
                       <h3 className="font-display font-bold text-foreground mb-1">

@@ -111,7 +111,7 @@ export default function LoginPage() {
           <p className="text-center text-sm text-muted-foreground mt-6">
             Besoin d'un accès ?{" "}
             <Link href="/network" className="text-primary font-semibold hover:underline">
-              Nous contacter
+              Rejoindre le réseau
             </Link>
           </p>
         </div>

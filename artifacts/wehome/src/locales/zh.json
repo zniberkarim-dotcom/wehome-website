@@ -501,9 +501,9 @@
     "badge": "合作伙伴计划",
     "hero_title_line1": "加入",
     "hero_title_line2": "Network",
-    "hero_subtitle_part1": "卡萨布兰卡首个房地产经纪人和顾问网络。获取合格的客户线索、专业 CRM 和数字曝光 —",
+    "hero_subtitle_part1": "加入 WeHome 的合作房地产经纪人和顾问。获取合格的客户线索、专业 CRM 和数字曝光 —",
     "hero_subtitle_part2": "完全免费。",
-    "hero_cta": "加入 Network",
+    "hero_cta": "加入网络",
     "advantages_title": "您将获得",
     "advantages_subtitle": "在卡萨布兰卡发展房地产业务所需的一切。",
     "adv1_title": "免费的专业 CRM",
@@ -516,7 +516,7 @@
     "tiers_subtitle": "免费开始。随着您的交易增长。",
     "tier_recommended": "推荐",
     "tier_condition": "条件: {{cond}}",
-    "tier_join": "加入",
+    "tier_join": "加入网络",
     "tier1_name": "Network",
     "tier2_name": "Network Pro",
     "tier2_cond": "每年 3+ 笔交易",
@@ -526,23 +526,19 @@
       "免费 WeHome CRM",
       "wehome.ma 经纪人页面",
       "访问 WeHome 房产组合",
-      "共享入站客户",
-      "30% 佣金"
+      "共享入站客户"
     ],
     "tier2_perks": [
       "包含 Network 的所有",
       "优先合格客户",
       "WeHome 社交媒体联合营销",
-      "交易陪伴",
-      "40% 佣金"
+      "交易陪伴"
     ],
     "tier3_perks": [
       "包含 Network Pro 的所有",
       "您所在区域的独家客户",
       "WeHome 联合品牌营销",
-      "非公开交易渠道",
-      "WeHome 专属支持",
-      "50% 佣金"
+      "WeHome 专属支持"
     ],
     "stat_agents": "合作经纪人",
     "stat_biens": "房产组合",
@@ -574,7 +570,7 @@
     "err_required": "请填写所有必填字段。",
     "err_generic": "发生错误。请重试或直接联系我们。",
     "submitting": "提交中...",
-    "submit": "加入 WeHome Network",
+    "submit": "加入网络",
     "success_title": "申请已收到!",
     "success_body": "您的申请已收到。我们会尽快与您联系。"
   },

@@ -80,7 +80,7 @@ export default function AgentsPage() {
                     href="/network"
                     className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white text-primary shadow-sm hover:shadow-3xl hover:-translate-y-0.5 transition-all"
                   >
-                    {fallback("agents.hero_cta_primary", "Nous contacter")}
+                    {fallback("agents.hero_cta_primary", "Rejoindre le réseau")}
                     <ArrowRight
                       size={18}
                       className="group-hover:translate-x-1 transition-transform"
@@ -278,7 +278,7 @@ export default function AgentsPage() {
                 href="/network"
                 className="group inline-flex items-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-primary text-white shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition-all"
               >
-                {fallback("agents.how_cta", "Nous contacter")}
+                {fallback("agents.how_cta", "Rejoindre le réseau")}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -303,10 +303,7 @@ export default function AgentsPage() {
                 {fallback("agents.directory_title", "Nos agents partenaires")}
               </h2>
               <p className="text-lg text-muted-foreground mt-4">
-                {fallback(
-                  "agents.directory_subtitle",
-                  "Les professionnels publiés sur WeHome."
-                )}
+                {fallback("agents.directory_subtitle", "Les professionnels publiés sur WeHome.")}
               </p>
             </motion.div>
 
@@ -321,13 +318,16 @@ export default function AgentsPage() {
                   {fallback("agents.no_agents", "Pas encore d'agents publiés")}
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">
-                  {fallback("agents.no_agents_sub", "Déposez votre candidature pour rejoindre le réseau.")}
+                  {fallback(
+                    "agents.no_agents_sub",
+                    "Déposez votre candidature pour rejoindre le réseau."
+                  )}
                 </p>
                 <Link
                   href="/network"
                   className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full font-bold bg-primary text-white hover:-translate-y-0.5 transition-all"
                 >
-                  {fallback("agents.no_agents_cta", "Nous contacter")}
+                  {fallback("agents.no_agents_cta", "Rejoindre le réseau")}
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -425,7 +425,7 @@ export default function AgentsPage() {
                   href="/network"
                   className="group inline-flex items-center gap-2 px-8 py-4 rounded-[6px] font-bold bg-primary text-white shadow-xl shadow-black/5 hover:shadow-sm hover:shadow-black/5 hover:-translate-y-0.5 transition-all"
                 >
-                  {fallback("agents.final_cta_primary", "Nous contacter")}
+                  {fallback("agents.final_cta_primary", "Rejoindre le réseau")}
                   <ArrowRight
                     size={18}
                     className="group-hover:translate-x-1 transition-transform"
@@ -568,5 +568,3 @@ function StepCard({
     </motion.div>
   );
 }
-
-

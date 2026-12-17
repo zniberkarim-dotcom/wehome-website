@@ -391,7 +391,7 @@
     "err_upload_generic": "Échec d'upload d'une photo.",
     "err_submit_prefix": "Erreur :",
     "err_submit_generic": "Impossible d'envoyer votre annonce. Réessayez ou contactez-nous via WhatsApp.",
-    "success_title": "Annonce reçue, merci !",
+    "success_title": "Annonce reçue, merci\u00a0!",
     "success_body_part1": "Notre équipe vérifie chaque annonce avant de la publier.",
     "success_body_part2": "Nous vous recontactons rapidement",
     "success_body_part3": "au sujet de votre bien.",
@@ -523,9 +523,9 @@
     "badge": "Programme Partenaires",
     "hero_title_line1": "Rejoignez",
     "hero_title_line2": "Network",
-    "hero_subtitle_part1": "Le premier réseau d'agents et conseillers immobiliers de Casablanca. Accédez à des leads qualifiés, un CRM professionnel et une visibilité digitale —",
+    "hero_subtitle_part1": "Rejoignez les agents et conseillers immobiliers partenaires de WeHome. Accédez à des leads qualifiés, un CRM professionnel et une visibilité digitale —",
     "hero_subtitle_part2": "gratuitement.",
-    "hero_cta": "Rejoindre le Network",
+    "hero_cta": "Rejoindre le réseau",
     "advantages_title": "Ce que vous obtenez",
     "advantages_subtitle": "Tout ce qu'il faut pour développer votre activité immobilière à Casablanca.",
     "adv1_title": "CRM Professionnel Gratuit",
@@ -538,7 +538,7 @@
     "tiers_subtitle": "Commencez gratuitement. Évoluez au rythme de vos transactions.",
     "tier_recommended": "Recommandé",
     "tier_condition": "Condition : {{cond}}",
-    "tier_join": "Rejoindre",
+    "tier_join": "Rejoindre le réseau",
     "tier1_name": "Network",
     "tier2_name": "Network Pro",
     "tier2_cond": "3+ transactions / an",
@@ -548,23 +548,19 @@
       "CRM WeHome gratuit",
       "Fiche agent sur wehome.ma",
       "Accès au portefeuille WeHome",
-      "Leads entrants partagés",
-      "Commission 30%"
+      "Leads entrants partagés"
     ],
     "tier2_perks": [
       "Tout ce qu'inclut Network",
       "Leads qualifiés prioritaires",
       "Co-marketing réseaux sociaux WeHome",
-      "Accompagnement transactions",
-      "Commission 40%"
+      "Accompagnement transactions"
     ],
     "tier3_perks": [
       "Tout ce qu'inclut Network Pro",
       "Leads exclusifs sur vos zones",
       "Branding co-signé WeHome",
-      "Accès deals off-market",
-      "Support dédié WeHome",
-      "Commission 50%"
+      "Support dédié WeHome"
     ],
     "stat_agents": "Agents partenaires",
     "stat_biens": "Biens en portefeuille",
@@ -596,7 +592,7 @@
     "err_required": "Veuillez remplir tous les champs obligatoires.",
     "err_generic": "Une erreur est survenue. Veuillez réessayer ou nous contacter directement.",
     "submitting": "Envoi en cours...",
-    "submit": "Rejoindre WeHome Network",
+    "submit": "Rejoindre le réseau",
     "success_title": "Demande reçue !",
     "success_body": "Votre demande a bien été reçue. Nous vous recontactons rapidement."
   },
@@ -692,7 +688,7 @@
     "find_agent": "Trouver un agent",
     "contact": "Contact",
     "about": "À Propos",
-    "join_network": "Rejoindre le Network",
+    "join_network": "Rejoindre le réseau",
     "media": "Média & Contenu",
     "info": "Informations",
     "terms": "Conditions d'utilisation",

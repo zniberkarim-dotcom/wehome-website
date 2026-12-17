@@ -141,7 +141,7 @@ export default function EspaceAgentPage() {
                   boxShadow: "0 8px 32px rgba(192,57,43,0.4)",
                 }}
               >
-                Nous contacter
+                Rejoindre le réseau
                 <ArrowRight size={17} />
               </Link>
             </motion.div>
@@ -199,7 +199,7 @@ export default function EspaceAgentPage() {
                   href="/network"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-colors"
                 >
-                  Nous contacter
+                  Rejoindre le réseau
                   <ArrowRight size={16} />
                 </Link>
               </FadeUp>
@@ -244,7 +244,7 @@ export default function EspaceAgentPage() {
                     boxShadow: "0 8px 32px rgba(192,57,43,0.4)",
                   }}
                 >
-                  Nous contacter <ArrowRight size={17} />
+                  Rejoindre le réseau <ArrowRight size={17} />
                 </Link>
                 <Link
                   href="/espace-agent/login"
