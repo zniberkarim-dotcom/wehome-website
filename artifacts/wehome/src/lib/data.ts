@@ -649,7 +649,8 @@ export interface ParticulierSubmission {
   salons?: number;
   meuble?: boolean;
   description: string;
-  photos: string[]; // public URLs returned by uploadParticulierPhoto
+  photo_session: string; // see lib/seller-photos.ts
+  photo_slots: number[]; // in display order, the first is the cover
   features?: string[];
   // Vendeur
   vendeur_nom: string;
@@ -659,40 +660,19 @@ export interface ParticulierSubmission {
   vendeur_message?: string;
 }
 
-/** The CRM receives seller submissions: visitors have no write access to
- *  listings or storage. */
-async function postSubmission<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(`${API_BASE}/api/v1/submissions${path}`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw new Error(data?.error ?? `Erreur ${res.status}`);
-  return data as T;
-}
-
-/** Upload a single photo for a particulier listing, through a single-use
- *  address issued by the CRM. */
-export async function uploadParticulierPhoto(file: File): Promise<string> {
-  const ext = (file.name.split(".").pop() ?? "jpg").toLowerCase();
-  const extension = /^(jpg|jpeg|png|webp|heic)$/.test(ext) ? ext : "jpg";
-  const slot = await postSubmission<{ path: string; token: string; publicUrl: string }>(
-    "/uploads",
-    { extension },
-  );
-  const { error } = await supabase.storage
-    .from("property-photos")
-    .uploadToSignedUrl(slot.path, slot.token, file);
-  if (error) throw error;
-  return slot.publicUrl;
-}
-
-/** Submit a particulier listing: seller lead + unpublished listing to review. */
+/** Submit a particulier listing: seller lead + unpublished listing to review.
+ *  The CRM does the writing; visitors have no write access. */
 export async function submitParticulierProperty(
   s: ParticulierSubmission,
 ): Promise<{ reference: string | null }> {
-  return postSubmission<{ reference: string | null }>("", s);
+  const res = await fetch(`${API_BASE}/api/v1/submissions`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(s),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(data?.error ?? `Erreur ${res.status}`);
+  return data;
 }
 
 // ── Legacy constants ──────────────────────────────────────────────────────────

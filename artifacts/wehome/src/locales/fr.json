@@ -398,7 +398,14 @@
     "success_question": "Une question ?",
     "success_whatsapp": "Écrivez-nous sur WhatsApp",
     "success_see_biens": "Voir les autres biens",
-    "success_publish_another": "Publier un autre bien"
+    "success_publish_another": "Publier un autre bien",
+    "photo_progress": "Envoi des photos : {{done}}/{{total}}",
+    "photo_err_type": "format non accepté (JPG, PNG ou WebP uniquement)",
+    "photo_err_size": "fichier trop lourd (10 Mo maximum)",
+    "photo_err_limit": "limite de 15 photos atteinte",
+    "photo_err_rate": "trop d’envois, réessayez dans une minute",
+    "photo_err_network": "problème de connexion, réessayez",
+    "photo_err_server": "envoi impossible pour le moment, réessayez"
   },
   "estimer": {
     "hero_badge": "Gratuit · Sans engagement · Résultat sous 24h",

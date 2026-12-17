@@ -376,7 +376,14 @@
     "success_question": "有问题吗?",
     "success_whatsapp": "通过 WhatsApp 联系我们",
     "success_see_biens": "浏览其他房产",
-    "success_publish_another": "发布另一套房产"
+    "success_publish_another": "发布另一套房产",
+    "photo_progress": "正在上传照片：{{done}}/{{total}}",
+    "photo_err_type": "格式不支持（仅限 JPG、PNG 或 WebP）",
+    "photo_err_size": "文件过大（最大 10 MB）",
+    "photo_err_limit": "已达到 15 张照片上限",
+    "photo_err_rate": "上传过于频繁，请一分钟后重试",
+    "photo_err_network": "网络连接问题，请重试",
+    "photo_err_server": "暂时无法上传，请重试"
   },
   "estimer": {
     "hero_badge": "免费 · 无承诺 · 24 小时内结果",

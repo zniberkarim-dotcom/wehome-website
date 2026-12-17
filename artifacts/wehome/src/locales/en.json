@@ -398,7 +398,14 @@
     "success_question": "Any questions?",
     "success_whatsapp": "Message us on WhatsApp",
     "success_see_biens": "Browse other properties",
-    "success_publish_another": "List another property"
+    "success_publish_another": "List another property",
+    "photo_progress": "Uploading photos: {{done}}/{{total}}",
+    "photo_err_type": "format not accepted (JPG, PNG or WebP only)",
+    "photo_err_size": "file too large (10 MB maximum)",
+    "photo_err_limit": "limit of 15 photos reached",
+    "photo_err_rate": "too many uploads, try again in a minute",
+    "photo_err_network": "connection problem, try again",
+    "photo_err_server": "upload unavailable for now, try again"
   },
   "estimer": {
     "hero_badge": "Free · No commitment · Result within 24h",
