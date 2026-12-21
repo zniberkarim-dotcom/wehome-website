@@ -36,11 +36,17 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createPortalProperty, uploadPortalPropertyPhoto } from "@/lib/agent-portal";
 import { PROPERTY_TYPES } from "@/lib/data";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 import { generatePropertyDescription, enhancePropertyPhoto, type GeneratedListing } from "@/lib/ai";
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Constants
  * ────────────────────────────────────────────────────────────────────────── */
+
+/** A quartier field also takes a street address: only a text that reads like a place name is flagged. */
+const freeQuartier = (v: PlaceValue): PlaceValue =>
+  /\d/.test(v.text) || v.text.length > 40 ? EMPTY_PLACE : v;
 
 const POPULAR_CITIES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Agadir", "Fès"];
 
@@ -86,6 +92,9 @@ interface WizardState {
   transaction: "Vente" | "Location";
   ville: string;
   quartier: string;
+  /** What the place fields hold: the text and, when one was picked, the reference place. */
+  villePlace: PlaceValue;
+  quartierPlace: PlaceValue;
   surface: string;
   chambres: number;
   salons: number;
@@ -105,6 +114,8 @@ const INITIAL: WizardState = {
   transaction: "Vente",
   ville: "Casablanca",
   quartier: "",
+  villePlace: { text: "Casablanca", place: null },
+  quartierPlace: EMPTY_PLACE,
   surface: "",
   chambres: 0,
   salons: 0,
@@ -183,6 +194,11 @@ export function PropertyPublishWizard({
       });
     },
     onSuccess: () => {
+      // A place the reference does not know goes to the CRM review list (never blocks the publication).
+      flagFreePlaces("agent", [
+        { field: "city", value: form.villePlace },
+        { field: "quartier", value: freeQuartier(form.quartierPlace), city: form.villePlace.place },
+      ]);
       qc.invalidateQueries({ queryKey: ["portal-properties"] });
       onSuccess();
     },
@@ -629,7 +645,15 @@ function Step1Brief({
               <button
                 key={c}
                 type="button"
-                onClick={() => set("ville", active ? "" : c)}
+                onClick={() => {
+                  const text = active ? "" : c;
+                  setForm((s) => ({
+                    ...s,
+                    ville: text,
+                    villePlace: { text, place: null },
+                    quartierPlace: EMPTY_PLACE,
+                  }));
+                }}
                 className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
                   active
                     ? "bg-primary text-white border-primary shadow-sm"
@@ -641,17 +665,36 @@ function Step1Brief({
             );
           })}
         </div>
-        <Input
-          value={form.ville}
-          onChange={(e) => set("ville", e.target.value)}
+        <PlaceSearch
+          mode="city"
+          allowFree
+          showCounts={false}
+          value={form.villePlace}
+          onChange={(v) =>
+            setForm((s) => ({
+              ...s,
+              ville: v.place?.name ?? v.text,
+              villePlace: v,
+              // a new city invalidates the quartier picked for the previous one
+              quartierPlace:
+                v.place?.slug === s.villePlace.place?.slug ? s.quartierPlace : EMPTY_PLACE,
+              quartier: v.place?.slug === s.villePlace.place?.slug ? s.quartier : "",
+            }))
+          }
           placeholder="Casablanca"
         />
       </Field>
 
       <Field label="Quartier / Adresse" icon={<MapPin size={13} />} required>
-        <Input
-          value={form.quartier}
-          onChange={(e) => set("quartier", e.target.value)}
+        <PlaceSearch
+          mode="quartier"
+          city={form.villePlace.place}
+          allowFree
+          showCounts={false}
+          value={form.quartierPlace}
+          onChange={(v) =>
+            setForm((s) => ({ ...s, quartier: v.place?.name ?? v.text, quartierPlace: v }))
+          }
           placeholder="Maarif, Ain Diab, CFC…"
         />
       </Field>

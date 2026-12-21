@@ -158,7 +158,7 @@ export async function fetchPlaceByKey(
  * a failed flag must never fail the visitor's submission. Only a short place string is sent.
  */
 export function flagFreePlaces(
-  source: "publier" | "estimer" | "contact",
+  source: "publier" | "estimer" | "contact" | "agent",
   entries: { field: "city" | "quartier"; value: PlaceValue; city?: Place | null }[]
 ): void {
   for (const e of entries) {
