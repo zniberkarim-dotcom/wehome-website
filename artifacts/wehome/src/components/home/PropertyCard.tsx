@@ -7,6 +7,7 @@ import type { Property } from "@/lib/data";
 import { getPropertyImageUrls } from "@/lib/data";
 import { useSwipe } from "@/hooks/useSwipe";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
+import { PlaceText } from "@/components/geo/PlaceText";
 
 interface PropertyCardProps {
   property: Property;
@@ -204,7 +205,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
           <p className="font-semibold text-foreground/90 line-clamp-1">{property.title}</p>
           <div className="flex items-start gap-1.5 mt-2 text-muted-foreground">
             <MapPin size={16} className="shrink-0 mt-0.5" />
-            <span className="text-sm">{property.location}</span>
+            <span className="text-sm">
+              <PlaceText
+                city={property.city}
+                neighborhood={property.neighborhood}
+                fallback={property.location}
+              />
+            </span>
           </div>
         </div>
 

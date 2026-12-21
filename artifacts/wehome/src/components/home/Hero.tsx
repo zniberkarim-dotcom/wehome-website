@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import {
   Search,
-  MapPin,
   Home as HomeIcon,
   DollarSign,
   ChevronDown,
@@ -19,6 +18,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLocation, Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { PROPERTY_TYPES, buildSearchUrl } from "@/lib/data";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, fetchPlaceByKey, placeKey, slugifyPlace, type PlaceValue } from "@/lib/geo";
 
 const SALE_PRICE_RANGES: {
   i18nKey: string;
@@ -124,7 +125,8 @@ export function Hero() {
   };
 
   const [activeTab, setActiveTab] = useState<"acheter" | "louer" | "vendre">("acheter");
-  const [city, setCity] = useState("");
+  const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
+  const city = place.text;
   const [type, setType] = useState("");
   const [priceRange, setPriceRange] = useState("");
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -173,7 +175,7 @@ export function Hero() {
     !!customPrixMax;
 
   const resetAll = () => {
-    setCity("");
+    setPlace(EMPTY_PLACE);
     setType("");
     setPriceRange("");
     setSurfaceMin("");
@@ -199,7 +201,9 @@ export function Hero() {
 
     const url = buildSearchUrl({
       transaction: activeTab === "acheter" ? "Vente" : "Location",
-      city: city.trim() || undefined,
+      // A place of the reference gives a clean URL (/acheter/casablanca/maarif); free text stays a text filter.
+      place: place.place ? placeKey(place.place) : undefined,
+      city: place.place ? undefined : city.trim() || undefined,
       types: type ? [type] : undefined,
       prix_min: finalPrixMin,
       prix_max: finalPrixMax,
@@ -215,11 +219,13 @@ export function Hero() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") handleSearch();
+    // The autocomplete handles Enter itself when it picks a place.
+    if (e.key === "Enter" && !e.defaultPrevented) handleSearch();
   };
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden">
+    // overflow-x-clip, not overflow-hidden: the place suggestions must be able to open past the section's bottom edge.
+    <section className="relative z-10 min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-x-clip">
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80"
@@ -329,12 +335,20 @@ export function Hero() {
                   {fallback("hero.popular_cities", "Villes populaires")}
                 </span>
                 {POPULAR_CITIES.map((c) => {
-                  const active = city.toLowerCase() === c.toLowerCase();
+                  const active = place.place?.slug === slugifyPlace(c);
                   return (
                     <button
                       key={c}
-                      onClick={() => setCity(active ? "" : c)}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
+                      type="button"
+                      onClick={() => {
+                        if (active) return setPlace(EMPTY_PLACE);
+                        setPlace({ text: c, place: null });
+                        void fetchPlaceByKey(slugifyPlace(c)).then(
+                          (p) => p && setPlace({ text: p.label, place: p }),
+                          () => undefined
+                        );
+                      }}
+                      className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                         active
                           ? "bg-primary text-white border-primary shadow-md"
                           : "bg-background/60 border-border/50 text-foreground/70 hover:bg-background hover:border-primary/40"
@@ -348,17 +362,18 @@ export function Hero() {
 
               {/* Main search row */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                <div className="md:col-span-4 relative group transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:scale-[1.01]">
-                  <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-primary transition-colors">
-                    <MapPin size={20} />
-                  </div>
-                  <input
-                    type="text"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    onKeyDown={handleKeyDown}
+                <div
+                  className="md:col-span-4 relative group transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:scale-[1.01] focus-within:z-50"
+                  onKeyDown={handleKeyDown}
+                >
+                  <PlaceSearch
+                    value={place}
+                    onChange={setPlace}
+                    mode="any"
+                    allowFree
+                    transaction={activeTab === "acheter" ? "Vente" : "Location"}
                     placeholder={t("hero.city_placeholder")}
-                    className="w-full pl-12 pr-4 py-4 rounded-[6px] bg-background/60 border border-border/50 focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] text-foreground placeholder:text-muted-foreground font-medium"
+                    inputClassName="py-4 bg-background/60 font-medium"
                   />
                 </div>
 

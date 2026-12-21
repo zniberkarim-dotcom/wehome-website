@@ -15,6 +15,8 @@ import {
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitLead } from "@/lib/data";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 
 const whatsappContact = `https://wa.me/212653535156?text=${encodeURIComponent(
   "Bonjour WeHome,\n\nJ'aimerais avoir plus d'informations.\n\nMerci !"
@@ -36,6 +38,7 @@ export default function ContactPage() {
   const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState<(typeof SUBJECTS)[number]>("Question générale");
   const [message, setMessage] = useState("");
+  const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -52,13 +55,16 @@ export default function ContactPage() {
       return;
     }
     setLoading(true);
+    const placeText = place.place?.label ?? place.text.trim();
     try {
       await submitLead({
         name: name.trim(),
         phone: phone.trim() || "(non renseigné)",
         email: email.trim(),
-        message: `[${subject}]\n\n${message.trim()}`,
+        message:
+          `[${subject}]` + (placeText ? `\nLieu : ${placeText}` : "") + `\n\n${message.trim()}`,
       });
+      flagFreePlaces("contact", [{ field: "quartier", value: place }]);
       setSuccess(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -121,6 +127,7 @@ export default function ContactPage() {
                         setEmail("");
                         setPhone("");
                         setMessage("");
+                        setPlace(EMPTY_PLACE);
                         setSubject("Question générale");
                       }}
                       className="mt-6 px-6 py-2.5 rounded-[6px] font-semibold text-sm border-2 border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
@@ -185,6 +192,17 @@ export default function ContactPage() {
                       </select>
                     </Field>
                   </div>
+
+                  <Field label="Ville ou quartier concerné (optionnel)">
+                    <PlaceSearch
+                      mode="any"
+                      allowFree
+                      showCounts={false}
+                      value={place}
+                      onChange={setPlace}
+                      placeholder="Casablanca, Maârif…"
+                    />
+                  </Field>
 
                   <Field label="Votre message" required>
                     <textarea

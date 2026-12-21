@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useSearch, useLocation } from "wouter";
+import { useEffect, useState } from "react";
+import { useSearch, useLocation, useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
@@ -36,6 +36,8 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, fetchPlaceByKey, fetchPlaces, placeKey, type PlaceValue } from "@/lib/geo";
 
 const SORT_KEYS = [
   { value: "recent", labelKey: "biens.sort_recent" },
@@ -83,6 +85,161 @@ function toggleInArray<T>(arr: T[] | undefined, value: T): T[] | undefined {
   return next.length ? next : undefined;
 }
 
+/** The place of a clean URL key, cached and shared by everything on the page. */
+function usePlace(key: string | undefined, transaction?: FilterParams["transaction"]) {
+  return useQuery({
+    queryKey: ["geo", "place", key ?? "", transaction ?? ""],
+    queryFn: () => fetchPlaceByKey(key!, transaction),
+    enabled: !!key,
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** One search box for a city or a quartier, above the results (visible on mobile too). */
+function PlaceBar({
+  params,
+  onUpdate,
+}: {
+  params: FilterParams;
+  onUpdate: (next: FilterParams) => void;
+}) {
+  const { t } = useTranslation();
+  const { data: current } = usePlace(params.place, params.transaction);
+  const [value, setValue] = useState<PlaceValue>(EMPTY_PLACE);
+  // Follow the URL: a pick, a filter, the back button.
+  useEffect(() => {
+    setValue(
+      current
+        ? { text: current.label, place: current }
+        : { text: params.place ? "" : (params.city ?? ""), place: null }
+    );
+  }, [current, params.place, params.city]);
+
+  const commit = (next: PlaceValue) =>
+    onUpdate({
+      ...params,
+      place: next.place ? placeKey(next.place) : undefined,
+      city: next.place ? undefined : next.text.trim() || undefined,
+      page: undefined,
+    });
+
+  return (
+    <PlaceSearch
+      value={value}
+      onChange={(next) => {
+        setValue(next);
+        // Emptying the box clears the place filter.
+        if (!next.text && (params.place || params.city)) commit(next);
+      }}
+      onCommit={commit}
+      mode="any"
+      allowFree
+      transaction={params.transaction}
+      placeholder={t("biens.place_search", {
+        defaultValue: "Ville ou quartier : Casablanca, Maârif, Marrakech…",
+      })}
+    />
+  );
+}
+
+/** Filters: the city first, then a quartier of that city. Both come from the places reference. */
+function PlaceFilters({
+  params,
+  set,
+}: {
+  params: FilterParams;
+  set: (partial: Partial<FilterParams>) => void;
+}) {
+  const { t } = useTranslation();
+  const [cityKey, quartierSlug] = (params.place ?? "").split("/");
+  const cities = useQuery({
+    queryKey: ["geo", "cities", params.transaction ?? ""],
+    queryFn: () => fetchPlaces({ kind: "city", transaction: params.transaction, limit: 20 }),
+    staleTime: 5 * 60_000,
+  });
+  const quartiers = useQuery({
+    queryKey: ["geo", "quartiers", cityKey, params.transaction ?? ""],
+    queryFn: () =>
+      fetchPlaces({
+        kind: "quartier",
+        city: cityKey,
+        transaction: params.transaction,
+        limit: 20,
+      }),
+    enabled: !!cityKey,
+    staleTime: 5 * 60_000,
+  });
+  // The chosen place may not be in the lists (no listing for this transaction, or not yet reviewed).
+  const chosen = usePlace(params.place, params.transaction);
+  const cityOptions = [...(cities.data ?? [])];
+  if (cityKey && !cityOptions.some((c) => c.slug === cityKey)) {
+    const c = chosen.data?.type === "city" ? chosen.data : chosen.data?.city;
+    cityOptions.push({ slug: cityKey, name: c?.name ?? cityKey } as (typeof cityOptions)[number]);
+  }
+  const quartierOptions = [...(quartiers.data ?? [])];
+  if (
+    quartierSlug &&
+    chosen.data?.type === "quartier" &&
+    !quartierOptions.some((q) => q.slug === quartierSlug)
+  )
+    quartierOptions.push(chosen.data);
+
+  const selectClass =
+    "w-full min-h-[44px] px-3 py-2.5 rounded-[6px] bg-background border border-border/50 focus:bg-card focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 text-base lg:text-sm disabled:opacity-50";
+  return (
+    <>
+      <FilterGroup label={t("biens.city", { defaultValue: "Ville" })}>
+        <select
+          aria-label={t("biens.city", { defaultValue: "Ville" })}
+          value={cityKey ?? ""}
+          onChange={(e) => set({ place: e.target.value || undefined, city: undefined })}
+          className={selectClass}
+        >
+          <option value="">{t("biens.all_cities", { defaultValue: "Toutes les villes" })}</option>
+          {cityOptions.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.name}
+              {c.listings ? ` (${c.listings})` : ""}
+            </option>
+          ))}
+        </select>
+        {params.city && !params.place && (
+          <button
+            type="button"
+            onClick={() => set({ city: undefined })}
+            className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20"
+          >
+            « {params.city} » <X size={12} aria-hidden />
+          </button>
+        )}
+      </FilterGroup>
+      <FilterGroup label={t("biens.quartier", { defaultValue: "Quartier" })}>
+        <select
+          aria-label={t("biens.quartier", { defaultValue: "Quartier" })}
+          value={quartierSlug ?? ""}
+          disabled={!cityKey}
+          onChange={(e) =>
+            set({ place: e.target.value ? `${cityKey}/${e.target.value}` : cityKey })
+          }
+          className={selectClass}
+        >
+          <option value="">
+            {cityKey
+              ? t("biens.all_quartiers", { defaultValue: "Tous les quartiers" })
+              : t("biens.pick_city", { defaultValue: "Choisissez d'abord une ville" })}
+          </option>
+          {quartierOptions.map((q) => (
+            <option key={q.slug} value={q.slug}>
+              {q.name}
+              {q.listings ? ` (${q.listings})` : ""}
+            </option>
+          ))}
+        </select>
+      </FilterGroup>
+    </>
+  );
+}
+
 function FilterPanel({
   params,
   onUpdate,
@@ -99,6 +256,7 @@ function FilterPanel({
     params.transaction,
     params.types?.length,
     params.city,
+    params.place,
     params.prix_min ?? params.prix_max,
     params.surface_min ?? params.surface_max,
     params.chambres?.length,
@@ -137,15 +295,7 @@ function FilterPanel({
       </FilterGroup>
 
       {/* Ville / Quartier */}
-      <FilterGroup label={t("biens.city_quartier")}>
-        <input
-          type="text"
-          placeholder={t("biens.city_placeholder")}
-          value={params.city ?? ""}
-          onChange={(e) => set({ city: e.target.value || undefined })}
-          className="w-full px-3 py-2.5 rounded-[6px] bg-background border border-border/50 focus:bg-card focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 text-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        />
-      </FilterGroup>
+      <PlaceFilters params={params} set={set} />
 
       {/* Type de bien — multi-select */}
       <FilterGroup
@@ -468,15 +618,39 @@ export default function BiensPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
-  const params = parseFilterParams(search);
+  // Clean URLs: /acheter/casablanca/maarif and /louer/rabat (SEO pages later, same component).
+  const [onBuy, buyParams] = useRoute("/acheter/:ville?/:quartier?");
+  const [onRent, rentParams] = useRoute("/louer/:ville?/:quartier?");
+  const routeParams = onBuy ? buyParams : onRent ? rentParams : null;
+  const routeKey = routeParams?.ville
+    ? [routeParams.ville, routeParams.quartier].filter(Boolean).join("/").toLowerCase()
+    : undefined;
+  const parsed = parseFilterParams(search);
+  const params: FilterParams = {
+    ...parsed,
+    transaction: onBuy ? "Vente" : onRent ? "Location" : parsed.transaction,
+    place: routeKey ?? parsed.place,
+  };
   const page = params.page ?? 1;
+  const { data: placeNow } = usePlace(params.place, params.transaction);
+  useEffect(() => {
+    const what =
+      params.transaction === "Location"
+        ? "Louer"
+        : params.transaction === "Vente"
+          ? "Acheter"
+          : "Biens";
+    document.title = placeNow
+      ? `${what} à ${placeNow.label} | WeHome`
+      : "Biens immobiliers | WeHome";
+  }, [placeNow, params.transaction]);
 
   const {
     data: result,
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["properties", search],
+    queryKey: ["properties", search, params.transaction, params.place],
     queryFn: () => fetchProperties(params),
   });
 
@@ -499,6 +673,7 @@ export default function BiensPage() {
     params.transaction,
     params.types?.length,
     params.city,
+    params.place,
     params.prix_min ?? params.prix_max,
     params.surface_min ?? params.surface_max,
     params.chambres?.length,
@@ -551,8 +726,11 @@ export default function BiensPage() {
                     <>
                       <span className="text-primary font-bold">{total}</span>{" "}
                       {t("biens.found", { count: total })}
-                      {params.city && (
-                        <span className="text-muted-foreground font-normal"> · {params.city}</span>
+                      {(placeNow?.label ?? params.city) && (
+                        <span className="text-muted-foreground font-normal">
+                          {" "}
+                          · {placeNow?.label ?? params.city}
+                        </span>
                       )}
                     </>
                   )}
@@ -626,7 +804,11 @@ export default function BiensPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+          <PlaceBar params={params} onUpdate={updateParams} />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex gap-8">
             {/* Desktop sidebar */}
             <aside className="hidden lg:block w-64 shrink-0">
