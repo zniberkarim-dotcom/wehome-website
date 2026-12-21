@@ -97,8 +97,13 @@ function Router() {
       {/* Public site */}
       <Route path="/" component={HomePage} />
       <Route path="/biens" component={BiensPage} />
-      <Route path="/acheter">{() => <RedirectTo to="/biens?transaction=Vente" />}</Route>
-      <Route path="/louer">{() => <RedirectTo to="/biens?transaction=Location" />}</Route>
+      {/* Clean place URLs, ready for SEO pages: /acheter/casablanca/maarif, /louer/rabat */}
+      <Route path="/acheter" component={BiensPage} />
+      <Route path="/acheter/:ville" component={BiensPage} />
+      <Route path="/acheter/:ville/:quartier" component={BiensPage} />
+      <Route path="/louer" component={BiensPage} />
+      <Route path="/louer/:ville" component={BiensPage} />
+      <Route path="/louer/:ville/:quartier" component={BiensPage} />
       <Route path="/bien/:id" component={BienPage} />
       <Route path="/network" component={NetworkPage} />
       <Route path="/a-propos" component={AProposPage} />

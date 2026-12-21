@@ -20,6 +20,8 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitEstimationLead } from "@/lib/data";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, flagFreePlaces, placeKey, placeUrl, type PlaceValue } from "@/lib/geo";
 
 // ─── Constants — DB values paired with i18n keys ────────────────────────────
 // Each option stores the original FR `value` (sent to Supabase) plus a key
@@ -32,23 +34,6 @@ const TYPE_BIEN: { value: string; labelKey: string }[] = [
   { value: "Bureau", labelKey: "estimer.type_bureau" },
   { value: "Local commercial", labelKey: "estimer.type_local" },
   { value: "Terrain", labelKey: "estimer.type_terrain" },
-];
-
-const QUARTIERS = [
-  "Maarif",
-  "Racine",
-  "Gauthier",
-  "CIL",
-  "Ain Diab",
-  "Anfa",
-  "Palmier",
-  "Bourgogne",
-  "Sidi Maârouf",
-  "Bouskoura",
-  "Casa Finance City",
-  "Hay Hassani",
-  "Bernoussi",
-  "Autre",
 ];
 
 const CHAMBRES_OPTIONS: { value: string; labelKey?: string }[] = [
@@ -198,7 +183,9 @@ export default function EstimerPage() {
 
   // ── Form data ───────────────────────────────────────────────────────────────
   const [typeBien, setTypeBien] = useState("");
-  const [quartier, setQuartier] = useState("");
+  // A city or a quartier of the places reference ("Maârif, Casablanca"); unknown text is kept and flagged.
+  const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
+  const quartier = place.place?.label ?? place.text.trim();
   const [superficie, setSuperficie] = useState("");
   const [chambres, setChambres] = useState("");
 
@@ -289,6 +276,7 @@ export default function EstimerPage() {
         email: email.trim(),
         message: message.trim() || undefined,
       });
+      flagFreePlaces("estimer", [{ field: "quartier", value: place }]);
       setSuccess(true);
     } catch {
       setSubmitError(t("estimer.err_generic"));
@@ -497,14 +485,16 @@ export default function EstimerPage() {
                       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                         <Link
                           href={
-                            quartier && quartier !== "Autre"
-                              ? `/biens?ville=${encodeURIComponent(quartier)}`
-                              : "/biens"
+                            place.place
+                              ? placeUrl(placeKey(place.place), "Vente")
+                              : quartier
+                                ? `/biens?ville=${encodeURIComponent(quartier)}`
+                                : "/biens"
                           }
                           className="px-7 py-3 rounded-xl font-bold text-sm text-white hover:-translate-y-0.5 transition-all duration-200"
                           style={{ background: "hsl(var(--primary))" }}
                         >
-                          {quartier && quartier !== "Autre"
+                          {quartier
                             ? `${t("estimer.success_see_biens")} ${quartier}`
                             : t("estimer.success_see_biens_generic", "Voir les biens disponibles")}
                         </Link>
@@ -550,21 +540,14 @@ export default function EstimerPage() {
                     <div className="mb-6">
                       <FieldLabel required>{t("estimer.f_quartier")}</FieldLabel>
                       <div className="relative">
-                        <select
-                          value={quartier}
-                          onChange={(e) => setQuartier(e.target.value)}
-                          className="w-full px-4 py-3.5 rounded-xl border border-border/60 bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium appearance-none"
-                        >
-                          <option value="">{t("estimer.f_quartier_placeholder")}</option>
-                          {QUARTIERS.map((q) => (
-                            <option key={q} value={q}>
-                              {q}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          size={16}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+                        <PlaceSearch
+                          mode="any"
+                          allowFree
+                          showCounts={false}
+                          value={place}
+                          onChange={setPlace}
+                          placeholder={t("estimer.f_quartier_placeholder")}
+                          aria-invalid={!!errors.quartier}
                         />
                       </div>
                       {errors.quartier && (

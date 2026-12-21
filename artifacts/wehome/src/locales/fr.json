@@ -17,6 +17,16 @@
     "open_menu": "Ouvrir le menu",
     "language": "Langue"
   },
+  "geo": {
+    "ph_any": "Ville ou quartier",
+    "ph_city": "Ville",
+    "ph_quartier": "Quartier",
+    "clear": "Effacer",
+    "use_typed": "Utiliser « {{text}} »",
+    "none": "Aucun lieu trouvé",
+    "unavailable": "Recherche indisponible. Saisissez le lieu à la main.",
+    "pick_city_first": "Choisissez d'abord la ville."
+  },
   "hero": {
     "badge": "La plateforme immobilière du Maroc",
     "title_line1": "L'immobilier marocain,",

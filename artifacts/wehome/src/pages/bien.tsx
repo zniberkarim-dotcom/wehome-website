@@ -51,6 +51,7 @@ import {
 import { useSwipe } from "@/hooks/useSwipe";
 import { MortgageCalculator } from "@/components/financement/MortgageCalculator";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
+import { PlaceLinks } from "@/components/geo/PlaceText";
 
 export default function BienPage() {
   const { t } = useTranslation();
@@ -413,7 +414,14 @@ export default function BienPage() {
                   </div>
                   <div className="flex items-start gap-2 text-muted-foreground mb-4">
                     <MapPin size={20} className="shrink-0 mt-1" />
-                    <span className="text-lg">{property.location}</span>
+                    <span className="text-lg">
+                      <PlaceLinks
+                        city={property.city}
+                        neighborhood={property.neighborhood}
+                        transaction={property.transaction}
+                        fallback={property.location}
+                      />
+                    </span>
                   </div>
                   <div className="text-3xl md:text-4xl font-display font-bold text-primary">
                     {hasPrice ? (

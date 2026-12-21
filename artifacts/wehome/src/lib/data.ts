@@ -6,6 +6,9 @@ export interface Property {
   type: string;
   transaction: "Vente" | "Location";
   location: string;
+  /** The city and neighbourhood the location string is built from, kept apart for filtering and links. */
+  city?: string;
+  neighborhood?: string;
   price: number;
   priceLabel?: string;
   isRental: boolean;
@@ -59,7 +62,9 @@ export interface FilterParams {
   transaction?: "Vente" | "Location";
   /** Multi-select: list of property types (e.g. ["Appartement", "Villa"]) */
   types?: string[];
-  city?: string; // searches city + neighborhood
+  city?: string; // free text: searches city + neighborhood (legacy links, text the reference does not know)
+  /** A place of the reference, as in its clean URL: "casablanca" or "casablanca/maarif". */
+  place?: string;
   search?: string; // free text
   prix_min?: number;
   prix_max?: number;
@@ -126,6 +131,7 @@ export function parseFilterParams(search: string): FilterParams {
     transaction: transaction === "Vente" || transaction === "Location" ? transaction : undefined,
     types,
     city: p.get("ville") || undefined,
+    place: p.get("lieu") || undefined,
     search: p.get("q") || undefined,
     prix_min: p.get("prix_min") ? Number(p.get("prix_min")) : undefined,
     prix_max: p.get("prix_max") ? Number(p.get("prix_max")) : undefined,
@@ -152,6 +158,12 @@ export function buildSearchUrl(params: FilterParams): string {
   if (params.transaction) p.set("transaction", params.transaction);
   if (params.types?.length) p.set("types", params.types.join(","));
   if (params.city) p.set("ville", params.city);
+  const clean =
+    params.place && /^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(params.place) ? params.place : null;
+  // A place plus a transaction is a clean, shareable URL: /acheter/casablanca/maarif
+  const base = clean && params.transaction ? placeUrl(clean, params.transaction) : null;
+  if (clean && !base) p.set("lieu", clean);
+  if (base) p.delete("transaction");
   if (params.search) p.set("q", params.search);
   if (params.prix_min) p.set("prix_min", String(params.prix_min));
   if (params.prix_max) p.set("prix_max", String(params.prix_max));
@@ -167,6 +179,7 @@ export function buildSearchUrl(params: FilterParams): string {
   if (params.sort && params.sort !== "recent") p.set("tri", params.sort);
   if (params.page && params.page > 1) p.set("page", String(params.page));
   const qs = p.toString();
+  if (base) return qs ? `${base}?${qs}` : base;
   return qs ? `/biens?${qs}` : "/biens";
 }
 
@@ -291,6 +304,8 @@ export function mapSupabaseProperty(p: SupabaseProperty, index: number): Propert
     type: p.type,
     transaction: p.transaction === "Location" ? "Location" : "Vente",
     location,
+    city: cityStr || undefined,
+    neighborhood: neighborhoodStr || undefined,
     price,
     isRental: p.transaction === "Location",
     surface: displaySurface,
@@ -348,6 +363,8 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
     type: p.type ?? "",
     transaction: p.transaction === "Location" ? "Location" : "Vente",
     location,
+    city: cityStr || undefined,
+    neighborhood: neighborhoodStr || undefined,
     price: p.price ?? 0,
     isRental: p.priceKind === "rental",
     surface,
@@ -381,9 +398,18 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
 
 import { supabase } from "./supabase";
 import { API_BASE } from "./wehome-api";
+import { fetchPlaceByKey, normalizePlace, placeMatchesText, placeUrl, type Place } from "./geo";
 import { apiFetchProperties, apiFetchProperty, type ApiProperty } from "./wehome-api";
 
 const PAGE_SIZE = 12;
+
+/** Is this listing in the place? Compared on every spelling the reference knows. */
+export function propertyInPlace(p: Pick<Property, "city" | "neighborhood">, place: Place): boolean {
+  if (place.type === "city") return placeMatchesText(place, p.city);
+  // A quartier belongs to its city: same neighbourhood name in another city does not match.
+  const inCity = !place.city || normalizePlace(p.city) === normalizePlace(place.city.name);
+  return inCity && placeMatchesText(place, p.neighborhood);
+}
 
 /**
  * Fetch published properties with full filtering, sorting and pagination.
@@ -398,14 +424,22 @@ export async function fetchProperties(
   // now live in the API and are applied there. Everything below this fetch is
   // unchanged: the same client-side filtering, sorting and pagination, on the
   // same `Property` shape. Only where the rows come from has moved.
+  // A reference place is matched below, client-side, against all its spellings ("Maarif" = "Maârif");
+  // the API's own city filter is an accent-sensitive substring and would drop those listings.
+  const place = params?.place ? await fetchPlaceByKey(params.place, params.transaction) : null;
   const dtos = await apiFetchProperties({
     transaction: params?.transaction,
     types: params?.types,
-    city: params?.city?.trim() || undefined,
+    city: place || params?.place ? undefined : params?.city?.trim() || undefined,
     agentId: params?.agent_id,
   });
 
   let results = dtos.map((p, i) => mapApiProperty(p, i));
+
+  // A place of the reference (city, or quartier of a city). An unknown key matches nothing.
+  if (params?.place) {
+    results = place ? results.filter((p) => propertyInPlace(p, place)) : [];
+  }
 
   // Client-side: free text search
   if (params?.search) {
@@ -663,7 +697,7 @@ export interface ParticulierSubmission {
 /** Submit a particulier listing: seller lead + unpublished listing to review.
  *  The CRM does the writing; visitors have no write access. */
 export async function submitParticulierProperty(
-  s: ParticulierSubmission,
+  s: ParticulierSubmission
 ): Promise<{ reference: string | null }> {
   const res = await fetch(`${API_BASE}/api/v1/submissions`, {
     method: "POST",

@@ -17,6 +17,16 @@
     "open_menu": "Open menu",
     "language": "Language"
   },
+  "geo": {
+    "ph_any": "City or neighborhood",
+    "ph_city": "City",
+    "ph_quartier": "Neighborhood",
+    "clear": "Clear",
+    "use_typed": "Use “{{text}}”",
+    "none": "No place found",
+    "unavailable": "Search unavailable. Type the place by hand.",
+    "pick_city_first": "Pick the city first."
+  },
   "hero": {
     "badge": "Morocco's real estate platform",
     "title_line1": "Moroccan real estate,",

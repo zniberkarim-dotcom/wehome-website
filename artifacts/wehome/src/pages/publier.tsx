@@ -25,6 +25,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 import { PROPERTY_TYPES, submitParticulierProperty, type ParticulierSubmission } from "@/lib/data";
 import {
   MAX_PHOTOS,
@@ -60,8 +62,11 @@ export default function PublierPage() {
   // ── Form state ─────────────────────────────────────────────────────────────
   const [type, setType] = useState<string>("Appartement");
   const [transaction, setTransaction] = useState<"Vente" | "Location">("Vente");
-  const [ville, setVille] = useState("");
-  const [quartier, setQuartier] = useState("");
+  // City and quartier come from the places reference; text it does not know is kept and flagged for review.
+  const [villeV, setVilleV] = useState<PlaceValue>(EMPTY_PLACE);
+  const [quartierV, setQuartierV] = useState<PlaceValue>(EMPTY_PLACE);
+  const ville = villeV.place?.name ?? villeV.text;
+  const quartier = quartierV.place?.name ?? quartierV.text;
   const [prix, setPrix] = useState("");
   const [surface, setSurface] = useState("");
   const [chambres, setChambres] = useState<number>(0);
@@ -192,6 +197,10 @@ export default function PublierPage() {
 
     try {
       await submitParticulierProperty(payload);
+      flagFreePlaces("publier", [
+        { field: "city", value: villeV },
+        { field: "quartier", value: quartierV, city: villeV.place },
+      ]);
       setSuccess(true);
       // Scroll up so the user sees the confirmation
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -298,16 +307,28 @@ export default function PublierPage() {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Field label={t("publier.city")} required icon={<MapPin size={16} />}>
-                      <Input
-                        value={ville}
-                        onChange={(v) => setVille(v)}
+                      <PlaceSearch
+                        mode="city"
+                        allowFree
+                        showCounts={false}
+                        value={villeV}
+                        onChange={(next) => {
+                          setVilleV(next);
+                          // Another city: the quartier picked for the old one no longer applies.
+                          if (next.place?.slug !== villeV.place?.slug && quartierV.place)
+                            setQuartierV(EMPTY_PLACE);
+                        }}
                         placeholder={t("publier.city_placeholder")}
                       />
                     </Field>
                     <Field label={t("publier.neighborhood_optional")}>
-                      <Input
-                        value={quartier}
-                        onChange={(v) => setQuartier(v)}
+                      <PlaceSearch
+                        mode="quartier"
+                        city={villeV.place}
+                        allowFree
+                        showCounts={false}
+                        value={quartierV}
+                        onChange={setQuartierV}
                         placeholder={t("publier.neighborhood_placeholder")}
                       />
                     </Field>
