@@ -15,6 +15,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 import { useAuth } from "@/hooks/useAuth";
 import {
   fetchAgentPropertyById,
@@ -78,6 +80,10 @@ export default function DashboardPropertyEditPage() {
   const [titre, setTitre] = useState("");
   const [adresse, setAdresse] = useState("");
   const [ville, setVille] = useState("");
+  const [villePlace, setVillePlace] = useState<PlaceValue>(EMPTY_PLACE);
+  const [adressePlace, setAdressePlace] = useState<PlaceValue>(EMPTY_PLACE);
+  // What the property had when it was opened: a place is flagged only when the agent changed it.
+  const loadedPlaces = useRef({ ville: "", adresse: "" });
   const [prix, setPrix] = useState("");
   const [type, setType] = useState("Appartement");
   const [transaction, setTransaction] = useState("Vente");
@@ -111,6 +117,9 @@ export default function DashboardPropertyEditPage() {
     setTitre(existing.titre ?? "");
     setAdresse(existing.adresse ?? "");
     setVille(existing.ville ?? "");
+    setVillePlace({ text: existing.ville ?? "", place: null });
+    setAdressePlace({ text: existing.adresse ?? "", place: null });
+    loadedPlaces.current = { ville: existing.ville ?? "", adresse: existing.adresse ?? "" };
     setPrix(existing.prix ?? "");
     setType(existing.type ?? "Appartement");
     setTransaction(existing.transaction ?? "Vente");
@@ -220,6 +229,26 @@ export default function DashboardPropertyEditPage() {
         await updateAgentProperty(params.id, agent.id, payload);
       }
 
+      // A place the reference does not know goes to the CRM review list. Only what the agent typed
+      // or changed: an unchanged address is not flagged again at every save, and a street address
+      // (digits, long text) is not a place name.
+      const loaded = loadedPlaces.current;
+      const looksLikeAPlace = (t: string) => !/\d/.test(t) && t.length <= 40;
+      flagFreePlaces("agent", [
+        {
+          field: "city",
+          value: villePlace.text !== loaded.ville ? villePlace : EMPTY_PLACE,
+        },
+        {
+          field: "quartier",
+          value:
+            adressePlace.text !== loaded.adresse && looksLikeAPlace(adressePlace.text)
+              ? adressePlace
+              : EMPTY_PLACE,
+          city: villePlace.place,
+        },
+      ]);
+
       // Upload new photos and merge with existing
       let uploadedUrls: string[] = [];
       if (newPhotoFiles.length > 0 && savedId) {
@@ -315,24 +344,35 @@ export default function DashboardPropertyEditPage() {
                 <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
                   Adresse / Quartier
                 </label>
-                <input
-                  type="text"
-                  value={adresse}
-                  onChange={(e) => setAdresse(e.target.value)}
+                <PlaceSearch
+                  mode="quartier"
+                  city={villePlace.place}
+                  allowFree
+                  showCounts={false}
+                  value={adressePlace}
+                  onChange={(v) => {
+                    setAdressePlace(v);
+                    setAdresse(v.place?.name ?? v.text);
+                  }}
                   placeholder="Maarif, Ain Diab..."
-                  className="w-full px-4 py-3 rounded-xl bg-muted/40 border border-border/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
+                  inputClassName="w-full px-4 py-3 rounded-xl bg-muted/40 border border-border/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                 />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
                   Ville
                 </label>
-                <input
-                  type="text"
-                  value={ville}
-                  onChange={(e) => setVille(e.target.value)}
+                <PlaceSearch
+                  mode="city"
+                  allowFree
+                  showCounts={false}
+                  value={villePlace}
+                  onChange={(v) => {
+                    setVillePlace(v);
+                    setVille(v.place?.name ?? v.text);
+                  }}
                   placeholder="Casablanca"
-                  className="w-full px-4 py-3 rounded-xl bg-muted/40 border border-border/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
+                  inputClassName="w-full px-4 py-3 rounded-xl bg-muted/40 border border-border/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                 />
               </div>
             </div>
