@@ -14,7 +14,12 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { submitLead, submitSearchNeed } from "@/lib/data";
+import { recordBuyerAlertConsent, submitLead, submitSearchNeed } from "@/lib/data";
+import {
+  BUYER_ALERT_LABEL,
+  BUYER_ALERT_SOURCES,
+  shouldRecordConsent,
+} from "@/lib/buyerAlertConsent";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 
@@ -53,6 +58,8 @@ export default function ContactPage() {
   const [surfMin, setSurfMin] = useState("");
   const searchKind =
     subject === "Acheter un bien" ? "achat" : subject === "Louer un bien" ? "location" : null;
+  // Opt-in to buyer alerts: unticked by default, only offered on the search form.
+  const [alertsOptIn, setAlertsOptIn] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -90,6 +97,8 @@ export default function ContactPage() {
           surface_min: toNum(surfMin),
           message: fullMessage,
         });
+        if (shouldRecordConsent(alertsOptIn, email))
+          await recordBuyerAlertConsent(email, BUYER_ALERT_SOURCES.search);
       } else {
         await submitLead({
           name: name.trim(),
@@ -311,6 +320,15 @@ export default function ContactPage() {
                         Votre numéro de téléphone nous permet de vous rappeler avec des biens
                         adaptés.
                       </p>
+                      <label className="sm:col-span-2 flex items-start gap-2.5 text-sm text-foreground/80 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={alertsOptIn}
+                          onChange={(e) => setAlertsOptIn(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                        />
+                        <span>{BUYER_ALERT_LABEL}</span>
+                      </label>
                     </div>
                   )}
 

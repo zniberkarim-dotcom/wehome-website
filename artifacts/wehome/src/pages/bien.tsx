@@ -9,7 +9,13 @@ import {
   getPropertyImageUrls,
   submitLead,
   requestVisit,
+  recordBuyerAlertConsent,
 } from "@/lib/data";
+import {
+  BUYER_ALERT_LABEL,
+  BUYER_ALERT_SOURCES,
+  shouldRecordConsent,
+} from "@/lib/buyerAlertConsent";
 import { MAX_SLOTS, proposeSlots } from "@/lib/visitSlots";
 import {
   CENTRAL_EMAIL,
@@ -76,6 +82,8 @@ export default function BienPage() {
   const [rdvName, setRdvName] = useState("");
   const [rdvPhone, setRdvPhone] = useState("");
   const [rdvEmail, setRdvEmail] = useState("");
+  // Opt-in to buyer alerts: unticked by default, needs an e-mail address.
+  const [rdvAlertsOptIn, setRdvAlertsOptIn] = useState(false);
   const [rdvSlots, setRdvSlots] = useState<string[]>([]);
   const [rdvHoney, setRdvHoney] = useState("");
   const slotDays = useMemo(() => proposeSlots(), []);
@@ -213,6 +221,8 @@ export default function BienPage() {
         slots: rdvSlots,
         notes: `Demande depuis wehome.ma — Réf: ${property!.reference ?? property!.id}`,
       });
+      if (shouldRecordConsent(rdvAlertsOptIn, rdvEmail))
+        await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit);
       setRdvSuccess(true);
     } catch {
       setRdvError(
@@ -945,6 +955,15 @@ export default function BienPage() {
                   placeholder="votre@email.com"
                   className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                 />
+                <label className="mt-3 flex items-start gap-2.5 text-sm text-foreground/80 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={rdvAlertsOptIn}
+                    onChange={(e) => setRdvAlertsOptIn(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                  />
+                  <span>{BUYER_ALERT_LABEL}</span>
+                </label>
               </div>
 
               </div>
