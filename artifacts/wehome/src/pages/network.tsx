@@ -6,9 +6,27 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitNetworkApplication } from "@/lib/data";
+import { ZonePicker } from "@/components/network/ZonePicker";
+import { NETWORK_TIERS } from "@/lib/networkConfig";
+import type { Zone } from "@/lib/networkApplication";
 
-// Zone names (Maarif, Racine, …) stay in Latin script across all locales
-const ZONES = ["Maarif", "Racine", "Ain Diab", "CIL", "Hay Riad", "Autre"];
+const TIER_I18N: Record<string, { name: string; perks: string; plan: string }> = {
+  network: {
+    name: "network.tier1_name",
+    perks: "network.tier1_perks",
+    plan: "network.plan_network",
+  },
+  network_pro: {
+    name: "network.tier2_name",
+    perks: "network.tier2_perks",
+    plan: "network.plan_pro",
+  },
+  network_elite: {
+    name: "network.tier3_name",
+    perks: "network.tier3_perks",
+    plan: "network.plan_elite",
+  },
+};
 
 // Profile types: backend stores the FR value, only the labelKey is translated
 const PROFILE_TYPES: { value: string; labelKey: string }[] = [
@@ -24,7 +42,8 @@ interface FormState {
   phone: string;
   email: string;
   profile_type: string;
-  zones: string[];
+  zones: Zone[];
+  plan_wanted: string;
   property_count: string;
   message: string;
 }
@@ -36,6 +55,7 @@ const emptyForm: FormState = {
   email: "",
   profile_type: "",
   zones: [],
+  plan_wanted: "network",
   property_count: "",
   message: "",
 };
@@ -51,26 +71,17 @@ export default function NetworkPage() {
     { icon: <Coins size={28} />, title: t("network.adv3_title"), desc: t("network.adv3_desc") },
   ];
 
-  const TIERS = [
-    {
-      name: t("network.tier1_name"),
-      active: false,
-      condition: null,
-      perks: t("network.tier1_perks", { returnObjects: true }) as string[],
-    },
-    {
-      name: t("network.tier2_name"),
-      active: true,
-      condition: t("network.tier2_cond"),
-      perks: t("network.tier2_perks", { returnObjects: true }) as string[],
-    },
-    {
-      name: t("network.tier3_name"),
-      active: false,
-      condition: t("network.tier3_cond"),
-      perks: t("network.tier3_perks", { returnObjects: true }) as string[],
-    },
-  ];
+  // Names, perks and prices: copy from the locale files, prices from src/lib/networkConfig.ts (one place to change them).
+  const TIERS = NETWORK_TIERS.map((tier) => ({
+    key: tier.key,
+    name: t(TIER_I18N[tier.key].name),
+    active: tier.recommended,
+    price:
+      tier.monthlyPriceMad === 0
+        ? t("network.price_free")
+        : t("network.price_month", { price: tier.monthlyPriceMad }),
+    perks: t(TIER_I18N[tier.key].perks, { returnObjects: true }) as string[],
+  }));
 
   const STATS = [{ value: t("network.stat_villes_value"), label: t("network.stat_villes_label") }];
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -80,13 +91,6 @@ export default function NetworkPage() {
 
   function setField(field: keyof FormState, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
-  }
-
-  function toggleZone(zone: string) {
-    setForm((f) => ({
-      ...f,
-      zones: f.zones.includes(zone) ? f.zones.filter((z) => z !== zone) : [...f.zones, zone],
-    }));
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -111,6 +115,7 @@ export default function NetworkPage() {
         email: form.email,
         profile_type: form.profile_type,
         zones: form.zones,
+        plan_wanted: form.plan_wanted,
         property_count: form.property_count,
         message: form.message || undefined,
       });
@@ -137,7 +142,7 @@ export default function NetworkPage() {
           <div className="absolute inset-0 z-0">
             <img
               src={`${import.meta.env.BASE_URL}images/network-casablanca.jpg`}
-              alt="Casablanca Finance City"
+              alt="WeHome Network"
               className="w-full h-full object-cover object-center"
               loading="eager"
             />
@@ -199,10 +204,6 @@ export default function NetworkPage() {
                 style={{ color: "rgba(255,255,255,0.8)", textShadow: "0 1px 6px rgba(0,0,0,0.4)" }}
               >
                 {t("network.hero_subtitle_part1")}
-                <span style={{ color: "rgba(255,255,255,0.95)", fontWeight: 600 }}>
-                  {" "}
-                  {t("network.hero_subtitle_part2")}
-                </span>
               </p>
 
               <button
@@ -319,11 +320,7 @@ export default function NetworkPage() {
                   >
                     {tier.name}
                   </h3>
-                  {tier.condition && (
-                    <p className="text-xs" style={{ color: "rgba(255,255,255,0.35)" }}>
-                      {t("network.tier_condition", { cond: tier.condition })}
-                    </p>
-                  )}
+                  <p className="text-2xl font-display font-bold text-white">{tier.price}</p>
                 </div>
                 <ul className="space-y-3 flex-1">
                   {tier.perks.map((perk) => (
@@ -548,39 +545,37 @@ export default function NetworkPage() {
                   </select>
                 </div>
 
-                {/* Zones */}
+                {/* Zones: city, then quartiers, from the places reference */}
                 <div>
                   <label className="block text-sm font-medium text-white/70 mb-3">
                     {t("network.f_zones")}
                   </label>
-                  <div className="flex flex-wrap gap-2">
-                    {ZONES.map((zone) => {
-                      const selected = form.zones.includes(zone);
-                      return (
-                        <button
-                          key={zone}
-                          type="button"
-                          onClick={() => toggleZone(zone)}
-                          className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200"
-                          style={
-                            selected
-                              ? {
-                                  background: "hsl(var(--primary))",
-                                  color: "#fff",
-                                  border: "1px solid hsl(var(--primary))",
-                                }
-                              : {
-                                  background: "rgba(255,255,255,0.05)",
-                                  color: "rgba(255,255,255,0.5)",
-                                  border: "1px solid rgba(255,255,255,0.1)",
-                                }
-                          }
-                        >
-                          {zone}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <ZonePicker
+                    zones={form.zones}
+                    onChange={(zones) => setForm((f) => ({ ...f, zones }))}
+                  />
+                </div>
+
+                {/* Formule souhaitée */}
+                <div>
+                  <label className="block text-sm font-medium text-white/70 mb-2">
+                    {t("network.f_plan")}
+                  </label>
+                  <select
+                    value={form.plan_wanted}
+                    onChange={(e) => setField("plan_wanted", e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl text-sm text-white outline-none appearance-none transition-all duration-200"
+                    style={{
+                      background: "rgba(255,255,255,0.06)",
+                      border: "1px solid rgba(255,255,255,0.1)",
+                    }}
+                  >
+                    {NETWORK_TIERS.map((tier) => (
+                      <option key={tier.key} value={tier.key} style={{ background: "#1a1a1a" }}>
+                        {t(TIER_I18N[tier.key].plan)}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Nombre de biens */}

@@ -395,6 +395,7 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
 
 import { supabase } from "./supabase";
 import { displayTitle } from "./displayTitle";
+import { buildNetworkLead, type NetworkApplication } from "./networkApplication";
 import { API_BASE } from "./wehome-api";
 import { fetchPlaceByKey, normalizePlace, placeMatchesText, placeUrl, type Place } from "./geo";
 import { apiFetchProperties, apiFetchProperty, type ApiProperty } from "./wehome-api";
@@ -713,36 +714,9 @@ export async function requestVisit(req: {
  *  application into the existing `leads` table so the sales team sees them
  *  immediately. When a real partners module is built, this function can be
  *  redirected to that table without changing callers. */
-export async function submitNetworkApplication(data: {
-  first_name: string;
-  last_name: string;
-  phone: string;
-  email: string;
-  profile_type: string;
-  zones: string[];
-  property_count: string;
-  message?: string;
-}): Promise<void> {
-  const fullName = `${data.first_name} ${data.last_name}`.trim();
-  const noteBody = [
-    `[CANDIDATURE NETWORK]`,
-    `Profil : ${data.profile_type}`,
-    `Zones : ${data.zones.join(", ") || "—"}`,
-    `Volume biens : ${data.property_count}`,
-    data.message?.trim() ? `\nMessage :\n${data.message.trim()}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const { error } = await supabase.from("leads").insert({
-    name: fullName,
-    phone: data.phone,
-    email: data.email,
-    notes: noteBody,
-    source: "Network — Candidature",
-    status: "New",
-    created_at: new Date().toISOString(),
-  });
+export async function submitNetworkApplication(data: NetworkApplication): Promise<void> {
+  // An application is a lead (no account is created); the database's new-lead alert fires on insert.
+  const { error } = await supabase.from("leads").insert(buildNetworkLead(data));
   if (error) throw error;
 }
 
