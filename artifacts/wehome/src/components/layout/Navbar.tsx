@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, LogIn, LayoutDashboard, LogOut, ChevronDown, User, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { PRO_URL } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./Logo";
@@ -220,14 +221,14 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                         {/* Links */}
                         <div className="py-1">
                           {agent.role === "agent_partenaire" ? (
-                            <Link
-                              href="/espace-agent/dashboard"
+                            <a
+                              href={PRO_URL}
                               onClick={() => setAgentMenuOpen(false)}
                               className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-foreground/80 hover:bg-primary/5 hover:text-primary transition-colors"
                             >
                               <LayoutDashboard size={15} className="text-primary/70" />
                               {t("nav.my_portal")}
-                            </Link>
+                            </a>
                           ) : (
                             <>
                               <Link
@@ -264,8 +265,8 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                 </div>
               ) : (
                 /* ── Logged-out state: portal link ── */
-                <Link
-                  href="/espace-agent"
+                <a
+                  href={PRO_URL}
                   className={cn(
                     "flex items-center gap-1.5 text-sm font-medium transition-colors duration-200",
                     solid
@@ -276,7 +277,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                 >
                   <LogIn size={14} />
                   <span>{t("nav.agent_portal")}</span>
-                </Link>
+                </a>
               )}
             </div>
           </nav>
@@ -415,14 +416,14 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                       </button>
                     </div>
                   ) : (
-                    <Link
-                      href="/auth/login"
+                    <a
+                      href={PRO_URL}
                       className="flex items-center gap-2 py-3 text-base font-semibold text-muted-foreground hover:text-primary transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       <LogIn size={18} />
                       {t("nav.agent_portal")}
-                    </Link>
+                    </a>
                   ))}
               </div>
             </div>
