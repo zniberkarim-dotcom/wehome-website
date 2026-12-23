@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { submitLead } from "@/lib/data";
+import { submitLead, submitSearchNeed } from "@/lib/data";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 
@@ -32,6 +32,12 @@ const SUBJECTS = [
   "Autre",
 ] as const;
 
+/** "1 500 000", "2,5", "" → number or null. Never negative. */
+function toNum(v: string): number | null {
+  const n = Number(v.replace(/\s/g, "").replace(",", "."));
+  return v.trim() !== "" && Number.isFinite(n) && n >= 0 ? n : null;
+}
+
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -39,6 +45,14 @@ export default function ContactPage() {
   const [subject, setSubject] = useState<(typeof SUBJECTS)[number]>("Question générale");
   const [message, setMessage] = useState("");
   const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
+  // Structured search (only for "Acheter un bien" / "Louer un bien").
+  const [bedMin, setBedMin] = useState("");
+  const [bedMax, setBedMax] = useState("");
+  const [budMin, setBudMin] = useState("");
+  const [budMax, setBudMax] = useState("");
+  const [surfMin, setSurfMin] = useState("");
+  const searchKind =
+    subject === "Acheter un bien" ? "achat" : subject === "Louer un bien" ? "location" : null;
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -57,13 +71,33 @@ export default function ContactPage() {
     setLoading(true);
     const placeText = place.place?.label ?? place.text.trim();
     try {
-      await submitLead({
-        name: name.trim(),
-        phone: phone.trim() || "(non renseigné)",
-        email: email.trim(),
-        message:
-          `[${subject}]` + (placeText ? `\nLieu : ${placeText}` : "") + `\n\n${message.trim()}`,
-      });
+      const fullMessage =
+        `[${subject}]` + (placeText ? `\nLieu : ${placeText}` : "") + `\n\n${message.trim()}`;
+      const phoneDigits = phone.replace(/\D/g, "");
+      if (searchKind && phoneDigits.length >= 8 && phoneDigits.length <= 15) {
+        const p = place.place;
+        await submitSearchNeed({
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          kind: searchKind,
+          city_slug: p ? (p.type === "quartier" ? (p.city?.slug ?? null) : p.slug) : null,
+          quartier_name: p ? (p.type === "quartier" ? p.name : null) : place.text.trim() || null,
+          bedrooms_min: toNum(bedMin),
+          bedrooms_max: toNum(bedMax),
+          budget_min: toNum(budMin),
+          budget_max: toNum(budMax),
+          surface_min: toNum(surfMin),
+          message: fullMessage,
+        });
+      } else {
+        await submitLead({
+          name: name.trim(),
+          phone: phone.trim() || "(non renseigné)",
+          email: email.trim(),
+          message: fullMessage,
+        });
+      }
       flagFreePlaces("contact", [{ field: "quartier", value: place }]);
       setSuccess(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -203,6 +237,82 @@ export default function ContactPage() {
                       placeholder="Casablanca, Maârif…"
                     />
                   </Field>
+
+                  {searchKind && (
+                    <div className="grid sm:grid-cols-2 gap-4" data-testid="contact-search-fields">
+                      <Field label="Chambres (min / max)">
+                        <div className="flex gap-2">
+                          <input
+                            type="number"
+                            min={0}
+                            max={20}
+                            inputMode="numeric"
+                            value={bedMin}
+                            onChange={(e) => setBedMin(e.target.value)}
+                            placeholder="min"
+                            aria-label="Chambres minimum"
+                            className={inputCx}
+                          />
+                          <input
+                            type="number"
+                            min={0}
+                            max={20}
+                            inputMode="numeric"
+                            value={bedMax}
+                            onChange={(e) => setBedMax(e.target.value)}
+                            placeholder="max"
+                            aria-label="Chambres maximum"
+                            className={inputCx}
+                          />
+                        </div>
+                      </Field>
+                      <Field
+                        label={
+                          searchKind === "achat"
+                            ? "Budget (MAD, min / max)"
+                            : "Loyer par mois (MAD, min / max)"
+                        }
+                      >
+                        <div className="flex gap-2">
+                          <input
+                            type="number"
+                            min={0}
+                            inputMode="numeric"
+                            value={budMin}
+                            onChange={(e) => setBudMin(e.target.value)}
+                            placeholder="min"
+                            aria-label="Budget minimum"
+                            className={inputCx}
+                          />
+                          <input
+                            type="number"
+                            min={0}
+                            inputMode="numeric"
+                            value={budMax}
+                            onChange={(e) => setBudMax(e.target.value)}
+                            placeholder="max"
+                            aria-label="Budget maximum"
+                            className={inputCx}
+                          />
+                        </div>
+                      </Field>
+                      <Field label="Surface minimum (m²)">
+                        <input
+                          type="number"
+                          min={0}
+                          inputMode="numeric"
+                          value={surfMin}
+                          onChange={(e) => setSurfMin(e.target.value)}
+                          placeholder="80"
+                          className={inputCx}
+                        />
+                      </Field>
+                      <p className="text-xs text-foreground/60 self-end pb-2">
+                        Votre numéro de téléphone nous permet de vous rappeler avec des biens
+                        adaptés.
+                      </p>
+                    </div>
+                  )}
 
                   <Field label="Votre message" required>
                     <textarea
