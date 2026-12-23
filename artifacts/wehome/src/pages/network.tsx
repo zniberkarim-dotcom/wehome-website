@@ -7,7 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitNetworkApplication } from "@/lib/data";
 import { ZonePicker } from "@/components/network/ZonePicker";
-import { NETWORK_TIERS } from "@/lib/networkConfig";
+import { FOUNDERS_OFFER, foundersPrice, NETWORK_TIERS } from "@/lib/networkConfig";
 import type { Zone } from "@/lib/networkApplication";
 
 const TIER_I18N: Record<string, { name: string; perks: string; plan: string }> = {
@@ -80,6 +80,11 @@ export default function NetworkPage() {
       tier.monthlyPriceMad === 0
         ? t("network.price_free")
         : t("network.price_month", { price: tier.monthlyPriceMad }),
+    // Founders offer: the regular price is struck through, the discounted one shown (paid tiers only).
+    foundersPrice:
+      tier.monthlyPriceMad === 0
+        ? null
+        : t("network.price_month", { price: foundersPrice(tier.monthlyPriceMad) }),
     perks: t(TIER_I18N[tier.key].perks, { returnObjects: true }) as string[],
   }));
 
@@ -283,6 +288,26 @@ export default function NetworkPage() {
             <p className="text-white/50 text-lg max-w-xl mx-auto">{t("network.tiers_subtitle")}</p>
           </motion.div>
 
+          <div
+            className="mx-auto mb-10 max-w-3xl rounded-2xl p-6 text-center"
+            style={{
+              background: "rgba(139,26,46,0.12)",
+              border: "1.5px solid rgba(139,26,46,0.6)",
+            }}
+          >
+            <h3 className="mb-2 text-xl font-display font-bold" style={{ color: "#E8A0A8" }}>
+              {t("network.founders_title")}
+            </h3>
+            <p className="text-sm leading-relaxed text-white/70">
+              {t("network.founders_body", {
+                discount: FOUNDERS_OFFER.founders_discount,
+                limit: FOUNDERS_OFFER.founders_limit,
+                min: FOUNDERS_OFFER.founders_min_listings,
+                months: FOUNDERS_OFFER.founders_feedback_months,
+              })}
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TIERS.map((tier, i) => (
               <motion.div
@@ -320,7 +345,24 @@ export default function NetworkPage() {
                   >
                     {tier.name}
                   </h3>
-                  <p className="text-2xl font-display font-bold text-white">{tier.price}</p>
+                  {tier.foundersPrice ? (
+                    <div>
+                      <p className="text-sm text-white/40 line-through">{tier.price}</p>
+                      <p className="flex items-center gap-2 text-2xl font-display font-bold text-white">
+                        {tier.foundersPrice}
+                        <span
+                          className="rounded-full px-2 py-0.5 text-xs font-semibold text-white"
+                          style={{ background: "hsl(var(--primary))" }}
+                        >
+                          {t("network.founders_off", {
+                            discount: FOUNDERS_OFFER.founders_discount,
+                          })}
+                        </span>
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="text-2xl font-display font-bold text-white">{tier.price}</p>
+                  )}
                 </div>
                 <ul className="space-y-3 flex-1">
                   {tier.perks.map((perk) => (

@@ -580,7 +580,10 @@
     "f_plan": "期望的方案",
     "plan_network": "Network（免费）",
     "plan_pro": "Network Pro",
-    "plan_elite": "Network Elite"
+    "plan_elite": "Network Elite",
+    "founders_title": "创始会员",
+    "founders_off": "-{{discount}}%",
+    "founders_body": "在订阅保持有效期间享受 -{{discount}}% 优惠，限前 {{limit}} 位会员。作为交换：至少 {{min}} 条活跃房源，并在 {{months}} 个月内提供反馈。"
   },
   "partenaires": {
     "hero_badge": "即将推出",

@@ -612,7 +612,10 @@
     "f_plan": "Formule souhaitée",
     "plan_network": "Network (gratuit)",
     "plan_pro": "Network Pro",
-    "plan_elite": "Network Elite"
+    "plan_elite": "Network Elite",
+    "founders_title": "Membres fondateurs",
+    "founders_off": "-{{discount}}%",
+    "founders_body": "-{{discount}}% tant que votre abonnement reste actif, pour les {{limit}} premiers membres. En échange : {{min}} annonces actives minimum et vos retours pendant {{months}} mois."
   },
   "partenaires": {
     "hero_badge": "Bientôt disponible",

@@ -9,6 +9,8 @@ import {
   type Zone,
 } from "./networkApplication";
 import {
+  FOUNDERS_OFFER,
+  foundersPrice,
   MAX_CITIES,
   MAX_QUARTIERS_PER_CITY,
   NETWORK_LEAD_SOURCE,
@@ -94,11 +96,17 @@ describe("the application lead", () => {
 });
 
 describe("pricing config", () => {
-  it("has the three tiers, Pro recommended, 0 / 149 / 299", () => {
+  it("has the three tiers, Pro recommended, 0 / 299 / 599", () => {
     expect(NETWORK_TIERS.map((t) => [t.key, t.monthlyPriceMad, t.recommended])).toEqual([
       ["network", 0, false],
-      ["network_pro", 149, true],
-      ["network_elite", 299, false],
+      ["network_pro", 299, true],
+      ["network_elite", 599, false],
     ]);
+  });
+  it("founders offer: 20 members, -50 %, so Pro 149 and Elite 299", () => {
+    expect(FOUNDERS_OFFER.founders_limit).toBe(20);
+    expect(FOUNDERS_OFFER.founders_discount).toBe(50);
+    expect(foundersPrice(299)).toBe(149);
+    expect(foundersPrice(599)).toBe(299);
   });
 });

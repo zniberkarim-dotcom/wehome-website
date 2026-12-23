@@ -612,7 +612,10 @@
     "f_plan": "Plan you want",
     "plan_network": "Network (free)",
     "plan_pro": "Network Pro",
-    "plan_elite": "Network Elite"
+    "plan_elite": "Network Elite",
+    "founders_title": "Founding members",
+    "founders_off": "-{{discount}}%",
+    "founders_body": "-{{discount}}% for as long as your subscription stays active, for the first {{limit}} members. In return: at least {{min}} active listings and your feedback for {{months}} months."
   },
   "partenaires": {
     "hero_badge": "Coming soon",

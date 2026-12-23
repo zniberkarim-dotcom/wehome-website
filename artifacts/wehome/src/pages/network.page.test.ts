@@ -73,3 +73,23 @@ describe("/network page", () => {
     expect(page).toContain("plan_wanted");
   });
 });
+
+describe("founders offer", () => {
+  const body = (l: Record<string, unknown>) => String(l.founders_body);
+  it("is worded as agreed, in the three languages, never 'à vie' and with no counter", () => {
+    expect(fr.network.founders_title).toBe("Membres fondateurs");
+    expect(body(fr.network)).toBe(
+      "-{{discount}}% tant que votre abonnement reste actif, pour les {{limit}} premiers membres. En échange : {{min}} annonces actives minimum et vos retours pendant {{months}} mois."
+    );
+    for (const l of [fr.network, en.network, zh.network] as Record<string, unknown>[]) {
+      expect(JSON.stringify(l)).not.toMatch(/à vie|for life|lifetime|终身/i);
+      expect(body(l)).toContain("{{limit}}");
+    }
+    expect(page).not.toMatch(/restantes|remaining|compteur|\bcounter\b/i);
+  });
+  it("reads every number from the config and strikes the regular price through", () => {
+    expect(page).toContain("FOUNDERS_OFFER");
+    expect(page).toContain("line-through");
+    expect(page).not.toMatch(/founders_limit:\s*\d/);
+  });
+});
