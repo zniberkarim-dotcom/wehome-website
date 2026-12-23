@@ -49,6 +49,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useSwipe } from "@/hooks/useSwipe";
+import { recordPropertyView } from "@/lib/views";
 import { MortgageCalculator } from "@/components/financement/MortgageCalculator";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
 import { PlaceLinks } from "@/components/geo/PlaceText";
@@ -97,6 +98,11 @@ export default function BienPage() {
     queryFn: () => fetchAgentById(property!.agentId!),
     enabled: !!property?.agentId,
   });
+
+  // One privacy-safe view per listing per browser session: a daily count on the server, nothing about the visitor.
+  useEffect(() => {
+    if (property?.id) void recordPropertyView(property.id);
+  }, [property?.id]);
 
   // ── Hooks that must run unconditionally (before any early return) ─────────
   const imageUrls = useMemo(() => (property ? getPropertyImageUrls(property) : []), [property]);
