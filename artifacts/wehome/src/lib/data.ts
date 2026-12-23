@@ -394,6 +394,7 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
 // ── Supabase query helpers ────────────────────────────────────────────────────
 
 import { supabase } from "./supabase";
+import { BUYER_ALERT_WORDING_VERSION, type BuyerAlertSource } from "./buyerAlertConsent";
 import { displayTitle } from "./displayTitle";
 import { buildNetworkLead, type NetworkApplication } from "./networkApplication";
 import { API_BASE } from "./wehome-api";
@@ -666,6 +667,23 @@ export async function submitSearchNeed(need: SearchNeed): Promise<void> {
     });
   }
   throw error;
+}
+
+/** Opt-in to buyer alerts, recorded AFTER the form went through and only when the box was ticked. The database stores the date, the source and the
+ *  wording version. Never throws: a failure here must not lose the visitor's request (the visitor just gets no alerts). */
+export async function recordBuyerAlertConsent(
+  email: string,
+  source: BuyerAlertSource
+): Promise<void> {
+  try {
+    await supabase.rpc("record_buyer_alert_consent", {
+      p_email: email.trim(),
+      p_source: source,
+      p_version: BUYER_ALERT_WORDING_VERSION,
+    });
+  } catch {
+    /* no consent recorded = no e-mail, which is the safe side */
+  }
 }
 
 /** Ask for a visit with up to three proposed slots (listing page "Demander une visite").
