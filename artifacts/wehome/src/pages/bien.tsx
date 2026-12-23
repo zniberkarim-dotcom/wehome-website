@@ -813,8 +813,8 @@ export default function BienPage() {
           }
         }}
       >
-        <DialogContent className="sm:max-w-md rounded-3xl">
-          <DialogHeader>
+        <DialogContent className="sm:max-w-md rounded-3xl flex flex-col gap-0 p-0 overflow-hidden">
+          <DialogHeader className="px-6 pt-6 pb-3">
             <DialogTitle className="font-display text-xl">Demander une visite</DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
               {property?.title} — {property?.location}
@@ -822,7 +822,7 @@ export default function BienPage() {
           </DialogHeader>
 
           {rdvSuccess ? (
-            <div className="text-center py-6">
+            <div className="text-center px-6 pb-6 pt-3">
               <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle size={28} className="text-green-600" />
               </div>
@@ -838,7 +838,8 @@ export default function BienPage() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleRdvSubmit} className="space-y-4 mt-2">
+            <form onSubmit={handleRdvSubmit} className="flex min-h-0 flex-1 flex-col">
+              <div className="flex-1 min-h-0 overflow-y-auto px-6 pb-4 space-y-4">
               <fieldset>
                 <legend className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
                   Vos créneaux (jusqu'à {MAX_SLOTS}) *
@@ -929,20 +930,26 @@ export default function BienPage() {
                 />
               </div>
 
-              {rdvError && <p className="text-xs text-destructive">{rdvError}</p>}
-
-              <button
-                type="submit"
-                disabled={rdvLoading || rdvSlots.length === 0}
-                className="w-full py-3.5 rounded-xl bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-60"
-              >
-                {rdvLoading ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <Calendar size={18} />
+              </div>
+              {/* Sticky footer: the button never leaves the screen, whatever the height of the form. */}
+              <div className="shrink-0 border-t bg-background px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                {rdvError && <p className="mb-2 text-xs text-destructive">{rdvError}</p>}
+                {rdvSlots.length === 0 && (
+                  <p className="mb-2 text-xs text-muted-foreground">Choisissez au moins un créneau.</p>
                 )}
-                {rdvLoading ? "Envoi en cours..." : "Envoyer ma demande de visite"}
-              </button>
+                <button
+                  type="submit"
+                  disabled={rdvLoading || rdvSlots.length === 0}
+                  className="w-full min-h-12 py-3 rounded-xl bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-60"
+                >
+                  {rdvLoading ? (
+                    <Loader2 size={18} className="animate-spin" />
+                  ) : (
+                    <Calendar size={18} />
+                  )}
+                  {rdvLoading ? "Envoi en cours..." : "Envoyer la demande"}
+                </button>
+              </div>
             </form>
           )}
         </DialogContent>
