@@ -8,8 +8,9 @@ import {
   fetchAgentById,
   getPropertyImageUrls,
   submitLead,
-  submitAppointment,
+  requestVisit,
 } from "@/lib/data";
+import { MAX_SLOTS, proposeSlots } from "@/lib/visitSlots";
 import {
   CENTRAL_EMAIL,
   CENTRAL_PHONE,
@@ -38,7 +39,6 @@ import {
   Send,
   CheckCircle,
   Calendar,
-  Clock,
   ExternalLink,
 } from "lucide-react";
 import {
@@ -74,8 +74,9 @@ export default function BienPage() {
   const [rdvName, setRdvName] = useState("");
   const [rdvPhone, setRdvPhone] = useState("");
   const [rdvEmail, setRdvEmail] = useState("");
-  const [rdvDate, setRdvDate] = useState("");
-  const [rdvTime, setRdvTime] = useState("10:00");
+  const [rdvSlots, setRdvSlots] = useState<string[]>([]);
+  const [rdvHoney, setRdvHoney] = useState("");
+  const slotDays = useMemo(() => proposeSlots(), []);
   const [rdvLoading, setRdvLoading] = useState(false);
   const [rdvSuccess, setRdvSuccess] = useState(false);
   const [rdvError, setRdvError] = useState("");
@@ -180,24 +181,26 @@ export default function BienPage() {
 
   const handleRdvSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!rdvName || !rdvPhone || !rdvDate || !rdvTime) return;
+    if (rdvHoney) return; // a bot filled the hidden field: pretend it worked, send nothing
+    if (!rdvName || !rdvPhone || rdvSlots.length === 0) return;
     setRdvLoading(true);
     setRdvError("");
     try {
-      await submitAppointment({
+      await requestVisit({
         property_id: property!.id,
         property_title: property!.title,
         agent_name: property!.agent,
         visitor_name: rdvName,
         visitor_phone: rdvPhone,
         visitor_email: rdvEmail || undefined,
-        appointment_date: rdvDate,
-        appointment_time: rdvTime,
-        notes: `RDV depuis wehome.ma — Réf: ${property!.reference ?? property!.id}`,
+        slots: rdvSlots,
+        notes: `Demande depuis wehome.ma — Réf: ${property!.reference ?? property!.id}`,
       });
       setRdvSuccess(true);
     } catch {
-      setRdvError("Erreur lors de la réservation. Veuillez réessayer.");
+      setRdvError(
+        "Votre demande n'a pas pu être envoyée. Vérifiez vos informations et réessayez, ou appelez-nous."
+      );
     } finally {
       setRdvLoading(false);
     }
@@ -812,7 +815,7 @@ export default function BienPage() {
       >
         <DialogContent className="sm:max-w-md rounded-3xl">
           <DialogHeader>
-            <DialogTitle className="font-display text-xl">Prendre rendez-vous</DialogTitle>
+            <DialogTitle className="font-display text-xl">Demander une visite</DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
               {property?.title} — {property?.location}
             </DialogDescription>
@@ -823,9 +826,9 @@ export default function BienPage() {
               <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle size={28} className="text-green-600" />
               </div>
-              <p className="font-display font-bold text-foreground text-lg mb-2">RDV confirmé !</p>
+              <p className="font-display font-bold text-foreground text-lg mb-2">Demande envoyée !</p>
               <p className="text-sm text-muted-foreground">
-                Notre équipe vous contactera pour confirmer le rendez-vous.
+                Votre conseiller vous contactera pour confirmer l'un de vos créneaux.
               </p>
               <button
                 onClick={() => setRdvOpen(false)}
@@ -836,67 +839,54 @@ export default function BienPage() {
             </div>
           ) : (
             <form onSubmit={handleRdvSubmit} className="space-y-4 mt-2">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
-                    Date *
-                  </label>
-                  <div className="relative">
-                    <Calendar
-                      size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-                    />
-                    <input
-                      type="date"
-                      required
-                      value={rdvDate}
-                      onChange={(e) => setRdvDate(e.target.value)}
-                      min={new Date().toISOString().split("T")[0]}
-                      className="w-full pl-9 pr-3 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
-                    />
-                  </div>
+              <fieldset>
+                <legend className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
+                  Vos créneaux (jusqu'à {MAX_SLOTS}) *
+                </legend>
+                <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                  {slotDays.map((d) => (
+                    <div key={d.day} className="flex items-center gap-2">
+                      <span className="w-28 shrink-0 text-xs font-medium capitalize text-foreground/70">
+                        {d.label}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {d.slots.map((sl) => {
+                          const on = rdvSlots.includes(sl.iso);
+                          return (
+                            <button
+                              key={sl.iso}
+                              type="button"
+                              aria-pressed={on}
+                              disabled={!on && rdvSlots.length >= MAX_SLOTS}
+                              onClick={() =>
+                                setRdvSlots((cur) =>
+                                  cur.includes(sl.iso) ? cur.filter((x) => x !== sl.iso) : [...cur, sl.iso]
+                                )
+                              }
+                              className={`min-h-10 px-3 rounded-xl border text-sm font-semibold transition-colors disabled:opacity-40 ${on ? "bg-primary text-white border-primary" : "bg-muted/50 border-border/50 hover:border-primary"}`}
+                            >
+                              {sl.time}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
-                    Heure *
-                  </label>
-                  <div className="relative">
-                    <Clock
-                      size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-                    />
-                    <select
-                      required
-                      value={rdvTime}
-                      onChange={(e) => setRdvTime(e.target.value)}
-                      className="w-full pl-9 pr-3 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium appearance-none"
-                    >
-                      {[
-                        "09:00",
-                        "09:30",
-                        "10:00",
-                        "10:30",
-                        "11:00",
-                        "11:30",
-                        "12:00",
-                        "14:00",
-                        "14:30",
-                        "15:00",
-                        "15:30",
-                        "16:00",
-                        "16:30",
-                        "17:00",
-                        "17:30",
-                        "18:00",
-                      ].map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  Choisissez les moments qui vous arrangent : votre conseiller en confirmera un.
+                </p>
+              </fieldset>
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={rdvHoney}
+                onChange={(e) => setRdvHoney(e.target.value)}
+                className="hidden"
+                name="website"
+              />
 
               <div>
                 <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
@@ -943,7 +933,7 @@ export default function BienPage() {
 
               <button
                 type="submit"
-                disabled={rdvLoading}
+                disabled={rdvLoading || rdvSlots.length === 0}
                 className="w-full py-3.5 rounded-xl bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-60"
               >
                 {rdvLoading ? (
@@ -951,7 +941,7 @@ export default function BienPage() {
                 ) : (
                   <Calendar size={18} />
                 )}
-                {rdvLoading ? "Réservation en cours..." : "Confirmer le rendez-vous"}
+                {rdvLoading ? "Envoi en cours..." : "Envoyer ma demande de visite"}
               </button>
             </form>
           )}
