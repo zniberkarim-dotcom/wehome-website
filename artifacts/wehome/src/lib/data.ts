@@ -283,9 +283,8 @@ export function mapSupabaseProperty(p: SupabaseProperty, index: number): Propert
   const location = [neighborhoodStr, cityStr].filter(Boolean).join(", ") || cityStr;
 
   // Title: prefer explicit `titre`, then description first line, then type+location
-  const firstLine = p.description?.split("\n").find((l) => l.trim());
-  const title =
-    p.titre?.trim() || firstLine?.trim() || `${p.type} ${p.neighborhood || cityStr || ""}`.trim();
+  // Title: the listing's own, else "type à quartier, ville" (display only, lib/displayTitle.ts)
+  const title = displayTitle({ title: p.titre, type: p.type, neighborhood: p.neighborhood, city: cityStr });
 
   const displaySurface = surfaceConstruite > 0 ? surfaceConstruite : surface;
 
@@ -347,9 +346,7 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
   const neighborhoodStr = p.neighborhood ?? "";
   const location = [neighborhoodStr, cityStr].filter(Boolean).join(", ") || cityStr;
 
-  const firstLine = p.description?.split("\n").find((l) => l.trim());
-  const title =
-    p.title?.trim() || firstLine?.trim() || `${p.type ?? ""} ${neighborhoodStr || cityStr}`.trim();
+  const title = displayTitle({ title: p.title, type: p.type, neighborhood: neighborhoodStr, city: cityStr });
 
   const rooms = p.rooms ?? 0;
   const beds = p.chambres ?? 0;
@@ -397,6 +394,7 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
 // ── Supabase query helpers ────────────────────────────────────────────────────
 
 import { supabase } from "./supabase";
+import { displayTitle } from "./displayTitle";
 import { API_BASE } from "./wehome-api";
 import { fetchPlaceByKey, normalizePlace, placeMatchesText, placeUrl, type Place } from "./geo";
 import { apiFetchProperties, apiFetchProperty, type ApiProperty } from "./wehome-api";

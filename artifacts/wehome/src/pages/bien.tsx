@@ -50,6 +50,7 @@ import {
 } from "@/components/ui/dialog";
 import { useSwipe } from "@/hooks/useSwipe";
 import { recordPropertyView } from "@/lib/views";
+import { setPageMeta } from "@/lib/pageMeta";
 import { MortgageCalculator } from "@/components/financement/MortgageCalculator";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
 import { PlaceLinks } from "@/components/geo/PlaceText";
@@ -103,6 +104,16 @@ export default function BienPage() {
   useEffect(() => {
     if (property?.id) void recordPropertyView(property.id);
   }, [property?.id]);
+
+  // Tab title and share tags: the listing's display title and its place.
+  useEffect(() => {
+    if (!property) return;
+    const where = property.location ? ` — ${property.location}` : "";
+    return setPageMeta({
+      title: `${property.title}${where} | WeHome`,
+      description: `${property.title}${where}. ${property.transaction === "Location" ? "À louer" : "À vendre"} sur WeHome.`,
+    });
+  }, [property]);
 
   // ── Hooks that must run unconditionally (before any early return) ─────────
   const imageUrls = useMemo(() => (property ? getPropertyImageUrls(property) : []), [property]);
