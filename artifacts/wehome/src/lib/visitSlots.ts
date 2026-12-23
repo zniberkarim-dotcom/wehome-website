@@ -6,9 +6,15 @@
 export const SLOT_TIMES = ["10:00", "14:00", "17:00"] as const;
 export const MAX_SLOTS = 3;
 const TZ = "Africa/Casablanca";
+// Morocco is on UTC+0 for good since 20 September 2026 (tzdata 2026c). A browser with older tzdata would still
+// say UTC+1 and offer slots an hour off, so from that date on we use plain UTC. Keep this equal to the CRM
+// (lib/dates/zone.ts) and to the database function request_visit.
+const GMT_SWITCH = Date.UTC(2026, 8, 20, 2, 0, 0);
+const zoneAt = (at: Date) => (at.getTime() >= GMT_SWITCH ? "UTC" : TZ);
 
 /** Offset (ms) of Casablanca from UTC at a given instant (it is +1 most of the year, 0 during Ramadan). */
 function offsetMs(at: Date): number {
+  if (at.getTime() >= GMT_SWITCH) return 0;
   const p = new Intl.DateTimeFormat("en-GB", {
     timeZone: TZ,
     hourCycle: "h23",
@@ -44,7 +50,7 @@ export interface SlotDay {
 
 const dayKey = (d: Date) =>
   new Intl.DateTimeFormat("en-CA", {
-    timeZone: TZ,
+    timeZone: zoneAt(d),
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -57,9 +63,10 @@ export function proposeSlots(now: Date = new Date(), days = 7): SlotDay[] {
   for (let i = 0; out.length < days && i < days + 7; i += 1) {
     const probe = new Date(now.getTime() + i * 86_400_000);
     const day = dayKey(probe);
-    const dow = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short" }).format(
-      casablancaInstant(day, "12:00")
-    );
+    const dow = new Intl.DateTimeFormat("en-US", {
+      timeZone: zoneAt(casablancaInstant(day, "12:00")),
+      weekday: "short",
+    }).format(casablancaInstant(day, "12:00"));
     if (dow === "Sun") continue;
     const slots = SLOT_TIMES.map((time) => ({ time, at: casablancaInstant(day, time) }))
       .filter((s) => s.at.getTime() >= earliest)
@@ -68,7 +75,7 @@ export function proposeSlots(now: Date = new Date(), days = 7): SlotDay[] {
     out.push({
       day,
       label: new Intl.DateTimeFormat("fr-FR", {
-        timeZone: TZ,
+        timeZone: zoneAt(casablancaInstant(day, "12:00")),
         weekday: "long",
         day: "numeric",
         month: "long",
