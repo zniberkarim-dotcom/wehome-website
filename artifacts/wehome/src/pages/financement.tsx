@@ -592,6 +592,7 @@ function FinancementLeadModal({
         document.body.style.overflow = "";
       };
     }
+    return undefined;
   }, [open]);
 
   // Reset form on close
@@ -609,6 +610,7 @@ function FinancementLeadModal({
       }, 300);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [open]);
 
   const contextLabel =
