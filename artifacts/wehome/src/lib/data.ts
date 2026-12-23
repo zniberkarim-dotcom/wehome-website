@@ -623,6 +623,47 @@ export async function submitAppointment(appt: {
   if (error) throw error;
 }
 
+/** Ask for a visit with up to three proposed slots (listing page "Demander une visite").
+ *  One call to the database function `request_visit`: it creates the need (with the usual lead alert) and a
+ *  requested visit for the listing's agency, and refuses a bad or repeated request. If the function is not
+ *  deployed yet (PGRST202) we fall back to the older single-slot lead so a visitor is never lost. */
+export async function requestVisit(req: {
+  property_id: string;
+  property_title: string;
+  agent_name?: string;
+  visitor_name: string;
+  visitor_phone: string;
+  visitor_email?: string;
+  slots: string[]; // ISO instants, 1 to 3
+  notes?: string;
+}): Promise<void> {
+  const { error } = await supabase.rpc("request_visit", {
+    p_property: req.property_id,
+    p_name: req.visitor_name,
+    p_phone: req.visitor_phone,
+    p_email: req.visitor_email ?? null,
+    p_slots: req.slots,
+    p_note: req.notes ?? null,
+  });
+  if (!error) return;
+  if (error.code === "PGRST202") {
+    const first = new Date(req.slots[0]);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return submitAppointment({
+      property_id: req.property_id,
+      property_title: req.property_title,
+      agent_name: req.agent_name,
+      visitor_name: req.visitor_name,
+      visitor_phone: req.visitor_phone,
+      visitor_email: req.visitor_email,
+      appointment_date: `${first.getFullYear()}-${pad(first.getMonth() + 1)}-${pad(first.getDate())}`,
+      appointment_time: `${pad(first.getHours())}:${pad(first.getMinutes())}`,
+      notes: req.notes,
+    });
+  }
+  throw error;
+}
+
 /** Save a network partner application.
  *  NB: there is no dedicated `network_partners` table yet — we mirror the
  *  application into the existing `leads` table so the sales team sees them
