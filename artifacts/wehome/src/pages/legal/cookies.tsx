@@ -181,7 +181,7 @@ function getSections(t: (key: string) => string): LegalSection[] {
               </a>
             </li>
           </UL>
-          <P className="text-sm">
+          <P>
             <strong>Attention</strong>&nbsp;: la désactivation de certains cookies (notamment les
             cookies strictement nécessaires) peut empêcher l'utilisation de certaines
             fonctionnalités de la Plateforme — par exemple l'accès à l'espace agent ou la sauvegarde

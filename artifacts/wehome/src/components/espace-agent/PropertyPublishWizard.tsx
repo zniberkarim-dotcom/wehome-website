@@ -936,7 +936,7 @@ function Step3PhotosPublish({
   onRemovePhoto: (i: number) => void;
   onEnhancePhoto: (i: number) => void;
   onSetUseEnhanced: (i: number, useEnhanced: boolean) => void;
-  fileRef: React.RefObject<HTMLInputElement>;
+  fileRef: React.RefObject<HTMLInputElement | null>;
 }) {
   const enhancedCount = photos.filter((p) => p.enhanceState === "done").length;
   const loadingCount = photos.filter(

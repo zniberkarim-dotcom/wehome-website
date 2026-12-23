@@ -623,6 +623,52 @@ export async function submitAppointment(appt: {
   if (error) throw error;
 }
 
+/** A search need from the contact page ("Acheter un bien" / "Louer un bien"): quartier, bedrooms, budget range and surface
+ *  go to the CRM as structured fields through the one database function `submit_search_need`. It stores a quartier only when
+ *  exactly one quartier of that city carries that name. If the function is not deployed yet (PGRST202) the old free-text lead is
+ *  sent instead, so a visitor is never lost. */
+export interface SearchNeed {
+  name: string;
+  phone: string;
+  email?: string;
+  kind: "achat" | "location";
+  city_slug?: string | null;
+  quartier_name?: string | null;
+  bedrooms_min?: number | null;
+  bedrooms_max?: number | null;
+  budget_min?: number | null;
+  budget_max?: number | null;
+  surface_min?: number | null;
+  message: string;
+}
+
+export async function submitSearchNeed(need: SearchNeed): Promise<void> {
+  const { error } = await supabase.rpc("submit_search_need", {
+    p_name: need.name,
+    p_phone: need.phone,
+    p_email: need.email || null,
+    p_kind: need.kind,
+    p_city_slug: need.city_slug ?? null,
+    p_quartier_name: need.quartier_name ?? null,
+    p_bedrooms_min: need.bedrooms_min ?? null,
+    p_bedrooms_max: need.bedrooms_max ?? null,
+    p_budget_min: need.budget_min ?? null,
+    p_budget_max: need.budget_max ?? null,
+    p_surface_min: need.surface_min ?? null,
+    p_note: need.message || null,
+  });
+  if (!error) return;
+  if (error.code === "PGRST202") {
+    return submitLead({
+      name: need.name,
+      phone: need.phone,
+      email: need.email ?? "",
+      message: need.message,
+    });
+  }
+  throw error;
+}
+
 /** Ask for a visit with up to three proposed slots (listing page "Demander une visite").
  *  One call to the database function `request_visit`: it creates the need (with the usual lead alert) and a
  *  requested visit for the listing's agency, and refuses a bad or repeated request. If the function is not
