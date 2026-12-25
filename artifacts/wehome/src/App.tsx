@@ -34,13 +34,6 @@ const MentionsLegalesPage = lazy(() => import("@/pages/legal/mentions-legales"))
 const ConditionsPage = lazy(() => import("@/pages/legal/conditions"));
 const ConfidentialitePage = lazy(() => import("@/pages/legal/confidentialite"));
 const CookiesPage = lazy(() => import("@/pages/legal/cookies"));
-const EspaceAgentPage = lazy(() => import("@/pages/espace-agent/index"));
-const PortalLoginPage = lazy(() => import("@/pages/espace-agent/login"));
-const PortalDashboardHome = lazy(() => import("@/pages/espace-agent/dashboard/index"));
-const PortalBiensPage = lazy(() => import("@/pages/espace-agent/dashboard/biens"));
-const PortalLeadsPage = lazy(() => import("@/pages/espace-agent/dashboard/leads"));
-const PortalPerformancePage = lazy(() => import("@/pages/espace-agent/dashboard/performance"));
-const PortalProfilPage = lazy(() => import("@/pages/espace-agent/dashboard/profil"));
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -140,19 +133,10 @@ function Router() {
       <Route path="/cookies" component={CookiesPage} />
       <Route path="/contact" component={ContactPage} />
 
-      {/* Espace Agent portal */}
-      {/* "Espace pro": the CRM is the only pro tool. Every old /espace-agent URL leads there.
-          The portal code is kept, unlinked, under /portail-legacy until the CRM wizard is confirmed in use; then it is deleted. */}
+      {/* "Espace pro": the CRM is the only pro tool. Every old /espace-agent URL leads there (the website's own portal, /portail-legacy, is deleted). */}
       <Route path="/espace-agent/inscription">{() => <RedirectTo to="/network" />}</Route>
       <Route path="/espace-agent" component={ToPro} />
       <Route path="/espace-agent/:rest*" component={ToPro} />
-      <Route path="/portail-legacy" component={EspaceAgentPage} />
-      <Route path="/portail-legacy/login" component={PortalLoginPage} />
-      <Route path="/portail-legacy/dashboard" component={PortalDashboardHome} />
-      <Route path="/portail-legacy/dashboard/biens" component={PortalBiensPage} />
-      <Route path="/portail-legacy/dashboard/leads" component={PortalLeadsPage} />
-      <Route path="/portail-legacy/dashboard/performance" component={PortalPerformancePage} />
-      <Route path="/portail-legacy/dashboard/profil" component={PortalProfilPage} />
       <Route path="/publier" component={PublierPage} />
       <Route path="/vendre" component={PublierPage} />
 
