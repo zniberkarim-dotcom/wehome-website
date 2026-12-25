@@ -12,10 +12,12 @@ import {
   recordBuyerAlertConsent,
 } from "@/lib/data";
 import {
+  BUYER_ALERT_CONFIRM_NOTE,
   BUYER_ALERT_LABEL,
   BUYER_ALERT_SOURCES,
   shouldRecordConsent,
 } from "@/lib/buyerAlertConsent";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { MAX_SLOTS, proposeSlots } from "@/lib/visitSlots";
 import {
   CENTRAL_EMAIL,
@@ -224,9 +226,11 @@ export default function BienPage() {
       if (shouldRecordConsent(rdvAlertsOptIn, rdvEmail))
         await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit);
       setRdvSuccess(true);
-    } catch {
+    } catch (err) {
       setRdvError(
-        "Votre demande n'a pas pu être envoyée. Vérifiez vos informations et réessayez, ou appelez-nous."
+        isFormLimitError(err)
+          ? formLimitMessage()
+          : "Votre demande n'a pas pu être envoyée. Vérifiez vos informations et réessayez, ou appelez-nous."
       );
     } finally {
       setRdvLoading(false);
@@ -249,8 +253,8 @@ export default function BienPage() {
         property_reference: property.reference ?? property.id,
       });
       setFormSuccess(true);
-    } catch {
-      setFormError("Erreur lors de l'envoi. Veuillez réessayer.");
+    } catch (err) {
+      setFormError(isFormLimitError(err) ? formLimitMessage() : "Erreur lors de l'envoi. Veuillez réessayer.");
     } finally {
       setFormLoading(false);
     }
@@ -962,7 +966,12 @@ export default function BienPage() {
                     onChange={(e) => setRdvAlertsOptIn(e.target.checked)}
                     className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
                   />
-                  <span>{BUYER_ALERT_LABEL}</span>
+                  <span>
+                    {BUYER_ALERT_LABEL}
+                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                      {BUYER_ALERT_CONFIRM_NOTE}
+                    </span>
+                  </span>
                 </label>
               </div>
 

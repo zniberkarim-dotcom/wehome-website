@@ -5,7 +5,10 @@
  */
 export const BUYER_ALERT_LABEL =
   "Recevoir par e-mail les nouveaux biens qui correspondent à ma recherche";
-export const BUYER_ALERT_WORDING_VERSION = "v1-2026-12";
+/** Shown under the box: the consent only counts after the click in the confirmation e-mail (double opt-in, CRM ADR-042). */
+export const BUYER_ALERT_CONFIRM_NOTE =
+  "Un e-mail de confirmation vous sera envoyé : vous ne recevrez ces alertes qu'après avoir cliqué sur le lien qu'il contient.";
+export const BUYER_ALERT_WORDING_VERSION = "v2-2027-01";
 export const BUYER_ALERT_SOURCES = {
   search: "Website — Recherche",
   visit: "Website — Demande de visite",

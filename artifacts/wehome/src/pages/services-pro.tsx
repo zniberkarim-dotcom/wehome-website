@@ -27,6 +27,7 @@ import {
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { supabase } from "@/lib/supabase";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { useToast } from "@/hooks/use-toast";
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -315,7 +316,9 @@ export default function ServicesProPage() {
       console.error(err);
       toast({
         title: "Erreur",
-        description: "Impossible d'envoyer la demande. Contactez-nous au +212 6 53 53 51 56.",
+        description: isFormLimitError(err)
+          ? formLimitMessage()
+          : "Impossible d'envoyer la demande. Contactez-nous au +212 6 53 53 51 56.",
       });
     } finally {
       setSubmitting(false);

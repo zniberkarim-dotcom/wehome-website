@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitPartenairesWaitlist } from "@/lib/data";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -134,8 +135,8 @@ export default function PartenairesPage() {
         email: email.trim(),
       });
       setSuccess(true);
-    } catch {
-      setSubmitError(t("partenaires.err_generic"));
+    } catch (err) {
+      setSubmitError(isFormLimitError(err) ? formLimitMessage() : t("partenaires.err_generic"));
     } finally {
       setLoading(false);
     }

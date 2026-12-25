@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitEstimationLead } from "@/lib/data";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, placeKey, placeUrl, type PlaceValue } from "@/lib/geo";
 
@@ -278,8 +279,8 @@ export default function EstimerPage() {
       });
       flagFreePlaces("estimer", [{ field: "quartier", value: place }]);
       setSuccess(true);
-    } catch {
-      setSubmitError(t("estimer.err_generic"));
+    } catch (err) {
+      setSubmitError(isFormLimitError(err) ? formLimitMessage() : t("estimer.err_generic"));
     } finally {
       setLoading(false);
     }
