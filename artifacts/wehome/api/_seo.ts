@@ -86,6 +86,41 @@ export function shareImageUrl(url: string | undefined): string {
   }
 }
 
+/** The photo exactly as the listing stores it, as an absolute URL ("" when it is not a usable address). */
+export function originalImageUrl(url: string | undefined): string {
+  if (!url) return "";
+  try {
+    return new URL(url, SITE_URL).toString();
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * The picture for og:image. The resized copy (1200x630, small enough for WhatsApp) comes from the storage's image resizer, which
+ * Supabase documents as a Pro feature and the project is on Free: it works today, but must never be the only plan. The resized URL is
+ * asked for first; unless it answers 200 with an image (any error, timeout or other status), the original photo is used, and the
+ * site's default picture when there is no photo at all.
+ */
+export async function resolveShareImage(
+  photo: string | undefined,
+  doFetch: typeof fetch = fetch
+): Promise<string> {
+  const original = originalImageUrl(photo);
+  const resized = shareImageUrl(photo);
+  if (!original) return `${SITE_URL}/og-image.png`;
+  if (resized === original) return original; // not a storage photo: nothing to resize
+  try {
+    const res = await doFetch(resized, { signal: AbortSignal.timeout(3000) });
+    const isImage = res.status === 200 && (res.headers.get("content-type") ?? "").startsWith("image/");
+    await res.body?.cancel().catch(() => undefined);
+    if (isImage) return resized;
+  } catch {
+    // fall through to the original
+  }
+  return original;
+}
+
 export interface ListingHead {
   title: string;
   description: string;
@@ -94,7 +129,8 @@ export interface ListingHead {
   jsonLd: string;
 }
 
-export function listingHead(p: Listing): ListingHead {
+/** `shareImage` is the picture for the preview (see resolveShareImage); without it the resized copy is assumed. */
+export function listingHead(p: Listing, shareImage?: string): ListingHead {
   const name = listingTitle(p);
   const where = [clean(p.neighborhood), clean(p.city)].filter(Boolean).join(", ");
   const rent = p.transaction === "Location";
@@ -116,7 +152,9 @@ export function listingHead(p: Listing): ListingHead {
     .filter(Boolean)
     .join(" ");
   const url = `${SITE_URL}/bien/${p.id ?? p.reference}`;
-  const images = p.photos.slice(0, 5).map(shareImageUrl);
+  const first = shareImage ?? shareImageUrl(p.photos[0]);
+  // The structured data lists the photos as they are stored: no dependency on the resizer.
+  const images = [first, ...p.photos.slice(1, 5).map(originalImageUrl).filter(Boolean)];
 
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -181,6 +219,27 @@ export function injectListingHead(html: string, head: ListingHead): string {
     `<script type="application/ld+json">${head.jsonLd}</script>`,
   ].join("\n    ");
   return out.replace("</head>", () => `    ${extra}\n  </head>`);
+}
+
+/** What a robot gets when index.html cannot be read: no app, but the listing's own tags and a link to it. */
+export function minimalListingPage(head: ListingHead): string {
+  const shell = `<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:site_name" content="WeHome" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title></title>
+  </head>
+  <body>
+    <h1>${escapeHtml(head.title)}</h1>
+    <p>${escapeHtml(head.description)}</p>
+    <p><a href="${escapeHtml(head.url)}">Voir l'annonce sur WeHome</a></p>
+  </body>
+</html>`;
+  return injectListingHead(shell, head);
 }
 
 /** Pages with no listing of their own: only make the share picture absolute (a relative og:image is ignored by some previews). */
