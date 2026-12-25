@@ -685,7 +685,7 @@ function VendreCta({ t }: { t: (key: string) => string }) {
         {fallback("hero.vendre_badge", "Gratuit · 100 % en ligne")}
       </div>
       <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground leading-tight">
-        {fallback("hero.vendre_title", "Publiez votre bien en 3 minutes")}
+        {fallback("hero.vendre_title", "Publiez votre bien gratuitement")}
       </h2>
       <p className="text-base text-muted-foreground mt-3 max-w-xl mx-auto leading-relaxed">
         {fallback(
