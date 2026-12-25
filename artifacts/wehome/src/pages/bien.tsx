@@ -10,6 +10,7 @@ import {
   submitLead,
   requestVisit,
   recordBuyerAlertConsent,
+  recordFinancingConsent,
 } from "@/lib/data";
 import {
   BUYER_ALERT_CONFIRM_NOTE,
@@ -62,6 +63,8 @@ import { setPageMeta } from "@/lib/pageMeta";
 import { MortgageCalculator } from "@/components/financement/MortgageCalculator";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
 import { PlaceLinks } from "@/components/geo/PlaceText";
+import { LeadFormNotice } from "@/components/forms/LeadFormNotice";
+import { FINANCING_SOURCES, shouldRecordFinancing } from "@/lib/leadTransparency";
 
 export default function BienPage() {
   const { t } = useTranslation();
@@ -86,6 +89,9 @@ export default function BienPage() {
   const [rdvEmail, setRdvEmail] = useState("");
   // Opt-in to buyer alerts: unticked by default, needs an e-mail address.
   const [rdvAlertsOptIn, setRdvAlertsOptIn] = useState(false);
+  // Separate, never pre-ticked: "contacted about financing" (CRM ADR-043). One per form.
+  const [rdvFinancing, setRdvFinancing] = useState(false);
+  const [formFinancing, setFormFinancing] = useState(false);
   const [rdvSlots, setRdvSlots] = useState<string[]>([]);
   const [rdvHoney, setRdvHoney] = useState("");
   const slotDays = useMemo(() => proposeSlots(), []);
@@ -225,6 +231,8 @@ export default function BienPage() {
       });
       if (shouldRecordConsent(rdvAlertsOptIn, rdvEmail))
         await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit);
+      if (shouldRecordFinancing(rdvFinancing, rdvPhone))
+        await recordFinancingConsent(rdvPhone, FINANCING_SOURCES.visit);
       setRdvSuccess(true);
     } catch (err) {
       setRdvError(
@@ -252,6 +260,8 @@ export default function BienPage() {
           `Intéressé(e) par le bien ${property.reference ?? property.id} — ${property.title}`,
         property_reference: property.reference ?? property.id,
       });
+      if (shouldRecordFinancing(formFinancing, formPhone))
+        await recordFinancingConsent(formPhone, FINANCING_SOURCES.listing);
       setFormSuccess(true);
     } catch (err) {
       setFormError(isFormLimitError(err) ? formLimitMessage() : "Erreur lors de l'envoi. Veuillez réessayer.");
@@ -792,6 +802,8 @@ export default function BienPage() {
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium resize-none"
                         />
 
+                        <LeadFormNotice financing={formFinancing} onFinancing={setFormFinancing} />
+
                         {formError && <p className="text-xs text-destructive">{formError}</p>}
 
                         <button
@@ -973,6 +985,9 @@ export default function BienPage() {
                     </span>
                   </span>
                 </label>
+                <div className="mt-3">
+                  <LeadFormNotice financing={rdvFinancing} onFinancing={setRdvFinancing} />
+                </div>
               </div>
 
               </div>
