@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Sparkles, Wand2, Sofa, Sun, ArrowRight, Move } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
 
 /**
  * BeforeAfter — interactive showcase of WeHome's AI photo / virtual staging power.
@@ -193,7 +194,11 @@ export function BeforeAfter() {
           >
             {/* "After" — full image at the back */}
             <img
-              src={example.after}
+              src={unsplashUrl(example.after, 900, 65)}
+              srcSet={unsplashSrcSet(example.after, [640, 900, 1400], 65)}
+              sizes="(min-width: 1024px) 960px, 100vw"
+              loading="lazy"
+              decoding="async"
               alt="Après — rendu WeHome"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
               draggable={false}
@@ -205,7 +210,11 @@ export function BeforeAfter() {
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <img
-                src={example.before}
+                src={unsplashUrl(example.before, 900, 65)}
+                srcSet={unsplashSrcSet(example.before, [640, 900, 1400], 65)}
+                sizes="(min-width: 1024px) 960px, 100vw"
+                loading="lazy"
+                decoding="async"
                 alt="Avant — photo brute"
                 className="absolute inset-0 w-full h-full object-cover"
                 draggable={false}

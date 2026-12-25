@@ -22,6 +22,9 @@ import { Footer } from "@/components/layout/Footer";
 import { submitEstimationLead } from "@/lib/data";
 import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
+
+const ESTIMER_HERO = "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80";
 import { EMPTY_PLACE, flagFreePlaces, placeKey, placeUrl, type PlaceValue } from "@/lib/geo";
 
 // ─── Constants — DB values paired with i18n keys ────────────────────────────
@@ -311,7 +314,9 @@ export default function EstimerPage() {
           {/* Background */}
           <div className="absolute inset-0 z-0">
             <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80"
+              src={unsplashUrl(ESTIMER_HERO, 960, 65)}
+              srcSet={unsplashSrcSet(ESTIMER_HERO, [640, 960, 1440, 1920], 65)}
+              sizes="100vw"
               alt="Belle propriété casablancaise"
               className="w-full h-full object-cover object-center"
               loading="eager"

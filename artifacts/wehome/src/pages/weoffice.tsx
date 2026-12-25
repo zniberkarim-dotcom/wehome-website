@@ -147,7 +147,7 @@ export default function WeOfficePage() {
                 >
                   {/* Brand logo — large standalone stamp */}
                   <img
-                    src={`${import.meta.env.BASE_URL}images/weoffice-logo.png`}
+                    src={`${import.meta.env.BASE_URL}images/weoffice-logo.webp`}
                     alt="WeOffice"
                     className="h-10 md:h-12 w-auto mb-6 opacity-95"
                     loading="eager"

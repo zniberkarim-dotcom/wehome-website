@@ -38,17 +38,41 @@
     <!-- Theme Color -->
     <meta name="theme-color" content="#A02243" />
 
+    <!-- Servers the first screen talks to: connect early. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://crm.wehome.ma" crossorigin />
+    <link rel="preconnect" href="https://nvzpcyxmuzfycobppnfi.supabase.co" crossorigin />
+    <!-- Fonts: asked for early but never blocking the first paint (the text shows in a system font, then swaps). -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <!-- Chinese script support (loaded for all locales; CSS unicode-range only fetches CJK glyphs when needed) -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300..900&display=swap"
-      rel="stylesheet"
-    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      />
+    </noscript>
+    <!-- The Chinese font is added by the app only when Chinese is chosen (src/lib/i18n.ts). -->
+    <script>
+      // The home page opens on a big photo: ask for it now, before the app has started, at the size this screen will use.
+      if (location.pathname === "/") {
+        var base = "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9";
+        var set = function (w) {
+          return base + "?w=" + w + "&q=65&auto=format&fit=crop " + w + "w";
+        };
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.setAttribute("imagesrcset", [640, 960, 1440, 1920].map(set).join(", "));
+        l.setAttribute("imagesizes", "100vw");
+        l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

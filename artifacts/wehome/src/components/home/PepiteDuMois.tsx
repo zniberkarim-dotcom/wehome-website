@@ -167,7 +167,7 @@ export function PepiteDuMois() {
               </>
             ) : (
               <img
-                src={`${import.meta.env.BASE_URL}images/pepite.png`}
+                src={`${import.meta.env.BASE_URL}images/pepite.webp`}
                 alt="La Pépite du Mois"
                 className="absolute inset-0 w-full h-full object-cover"
               />

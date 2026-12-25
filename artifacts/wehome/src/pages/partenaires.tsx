@@ -16,6 +16,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitPartenairesWaitlist } from "@/lib/data";
 import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
+import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
+
+const PARTENAIRES_HERO = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -153,7 +156,9 @@ export default function PartenairesPage() {
         <section className="relative min-h-[80vh] flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
-              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80"
+              src={unsplashUrl(PARTENAIRES_HERO, 960, 65)}
+              srcSet={unsplashSrcSet(PARTENAIRES_HERO, [640, 960, 1440, 1920], 65)}
+              sizes="100vw"
               alt="Bureau professionnel"
               className="w-full h-full object-cover object-center"
               loading="eager"

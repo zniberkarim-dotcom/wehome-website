@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useSearch, useLocation, useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -16,7 +16,10 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyCard } from "@/components/home/PropertyCard";
-import { PropertyMap } from "@/components/biens/PropertyMap";
+// The map (and the Google Maps loader behind it) is only fetched when the visitor opens the map view.
+const PropertyMap = lazy(() =>
+  import("@/components/biens/PropertyMap").then((m) => ({ default: m.PropertyMap }))
+);
 import {
   fetchProperties,
   fetchAgentById,
@@ -835,10 +838,16 @@ export default function BiensPage() {
                   {isLoading ? (
                     <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
                   ) : (
-                    <PropertyMap
-                      properties={properties}
-                      className="h-[calc(100vh-200px)] min-h-[500px]"
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
+                      }
+                    >
+                      <PropertyMap
+                        properties={properties}
+                        className="h-[calc(100vh-200px)] min-h-[500px]"
+                      />
+                    </Suspense>
                   )}
                   {!isLoading && properties.length === 0 && (
                     <motion.div
@@ -930,7 +939,7 @@ export default function BiensPage() {
                               ease: [0.22, 1, 0.36, 1],
                             }}
                           >
-                            <PropertyCard property={property} />
+                            <PropertyCard property={property} priority={i === 0} />
                           </motion.div>
                         ))}
                       </div>

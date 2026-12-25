@@ -29,6 +29,8 @@ import {
 import { formatMAD } from "@/lib/utils";
 import { ListingDescription } from "@/components/biens/ListingDescription";
 import { MobileContactBar } from "@/components/biens/MobileContactBar";
+import { ListingImage } from "@/components/biens/ListingImage";
+import { useLoadedPhotos } from "@/hooks/useLoadedPhotos";
 import { motion } from "framer-motion";
 import { useState, useCallback, useEffect, useMemo } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
@@ -134,6 +136,7 @@ export default function BienPage() {
 
   // ── Hooks that must run unconditionally (before any early return) ─────────
   const imageUrls = useMemo(() => (property ? getPropertyImageUrls(property) : []), [property]);
+  const loadedPhotos = useLoadedPhotos(currentIndex, imageUrls.length);
 
   const goNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % imageUrls.length);
@@ -291,10 +294,11 @@ export default function BienPage() {
             onTouchStart={hasMultiple ? onTouchStart : undefined}
             onTouchEnd={hasMultiple ? onTouchEnd : undefined}
           >
-            {imageUrls.map((url, i) => (
-              <img
+            {imageUrls.map((url, i) => !loadedPhotos.has(i) ? null : (
+              <ListingImage
                 key={i}
-                src={url}
+                url={url}
+                preset="full"
                 alt={`${property.title} - Photo ${i + 1}`}
                 className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${i === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                 loading={i === 0 ? "eager" : "lazy"}
@@ -357,10 +361,12 @@ export default function BienPage() {
                   onTouchStart={hasMultiple ? onTouchStart : undefined}
                   onTouchEnd={hasMultiple ? onTouchEnd : undefined}
                 >
-                  {imageUrls.map((url, i) => (
-                    <img
+                  {imageUrls.map((url, i) => !loadedPhotos.has(i) ? null : (
+                    <ListingImage
                       key={i}
-                      src={url}
+                      url={url}
+                      preset="gallery"
+                      fetchPriority={i === 0 ? "high" : undefined}
                       alt={`${property.title} - Photo ${i + 1}`}
                       className={`absolute inset-0 w-full h-full object-contain bg-gray-50 transition-opacity duration-300 cursor-pointer ${i === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                       onError={() => handleImgError(i)}

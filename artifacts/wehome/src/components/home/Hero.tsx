@@ -19,7 +19,10 @@ import { useLocation, Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { PROPERTY_TYPES, buildSearchUrl } from "@/lib/data";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
+import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
 import { EMPTY_PLACE, fetchPlaceByKey, placeKey, slugifyPlace, type PlaceValue } from "@/lib/geo";
+
+const HERO_PHOTO = "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80";
 
 const SALE_PRICE_RANGES: {
   i18nKey: string;
@@ -228,7 +231,11 @@ export function Hero() {
     <section className="relative z-10 min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-x-clip">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80"
+          src={unsplashUrl(HERO_PHOTO, 960, 65)}
+          srcSet={unsplashSrcSet(HERO_PHOTO, [640, 960, 1440, 1920], 65)}
+          sizes="100vw"
+          fetchPriority="high"
+          decoding="async"
           alt="Villa de luxe avec piscine"
           className="w-full h-full object-cover object-center"
           loading="eager"
@@ -243,12 +250,8 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center max-w-3xl mb-12"
-        >
+        {/* The headline is the first thing painted: no fade-in, so it is not held back by the animation (it is the page's largest text). */}
+        <motion.div initial={false} className="text-center max-w-3xl mb-12">
           <motion.span
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
