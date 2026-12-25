@@ -45,6 +45,17 @@ export function listingTitle(p: Pick<Listing, "title" | "type" | "neighborhood" 
   return where ? `${type} à ${where}` : type;
 }
 
+/** The app's index.html from the same deployment, or "" when it cannot be read (or is not the app: a protected preview answers with a login page). */
+export async function fetchAppHtml(origin: string): Promise<string> {
+  try {
+    const res = await fetch(`${origin}/index.html`, { headers: { accept: "text/html" } });
+    const html = res.ok ? await res.text() : "";
+    return html.includes('id="root"') ? html : "";
+  } catch {
+    return "";
+  }
+}
+
 export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")

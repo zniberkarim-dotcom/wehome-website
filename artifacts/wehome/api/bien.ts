@@ -1,4 +1,4 @@
-import { absolutizeDefaultImages, API_URL, injectListingHead, listingHead, type Listing } from "./_seo.js";
+import { absolutizeDefaultImages, API_URL, fetchAppHtml, injectListingHead, listingHead, type Listing } from "./_seo.js";
 
 /**
  * /bien/:id for robots (WhatsApp, Facebook, X, LinkedIn, Google, Bing…): the app's index.html with this listing's title, price, photo and
@@ -11,9 +11,7 @@ export default {
     const url = new URL(request.url);
     const id = (url.searchParams.get("id") ?? "").trim();
     const origin = url.origin;
-    const html = await fetch(`${origin}/index.html`, { headers: { accept: "text/html" } })
-      .then((r) => (r.ok ? r.text() : ""))
-      .catch(() => "");
+    const html = await fetchAppHtml(origin);
     if (!html) return new Response("Service indisponible", { status: 502 });
 
     const headers = { "content-type": "text/html; charset=utf-8" };
