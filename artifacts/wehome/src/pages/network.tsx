@@ -147,7 +147,7 @@ export default function NetworkPage() {
         <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
-              src={`${import.meta.env.BASE_URL}images/network-casablanca.jpg`}
+              src={`${import.meta.env.BASE_URL}images/network-casablanca.webp`}
               alt="WeHome Network"
               className="w-full h-full object-cover object-center"
               loading="eager"

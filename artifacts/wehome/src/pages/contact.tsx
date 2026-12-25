@@ -30,6 +30,7 @@ import {
 import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
+import { prefillSubject, usePrefillPlace } from "@/lib/contactPrefill";
 
 const whatsappContact = `https://wa.me/212653535156?text=${encodeURIComponent(
   "Bonjour WeHome,\n\nJ'aimerais avoir plus d'informations.\n\nMerci !"
@@ -55,9 +56,12 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [subject, setSubject] = useState<(typeof SUBJECTS)[number]>("Question générale");
+  const [subject, setSubject] = useState<(typeof SUBJECTS)[number]>(
+    () => prefillSubject(window.location.search) ?? "Question générale"
+  );
   const [message, setMessage] = useState("");
   const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
+  usePrefillPlace(setPlace);
   // Structured search (only for "Acheter un bien" / "Louer un bien").
   const [bedMin, setBedMin] = useState("");
   const [bedMax, setBedMax] = useState("");

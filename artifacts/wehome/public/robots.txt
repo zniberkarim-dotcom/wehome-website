@@ -1,0 +1,9 @@
+# WeHome — public pages are open to search engines; accounts and the agent dashboard are not worth indexing.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /auth/
+Disallow: /espace-agent
+Disallow: /favoris
+
+Sitemap: https://www.wehome.ma/sitemap.xml

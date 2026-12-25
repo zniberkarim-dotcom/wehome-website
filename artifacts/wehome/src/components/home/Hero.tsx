@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Search,
   Home as HomeIcon,
@@ -19,7 +20,10 @@ import { useLocation, Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { PROPERTY_TYPES, buildSearchUrl } from "@/lib/data";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
-import { EMPTY_PLACE, fetchPlaceByKey, placeKey, slugifyPlace, type PlaceValue } from "@/lib/geo";
+import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
+import { EMPTY_PLACE, fetchPlaces, placeKey, type PlaceValue } from "@/lib/geo";
+
+const HERO_PHOTO = "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80";
 
 const SALE_PRICE_RANGES: {
   i18nKey: string;
@@ -102,8 +106,6 @@ const RENT_PRICE_RANGES: {
   },
 ];
 
-const POPULAR_CITIES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Agadir", "Fès"];
-
 const FEATURES_LIST = [
   { key: "Parking", i18nKey: "features.parking" },
   { key: "Piscine", i18nKey: "features.pool" },
@@ -126,6 +128,14 @@ export function Hero() {
 
   const [activeTab, setActiveTab] = useState<"acheter" | "louer" | "vendre">("acheter");
   const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
+  // Only cities that have at least one published listing are suggested: a chip must never lead to an empty page.
+  const citiesWithListings = useQuery({
+    queryKey: ["geo", "cities-with-listings"],
+    queryFn: () => fetchPlaces({ kind: "city", limit: 6 }),
+    staleTime: 5 * 60_000,
+    select: (cities) => cities.filter((c) => c.listings > 0),
+  });
+  const suggestedCities = citiesWithListings.data ?? [];
   const city = place.text;
   const [type, setType] = useState("");
   const [priceRange, setPriceRange] = useState("");
@@ -228,7 +238,11 @@ export function Hero() {
     <section className="relative z-10 min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-x-clip">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80"
+          src={unsplashUrl(HERO_PHOTO, 960, 65)}
+          srcSet={unsplashSrcSet(HERO_PHOTO, [640, 960, 1440, 1920], 65)}
+          sizes="100vw"
+          fetchPriority="high"
+          decoding="async"
           alt="Villa de luxe avec piscine"
           className="w-full h-full object-cover object-center"
           loading="eager"
@@ -243,12 +257,8 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center max-w-3xl mb-12"
-        >
+        {/* The headline is the first thing painted: no fade-in, so it is not held back by the animation (it is the page's largest text). */}
+        <motion.div initial={false} className="text-center max-w-3xl mb-12">
           <motion.span
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
@@ -329,36 +339,31 @@ export function Hero() {
             <VendreCta t={t} />
           ) : (
             <>
-              {/* Quick-select cities */}
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground/50 mr-1">
-                  {fallback("hero.popular_cities", "Villes populaires")}
-                </span>
-                {POPULAR_CITIES.map((c) => {
-                  const active = place.place?.slug === slugifyPlace(c);
-                  return (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => {
-                        if (active) return setPlace(EMPTY_PLACE);
-                        setPlace({ text: c, place: null });
-                        void fetchPlaceByKey(slugifyPlace(c)).then(
-                          (p) => p && setPlace({ text: p.label, place: p }),
-                          () => undefined
-                        );
-                      }}
-                      className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                        active
-                          ? "bg-primary text-white border-primary shadow-md"
-                          : "bg-background/60 border-border/50 text-foreground/70 hover:bg-background hover:border-primary/40"
-                      }`}
-                    >
-                      {c}
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Quick-select cities: the ones that have listings */}
+              {suggestedCities.length > 0 && (
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground/50 mr-1">
+                    {fallback("hero.popular_cities", "Villes populaires")}
+                  </span>
+                  {suggestedCities.map((c) => {
+                    const active = place.place?.slug === c.slug;
+                    return (
+                      <button
+                        key={c.slug}
+                        type="button"
+                        onClick={() => setPlace(active ? EMPTY_PLACE : { text: c.label, place: c })}
+                        className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                          active
+                            ? "bg-primary text-white border-primary shadow-md"
+                            : "bg-background/60 border-border/50 text-foreground/70 hover:bg-background hover:border-primary/40"
+                        }`}
+                      >
+                        {c.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Main search row */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -680,7 +685,7 @@ function VendreCta({ t }: { t: (key: string) => string }) {
         {fallback("hero.vendre_badge", "Gratuit · 100 % en ligne")}
       </div>
       <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground leading-tight">
-        {fallback("hero.vendre_title", "Publiez votre bien en 3 minutes")}
+        {fallback("hero.vendre_title", "Publiez votre bien gratuitement")}
       </h2>
       <p className="text-base text-muted-foreground mt-3 max-w-xl mx-auto leading-relaxed">
         {fallback(

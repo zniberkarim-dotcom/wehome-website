@@ -2,48 +2,38 @@ import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { AuthProvider } from "@/context/AuthContext";
 import "@/lib/i18n"; // initialise i18next (FR/EN/ZH) — must run before any t() call
-import NetworkPage from "@/pages/network";
 import HomePage from "@/pages/home";
-import BiensPage from "@/pages/biens";
-import BienPage from "@/pages/bien";
 import NotFound from "@/pages/not-found";
-// Auth
-import LoginPage from "@/pages/auth/login";
-// Dashboard
-import DashboardIndexPage from "@/pages/dashboard/index";
-import DashboardProfilePage from "@/pages/dashboard/profile";
-import DashboardPropertiesPage from "@/pages/dashboard/proprietes/index";
-import DashboardPropertyEditPage from "@/pages/dashboard/proprietes/edit";
-// Public agent pages
-import AgentsPage from "@/pages/agents/index";
-import AgentProfilePage from "@/pages/agents/slug";
-import AProposPage from "@/pages/a-propos";
-import EstimerPage from "@/pages/estimer";
-import FinancementPage from "@/pages/financement";
-import FavorisPage from "@/pages/favoris";
-import PublierPage from "@/pages/publier";
-import PartenairesPage from "@/pages/partenaires";
-import ContactPage from "@/pages/contact";
-import ServicesProPage from "@/pages/services-pro";
-import WeOfficePage from "@/pages/weoffice";
-// Legal
-import MentionsLegalesPage from "@/pages/legal/mentions-legales";
-import ConditionsPage from "@/pages/legal/conditions";
-import ConfidentialitePage from "@/pages/legal/confidentialite";
-import CookiesPage from "@/pages/legal/cookies";
-// Espace Agent portal
 import { PRO_URL } from "@/lib/pro";
-import EspaceAgentPage from "@/pages/espace-agent/index";
-import PortalLoginPage from "@/pages/espace-agent/login";
-import PortalDashboardHome from "@/pages/espace-agent/dashboard/index";
-import PortalBiensPage from "@/pages/espace-agent/dashboard/biens";
-import PortalLeadsPage from "@/pages/espace-agent/dashboard/leads";
-import PortalPerformancePage from "@/pages/espace-agent/dashboard/performance";
-import PortalProfilPage from "@/pages/espace-agent/dashboard/profil";
+
+// Every page except the home page is fetched when the visitor goes there, so the first load carries the shell and the page being asked for.
+const NetworkPage = lazy(() => import("@/pages/network"));
+const BiensPage = lazy(() => import("@/pages/biens"));
+const BienPage = lazy(() => import("@/pages/bien"));
+const LoginPage = lazy(() => import("@/pages/auth/login"));
+const DashboardIndexPage = lazy(() => import("@/pages/dashboard/index"));
+const DashboardProfilePage = lazy(() => import("@/pages/dashboard/profile"));
+const DashboardPropertiesPage = lazy(() => import("@/pages/dashboard/proprietes/index"));
+const DashboardPropertyEditPage = lazy(() => import("@/pages/dashboard/proprietes/edit"));
+const AgentsPage = lazy(() => import("@/pages/agents/index"));
+const AgentProfilePage = lazy(() => import("@/pages/agents/slug"));
+const AProposPage = lazy(() => import("@/pages/a-propos"));
+const EstimerPage = lazy(() => import("@/pages/estimer"));
+const FinancementPage = lazy(() => import("@/pages/financement"));
+const FavorisPage = lazy(() => import("@/pages/favoris"));
+const PublierPage = lazy(() => import("@/pages/publier"));
+const PartenairesPage = lazy(() => import("@/pages/partenaires"));
+const ContactPage = lazy(() => import("@/pages/contact"));
+const ServicesProPage = lazy(() => import("@/pages/services-pro"));
+const WeOfficePage = lazy(() => import("@/pages/weoffice"));
+const MentionsLegalesPage = lazy(() => import("@/pages/legal/mentions-legales"));
+const ConditionsPage = lazy(() => import("@/pages/legal/conditions"));
+const ConfidentialitePage = lazy(() => import("@/pages/legal/confidentialite"));
+const CookiesPage = lazy(() => import("@/pages/legal/cookies"));
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -82,6 +72,16 @@ function RealtimeSync() {
   }, [qc]);
 
   return null;
+}
+
+/** The live refresh opens a socket to the database: it waits until the page has finished loading and the main thread is quiet. */
+function DeferredRealtimeSync() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setReady(true), 3000);
+    return () => window.clearTimeout(id);
+  }, []);
+  return ready ? <RealtimeSync /> : null;
 }
 
 /** Leaves the website for the CRM ("Espace pro"). A full page load, not a router navigation. */
@@ -133,19 +133,10 @@ function Router() {
       <Route path="/cookies" component={CookiesPage} />
       <Route path="/contact" component={ContactPage} />
 
-      {/* Espace Agent portal */}
-      {/* "Espace pro": the CRM is the only pro tool. Every old /espace-agent URL leads there.
-          The portal code is kept, unlinked, under /portail-legacy until the CRM wizard is confirmed in use; then it is deleted. */}
+      {/* "Espace pro": the CRM is the only pro tool. Every old /espace-agent URL leads there (the website's own portal, /portail-legacy, is deleted). */}
       <Route path="/espace-agent/inscription">{() => <RedirectTo to="/network" />}</Route>
       <Route path="/espace-agent" component={ToPro} />
       <Route path="/espace-agent/:rest*" component={ToPro} />
-      <Route path="/portail-legacy" component={EspaceAgentPage} />
-      <Route path="/portail-legacy/login" component={PortalLoginPage} />
-      <Route path="/portail-legacy/dashboard" component={PortalDashboardHome} />
-      <Route path="/portail-legacy/dashboard/biens" component={PortalBiensPage} />
-      <Route path="/portail-legacy/dashboard/leads" component={PortalLeadsPage} />
-      <Route path="/portail-legacy/dashboard/performance" component={PortalPerformancePage} />
-      <Route path="/portail-legacy/dashboard/profil" component={PortalProfilPage} />
       <Route path="/publier" component={PublierPage} />
       <Route path="/vendre" component={PublierPage} />
 
@@ -175,8 +166,10 @@ function App() {
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <ScrollToTop />
-            <RealtimeSync />
-            <Router />
+            <DeferredRealtimeSync />
+            <Suspense fallback={<div className="min-h-screen bg-background" />}>
+              <Router />
+            </Suspense>
           </WouterRouter>
           <Toaster />
         </TooltipProvider>

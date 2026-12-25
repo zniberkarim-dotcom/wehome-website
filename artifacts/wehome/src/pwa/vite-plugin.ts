@@ -13,7 +13,7 @@ const STATIC_FILES = [
   "wehome-icon-192.png",
   "wehome-icon-512.png",
   "wehome-icon-maskable-512.png",
-  "images/wehome-logo.png",
+  "images/wehome-logo.webp",
 ];
 
 /** Writes dist/sw.js from src/pwa/sw.js. The version changes when any input does. */

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { useSearch, useLocation, useRoute } from "wouter";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { useSearch, useLocation, useRoute, Link } from "wouter";
+import { notifyMeUrl } from "@/lib/contactPrefill";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
@@ -11,12 +12,16 @@ import {
   User,
   LayoutList,
   Map,
+  Bell,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyCard } from "@/components/home/PropertyCard";
-import { PropertyMap } from "@/components/biens/PropertyMap";
+// The map (and the Google Maps loader behind it) is only fetched when the visitor opens the map view.
+const PropertyMap = lazy(() =>
+  import("@/components/biens/PropertyMap").then((m) => ({ default: m.PropertyMap }))
+);
 import {
   fetchProperties,
   fetchAgentById,
@@ -691,12 +696,13 @@ export default function BiensPage() {
       <main className="flex-grow pt-20">
         {/* Sticky results header */}
         <div className="bg-sand/50 border-b border-border sticky top-[64px] z-30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 sm:gap-4">
+            {/* min-w-0: the count and the place wrap instead of pushing the sort selector off a narrow screen */}
+            <div className="flex items-center gap-3 min-w-0">
               {/* Mobile filter trigger */}
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                 <SheetTrigger asChild>
-                  <button className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-[6px] border border-border text-sm font-medium hover:border-primary transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <button className="lg:hidden shrink-0 flex items-center gap-2 px-3 py-2 rounded-[6px] border border-border text-sm font-medium hover:border-primary transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     <SlidersHorizontal size={16} />
                     {t("biens.filters_button")}
                     {activeFilterCount > 0 && (
@@ -718,8 +724,8 @@ export default function BiensPage() {
                 </SheetContent>
               </Sheet>
 
-              <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-sm font-semibold text-foreground">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <p className="text-sm font-semibold text-foreground min-w-0">
                   {isLoading ? (
                     <span className="text-muted-foreground">{t("biens.searching")}</span>
                   ) : (
@@ -753,7 +759,7 @@ export default function BiensPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0">
               {/* View toggle */}
               <div className="hidden sm:flex items-center border border-border rounded-full overflow-hidden h-9">
                 <button
@@ -788,7 +794,7 @@ export default function BiensPage() {
                     updateParams({ ...params, sort: v as FilterParams["sort"], page: undefined })
                   }
                 >
-                  <SelectTrigger className="w-[160px] h-9 text-sm rounded-full">
+                  <SelectTrigger className="w-[128px] sm:w-[160px] h-9 text-sm rounded-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -835,10 +841,16 @@ export default function BiensPage() {
                   {isLoading ? (
                     <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
                   ) : (
-                    <PropertyMap
-                      properties={properties}
-                      className="h-[calc(100vh-200px)] min-h-[500px]"
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
+                      }
+                    >
+                      <PropertyMap
+                        properties={properties}
+                        className="h-[calc(100vh-200px)] min-h-[500px]"
+                      />
+                    </Suspense>
                   )}
                   {!isLoading && properties.length === 0 && (
                     <motion.div
@@ -915,6 +927,16 @@ export default function BiensPage() {
                           {t("biens.reset_filters")}
                         </button>
                       )}
+                      <div className="mt-8 mx-auto max-w-sm rounded-2xl border border-border bg-sand/30 p-5">
+                        <p className="text-sm text-muted-foreground mb-3">{t("biens.notify_hint")}</p>
+                        <Link
+                          href={notifyMeUrl(params.transaction, params.place)}
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-[6px] bg-primary text-primary-foreground text-sm font-bold hover:bg-primary-hover transition-colors"
+                        >
+                          <Bell size={16} />
+                          {t("biens.notify_me")}
+                        </Link>
+                      </div>
                     </motion.div>
                   ) : (
                     <>
@@ -930,7 +952,7 @@ export default function BiensPage() {
                               ease: [0.22, 1, 0.36, 1],
                             }}
                           >
-                            <PropertyCard property={property} />
+                            <PropertyCard property={property} priority={i === 0} />
                           </motion.div>
                         ))}
                       </div>

@@ -1,8 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import fr from "../locales/fr.json";
-import en from "../locales/en.json";
-import zh from "../locales/zh.json";
 
 export const SUPPORTED_LANGS = ["fr", "en", "zh"] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
@@ -26,13 +24,21 @@ function detectInitialLang(): Lang {
 
 const initialLang = detectInitialLang();
 
+// French ships with the page (it is the default and the fallback); English and Chinese are fetched only for visitors who use them.
+const BUNDLES: Record<Exclude<Lang, "fr">, () => Promise<{ default: Record<string, unknown> }>> = {
+  en: () => import("../locales/en.json"),
+  zh: () => import("../locales/zh.json"),
+};
+
+async function ensureBundle(lang: Lang): Promise<void> {
+  if (lang === "fr" || i18n.hasResourceBundle(lang, "translation")) return;
+  const bundle = await BUNDLES[lang]();
+  i18n.addResourceBundle(lang, "translation", bundle.default, true, true);
+}
+
 void i18n.use(initReactI18next).init({
-  resources: {
-    fr: { translation: fr },
-    en: { translation: en },
-    zh: { translation: zh },
-  },
-  lng: initialLang,
+  resources: { fr: { translation: fr } },
+  lng: "fr",
   fallbackLng: "fr",
   interpolation: { escapeValue: false },
   react: { useSuspense: false },
@@ -42,14 +48,26 @@ void i18n.use(initReactI18next).init({
 function applyLangSideEffects(lang: string) {
   if (typeof document !== "undefined") {
     document.documentElement.setAttribute("lang", lang);
+    if (lang === "zh") ensureChineseFont();
   }
+}
+
+/** The Chinese font is only fetched for visitors who read Chinese (the rest never pay for it). */
+function ensureChineseFont() {
+  if (document.getElementById("noto-sans-sc")) return;
+  const link = document.createElement("link");
+  link.id = "noto-sans-sc";
+  link.rel = "stylesheet";
+  link.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300..900&display=swap";
+  document.head.appendChild(link);
 }
 applyLangSideEffects(initialLang);
 i18n.on("languageChanged", applyLangSideEffects);
+if (initialLang !== "fr") void ensureBundle(initialLang).then(() => i18n.changeLanguage(initialLang));
 
 /** Programmatically switch language (also updates URL ?lang=…). */
 export function setLanguage(lang: Lang) {
-  void i18n.changeLanguage(lang);
+  void ensureBundle(lang).then(() => i18n.changeLanguage(lang));
   if (typeof window !== "undefined") {
     window.localStorage.setItem(STORAGE_KEY, lang);
     const url = new URL(window.location.href);

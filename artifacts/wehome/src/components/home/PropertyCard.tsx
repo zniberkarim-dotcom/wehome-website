@@ -8,12 +8,16 @@ import { getPropertyImageUrls } from "@/lib/data";
 import { useSwipe } from "@/hooks/useSwipe";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
 import { PlaceText } from "@/components/geo/PlaceText";
+import { ListingImage } from "@/components/biens/ListingImage";
+import { useLoadedPhotos } from "@/hooks/useLoadedPhotos";
 
 interface PropertyCardProps {
   property: Property;
+  /** The card at the top of the page: its photo is what the visitor waits for, so it loads first. */
+  priority?: boolean;
 }
 
-export function PropertyCard({ property }: PropertyCardProps) {
+export function PropertyCard({ property, priority = false }: PropertyCardProps) {
   const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [failedIndexes, setFailedIndexes] = useState<Set<number>>(new Set());
@@ -22,6 +26,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const imageUrls = getPropertyImageUrls(property);
   const hasImages = imageUrls.length > 0;
   const hasMultiple = imageUrls.length > 1;
+  const loadedPhotos = useLoadedPhotos(currentIndex, imageUrls.length);
 
   const showBeds = property.beds !== undefined && property.beds > 0;
   const showBaths = property.baths !== undefined && property.baths > 0;
@@ -92,16 +97,22 @@ export function PropertyCard({ property }: PropertyCardProps) {
         className={`relative aspect-[4/3] w-full overflow-hidden cursor-pointer ${!showImage ? property.gradientClass : ""}`}
       >
         {hasImages &&
-          imageUrls.map((url, i) => (
-            <img
-              key={i}
-              src={url}
-              alt={`${property.title} - Photo ${i + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${i === currentIndex ? "opacity-100" : "opacity-0"}`}
-              onError={() => handleImgError(i)}
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          ))}
+          imageUrls.map((url, i) =>
+            !loadedPhotos.has(i) ? null : (
+              <ListingImage
+                key={i}
+                url={url}
+                preset="card"
+                width={720}
+                height={540}
+                alt={`${property.title} - Photo ${i + 1}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${i === currentIndex ? "opacity-100" : "opacity-0"}`}
+                onError={() => handleImgError(i)}
+                loading={i === 0 && priority ? "eager" : "lazy"}
+                fetchPriority={i === 0 && priority ? "high" : undefined}
+              />
+            )
+          )}
 
         <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
           {/* Lifecycle badge — only when not "Disponible" (the default state has no badge to avoid noise) */}

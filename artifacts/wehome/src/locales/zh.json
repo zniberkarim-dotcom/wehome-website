@@ -21,7 +21,7 @@
     "badge": "摩洛哥房地产平台",
     "title_line1": "摩洛哥房地产,",
     "title_line2": "终于透明。",
-    "subtitle": "WeHome 汇集摩洛哥最佳房地产机会 — 提供市场数据、本地专业知识以及您应得的真正支持。",
+    "subtitle": "WeHome 展示由其经纪人跟进的房源 — 提供市场数据、本地专业知识以及您应得的真正支持。",
     "tab_buy": "购买",
     "tab_rent": "租赁",
     "tab_sell": "出售",
@@ -36,7 +36,8 @@
     "bedrooms_any": "全部",
     "furnished": "带家具",
     "furnished_only": "仅限带家具",
-    "features": "配套设施"
+    "features": "配套设施",
+    "vendre_title": "免费发布您的房产"
   },
   "price_ranges": {
     "any": "任何价格",
@@ -177,7 +178,9 @@
     "feature_parking": "停车位",
     "feature_garage": "车库",
     "feature_sea_view": "海景",
-    "feature_clear_view": "开阔视野"
+    "feature_clear_view": "开阔视野",
+    "notify_me": "有房源时通知我",
+    "notify_hint": "告诉我们您的需求，一有合适的房源我们就联系您。"
   },
   "card": {
     "transaction_sale": "出售",
@@ -391,7 +394,7 @@
     "hero_title_line1": "您的房产到底",
     "hero_title_line2": "价值多少?",
     "hero_subtitle": "基于您街区的市场价格和经纪人意见的估价。",
-    "hero_cta": "立即评估我的房产",
+    "hero_cta": "申请房产估价",
     "trust_1": "基于您街区的市场价格和经纪人意见",
     "trust_2": "熟悉您街区的专家经纪人",
     "trust_3": "我们会尽快与您联系",
@@ -505,7 +508,7 @@
     "hero_subtitle_part1": "加入 WeHome 的合作房产经纪人和顾问：免费专业 CRM、您在 wehome.ma 上的个人页面，以及接入网络的机会。",
     "hero_cta": "加入网络",
     "advantages_title": "您将获得",
-    "advantages_subtitle": "助您在摩洛哥各地发展房产业务所需的一切。",
+    "advantages_subtitle": "助您发展房产业务所需的一切。",
     "adv1_title": "免费的专业 CRM",
     "adv1_desc": "在一个工具中管理您的客户、跟踪交易并组织您的业务管道。",
     "adv2_title": "您在 wehome.ma 上的经纪人页面",
@@ -539,8 +542,8 @@
     ],
     "stat_agents": "合作经纪人",
     "stat_biens": "房产组合",
-    "stat_villes_value": "摩洛哥全境",
-    "stat_villes_label": "全国覆盖",
+    "stat_villes_value": "免费",
+    "stat_villes_label": "Network 方案可免费开始",
     "form_title": "加入网络",
     "form_subtitle": "我们会尽快与您联系。",
     "f_first_name": "名字",
@@ -587,19 +590,19 @@
   },
   "partenaires": {
     "hero_badge": "即将推出",
-    "hero_title_line1": "摩洛哥首个",
-    "hero_title_line2": "共享房地产网络。",
-    "hero_subtitle": "WeHome 邀请全国最优秀的房产中介加入一个共同平台 — 共享房源、共同标准、全国曝光。摩洛哥的 MLS 正在建设中。",
+    "hero_title_line1": "一个共享的",
+    "hero_title_line2": "房地产网络，正在建设中。",
+    "hero_subtitle": "WeHome 邀请中介加入一个共同平台 — 共享房源、共同标准、更多曝光。网络正在建设中。",
     "hero_cta": "加入候补名单",
     "what_overline": "您将获得",
     "what_title_line1": "加入 WeHome",
     "what_title_line2": "就是加入一个标准。",
-    "what1_title": "全国曝光",
-    "what1_body": "您的房产展示给 WeHome 全摩洛哥的受众 — 本地买家、全国投资者、海外摩洛哥侨民。",
+    "what1_title": "在 WeHome 上曝光",
+    "what1_body": "您的房产将展示给浏览 wehome.ma 的买家和投资者。",
     "what2_title": "您的房源, 您的品牌",
     "what2_body": "您保留您的名称、徽标、联系人。WeHome 放大您的覆盖范围, 而不是您的身份。您的品牌依然是您的。",
     "what3_title": "共享标准",
-    "what3_body": "经过核实、授权、拍摄的房产。一个保护质量的网络 — 因此也保护买家对所有会员中介的信任。",
+    "what3_body": "共同标准：有照片的房产、完整的信息。一个保护质量的网络 — 因此也保护买家对所有会员中介的信任。",
     "waitlist_overline": "候补名单",
     "waitlist_title": "预约您的位置。",
     "waitlist_subtitle": "首批合作中介将享有优惠条件和发布时的优先访问权。",
@@ -631,7 +634,7 @@
     "faq_2_q": "我的竞争对手能看到我的房源吗?",
     "faq_2_a": "您的房源对平台上的买家可见。其他中介看到可用房产, 但看不到您的客户联系信息。这正是 MLS 模式 — 透明服务市场, 而非竞争。",
     "faq_3_q": "网络将在哪些城市提供?",
-    "faq_3_a": "首发城市为卡萨布兰卡、拉巴特、马拉喀什和丹吉尔。全国扩展将根据合作伙伴需求而定。",
+    "faq_3_a": "首发城市为卡萨布兰卡。其他城市将根据合作伙伴需求陆续推出。",
     "faq_4_q": "网络何时发布?",
     "faq_4_a": "我们的目标是在未来 12 个月内推出网络。候补名单上的中介将首先获悉, 并享有优惠条件。",
     "closing_title_line1": "摩洛哥房地产市场",
@@ -667,7 +670,7 @@
     "cookies_s6_title": "联系"
   },
   "footer": {
-    "tagline": "WeHome 正在为摩洛哥建设透明的房地产基础设施 — 市场数据、经核实房源、专家指导、全国网络。",
+    "tagline": "WeHome 正在为摩洛哥建设透明的房地产基础设施 — 市场数据、经纪人支持、正在建设中的中介网络。",
     "quick_links": "快速链接",
     "buy_property": "购买房产",
     "rent_property": "租赁房产",
@@ -691,10 +694,37 @@
   },
   "stats": {
     "estimate_value": "免费估价",
-    "estimate_label": "由经纪人提供"
+    "estimate_label": "由经纪人提供",
+    "clients_value": "专属经纪人",
+    "clients_label": "负责每套房源"
   },
   "pwa": {
     "install": "安装应用",
     "ios_hint": "点击“分享”,然后选择“添加到主屏幕”"
+  },
+  "bien": {
+    "bar_label": "就此房源联系 WeHome",
+    "bar_whatsapp": "WhatsApp",
+    "bar_call": "致电",
+    "bar_visit": "预约看房"
+  },
+  "why": {
+    "card2_title": "每套房源都有专属经纪人",
+    "card2_body": "每套房源都由一位 WeHome 经纪人负责介绍，解答您的问题并安排看房。",
+    "card4_body": "我们向认同我们标准的合作中介开放平台。欢迎从一开始就加入。"
+  },
+  "how": {
+    "step1_body": "浏览我们的房源，查看照片、价格和街区。WeHome 经纪人会回复您并安排看房。",
+    "step2_body": "根据您所在街区的市场价格和经纪人的意见免费估价。您的房产将展示在 wehome.ma 上。全程陪伴直至签约。",
+    "step3_body": "WeHome 正在摩洛哥建设一个共享的房地产网络。加入合作中介候补名单，成为首批成员。"
+  },
+  "services": {
+    "item2_title": "专属经纪人",
+    "item2_desc": "每套房源都有一位 WeHome 经纪人跟进：解答问题、安排看房，并陪伴买家做出决定。",
+    "item3_title": "在 wehome.ma 上展示",
+    "item3_desc": "您的房产将在 wehome.ma 上展示照片、价格和街区，并推荐给已告知我们需求的买家。"
+  },
+  "cta_band": {
+    "subtitle": "无论您是寻找下一个家，还是想按市场价格出售房产，WeHome 经纪人都会为您提供支持。"
   }
 }

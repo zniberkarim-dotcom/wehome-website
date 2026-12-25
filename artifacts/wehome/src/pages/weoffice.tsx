@@ -17,7 +17,6 @@ import {
   Phone,
   CheckCircle2,
   Crown,
-  ExternalLink,
   AlertCircle,
   Mail,
 } from "lucide-react";
@@ -32,7 +31,6 @@ const whatsappWeOffice = `https://wa.me/212653535156?text=${encodeURIComponent(
   "Bonjour WeOffice,\n\nJe souhaite être contacté concernant un projet de bureaux ou local professionnel.\n\nMerci !"
 )}`;
 
-const WEOFFICE_URL = "https://weoffice.ma";
 
 type Mode = "rent" | "buy" | "list";
 
@@ -147,7 +145,7 @@ export default function WeOfficePage() {
                 >
                   {/* Brand logo — large standalone stamp */}
                   <img
-                    src={`${import.meta.env.BASE_URL}images/weoffice-logo.png`}
+                    src={`${import.meta.env.BASE_URL}images/weoffice-logo.webp`}
                     alt="WeOffice"
                     className="h-10 md:h-12 w-auto mb-6 opacity-95"
                     loading="eager"
@@ -179,15 +177,6 @@ export default function WeOfficePage() {
                         size={18}
                         className="group-hover:translate-x-1 transition-transform"
                       />
-                    </a>
-                    <a
-                      href={WEOFFICE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/20 transition-all"
-                    >
-                      {fallback("weoffice.hero_cta_secondary", "Voir le catalogue")}
-                      <ExternalLink size={16} />
                     </a>
                   </div>
 
@@ -614,49 +603,6 @@ export default function WeOfficePage() {
           </div>
         </section>
 
-        {/* ─── FINAL CTA — vers weoffice.ma ────────────────────── */}
-        <section className="py-20 md:py-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-8 md:p-14 overflow-hidden">
-              <div className="absolute -right-20 -top-20 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="relative grid lg:grid-cols-[1fr_auto] gap-8 items-center">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider mb-4 backdrop-blur-sm">
-                    <ExternalLink size={12} className="text-blue-300" />
-                    {fallback("weoffice.final_badge", "Catalogue complet")}
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight">
-                    {fallback(
-                      "weoffice.final_title",
-                      "Plus de 100 espaces référencés sur weoffice.ma."
-                    )}
-                  </h2>
-                  <p className="text-base md:text-lg opacity-85 mt-4 leading-relaxed max-w-xl">
-                    {fallback(
-                      "weoffice.final_subtitle",
-                      "Notre plateforme dédiée aux bureaux : recherche fine, plans, photos, vidéos. Découvre tous nos espaces commercialisés actuellement."
-                    )}
-                  </p>
-                </div>
-
-                <a
-                  href={WEOFFICE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-[6px] font-bold bg-white text-slate-900 shadow-sm hover:shadow-3xl hover:-translate-y-0.5 transition-all whitespace-nowrap"
-                >
-                  {fallback("weoffice.final_cta", "Voir le catalogue")}
-                  <ExternalLink
-                    size={18}
-                    className="group-hover:translate-x-0.5 transition-transform"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </div>
@@ -816,19 +762,10 @@ function SuccessState() {
       <p className="text-lg text-muted-foreground mt-4 max-w-xl mx-auto leading-relaxed">
         {fallback(
           "weoffice.success_body",
-          "Notre équipe analyse votre besoin et revient avec des options qualifiées. En attendant, vous pouvez explorer le catalogue complet."
+          "Notre équipe analyse votre besoin et revient avec des options qualifiées."
         )}
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-        <a
-          href={WEOFFICE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-6 py-3 rounded-full font-bold bg-slate-900 text-white shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
-        >
-          {fallback("weoffice.success_cta_catalog", "Voir le catalogue")}
-          <ExternalLink size={16} />
-        </a>
         <Link
           href="/"
           className="px-6 py-3 rounded-full font-bold border-2 border-foreground/15 text-foreground hover:border-foreground/40 transition-colors"

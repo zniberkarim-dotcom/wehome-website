@@ -42,6 +42,22 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Libraries change far less often than the site: separate files stay cached across deploys and download in parallel.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|wouter|regexparam|@tanstack)[\\/]/.test(id)) return "vendor-react";
+          if (id.includes("framer-motion") || id.includes("motion-dom") || id.includes("motion-utils")) return "vendor-motion";
+          if (id.includes("@supabase")) return "vendor-supabase";
+          if (id.includes("i18next")) return "vendor-i18n";
+          if (id.includes("@googlemaps")) return "vendor-maps";
+          if (/[\\/]node_modules[\\/](clsx|tailwind-merge|class-variance-authority)[\\/]/.test(id)) return "vendor-ui";
+          if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";
+          return undefined;
+        },
+      },
+    },
   },
   server: {
     port,
