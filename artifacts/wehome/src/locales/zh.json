@@ -696,5 +696,11 @@
   "pwa": {
     "install": "安装应用",
     "ios_hint": "点击“分享”,然后选择“添加到主屏幕”"
+  },
+  "bien": {
+    "bar_label": "就此房源联系 WeHome",
+    "bar_whatsapp": "WhatsApp",
+    "bar_call": "致电",
+    "bar_visit": "预约看房"
   }
 }

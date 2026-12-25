@@ -815,7 +815,11 @@
     "Bâtiment industriel": "Bâtiment industriel"
   },
   "bien": {
-    "back_to_listings": "Retour aux biens"
+    "back_to_listings": "Retour aux biens",
+    "bar_label": "Contacter WeHome au sujet de ce bien",
+    "bar_whatsapp": "WhatsApp",
+    "bar_call": "Appeler",
+    "bar_visit": "Demander une visite"
   },
   "pepite": {
     "section_title": "La Pépite du Mois",

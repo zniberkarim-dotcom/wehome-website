@@ -28,6 +28,7 @@ import {
 } from "@/lib/contact";
 import { formatMAD } from "@/lib/utils";
 import { ListingDescription } from "@/components/biens/ListingDescription";
+import { MobileContactBar } from "@/components/biens/MobileContactBar";
 import { motion } from "framer-motion";
 import { useState, useCallback, useEffect, useMemo } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
@@ -1016,6 +1017,15 @@ export default function BienPage() {
       </Dialog>
 
       <Footer />
+      <MobileContactBar
+        whatsappUrl={centralWhatsAppUrl(whatsappMessage)}
+        hidden={rdvOpen || fullscreen}
+        onVisit={() => {
+          setRdvOpen(true);
+          setRdvSuccess(false);
+          setRdvError("");
+        }}
+      />
     </div>
   );
 }

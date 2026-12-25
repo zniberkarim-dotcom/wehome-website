@@ -815,7 +815,11 @@
     "Bâtiment industriel": "Industrial building"
   },
   "bien": {
-    "back_to_listings": "Back to listings"
+    "back_to_listings": "Back to listings",
+    "bar_label": "Contact WeHome about this property",
+    "bar_whatsapp": "WhatsApp",
+    "bar_call": "Call",
+    "bar_visit": "Request a visit"
   },
   "pepite": {
     "section_title": "Pick of the Month",
