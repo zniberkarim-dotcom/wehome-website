@@ -395,6 +395,7 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
 
 import { supabase } from "./supabase";
 import { BUYER_ALERT_WORDING_VERSION, type BuyerAlertSource } from "./buyerAlertConsent";
+import { FINANCING_WORDING_VERSION, type FinancingSource } from "./leadTransparency";
 import { displayTitle } from "./displayTitle";
 import { buildNetworkLead, type NetworkApplication } from "./networkApplication";
 import { API_BASE } from "./wehome-api";
@@ -683,6 +684,20 @@ export async function recordBuyerAlertConsent(
     });
   } catch {
     /* no consent recorded = no e-mail, which is the safe side */
+  }
+}
+
+/** The separate financing box (CRM ADR-043). Called only after the form succeeded and only when the box was ticked. The database matches it to the
+ *  visitor's own request (phone number + source, last 15 minutes) and answers the same either way. Failing records nothing: the safe side. */
+export async function recordFinancingConsent(phone: string, source: FinancingSource): Promise<void> {
+  try {
+    await supabase.rpc("record_financing_consent", {
+      p_phone: phone.trim(),
+      p_source: source,
+      p_version: FINANCING_WORDING_VERSION,
+    });
+  } catch {
+    /* nothing recorded = no financing contact, which is the safe side */
   }
 }
 

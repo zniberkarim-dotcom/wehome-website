@@ -14,7 +14,13 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { recordBuyerAlertConsent, submitLead, submitSearchNeed } from "@/lib/data";
+import { recordBuyerAlertConsent, recordFinancingConsent, submitLead, submitSearchNeed } from "@/lib/data";
+import { LeadFormNotice } from "@/components/forms/LeadFormNotice";
+import {
+  FINANCING_SOURCES,
+  LEAD_TRANSPARENCY_WEHOME_ONLY,
+  shouldRecordFinancing,
+} from "@/lib/leadTransparency";
 import {
   BUYER_ALERT_CONFIRM_NOTE,
   BUYER_ALERT_LABEL,
@@ -62,6 +68,8 @@ export default function ContactPage() {
     subject === "Acheter un bien" ? "achat" : subject === "Louer un bien" ? "location" : null;
   // Opt-in to buyer alerts: unticked by default, only offered on the search form.
   const [alertsOptIn, setAlertsOptIn] = useState(false);
+  // Separate, never pre-ticked: "contacted about financing" (CRM ADR-043). Offered on the search form only.
+  const [financingOptIn, setFinancingOptIn] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -101,6 +109,8 @@ export default function ContactPage() {
         });
         if (shouldRecordConsent(alertsOptIn, email))
           await recordBuyerAlertConsent(email, BUYER_ALERT_SOURCES.search);
+        if (shouldRecordFinancing(financingOptIn, phone))
+          await recordFinancingConsent(phone, FINANCING_SOURCES.search);
       } else {
         await submitLead({
           name: name.trim(),
@@ -350,6 +360,12 @@ export default function ContactPage() {
                       className={`${inputCx} resize-none`}
                     />
                   </Field>
+
+                  <LeadFormNotice
+                    text={LEAD_TRANSPARENCY_WEHOME_ONLY}
+                    financing={financingOptIn}
+                    onFinancing={searchKind ? setFinancingOptIn : undefined}
+                  />
 
                   {error && (
                     <div className="rounded-xl bg-destructive/5 border border-destructive/30 p-3 flex items-start gap-2 text-sm text-destructive">
