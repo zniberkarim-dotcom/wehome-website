@@ -4,17 +4,10 @@
 // suggested features) from a minimal agent brief. Powers the "✨ Publier avec
 // IA" wizard in the espace-agent portal.
 //
-// Deploy:
-//   supabase functions deploy generate-property-description
+// Source of truth: the website repository. Signed-in users only.
 //
 // Env vars required (Supabase dashboard → Edge Functions → Secrets):
 //   ANTHROPIC_API_KEY   — your Anthropic API key (https://console.anthropic.com)
-//
-// Why Edge Function (vs calling Anthropic from browser):
-//   1. Keeps the API key out of the client bundle (security)
-//   2. Allows us to enforce rate limits, log usage, swap models without
-//      shipping a new frontend build
-//   3. Easy to extend with DeepL translation later (Phase 2)
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
