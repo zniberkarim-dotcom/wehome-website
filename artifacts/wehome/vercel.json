@@ -5,6 +5,17 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/bien/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Applebot|Pinterest|SkypeUriPreview|Embedly|redditbot|vkShare|Snapchat|Viber|Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider).*"
+        }
+      ],
+      "destination": "/api/bien?id=:id"
+    },
+    {
       "source": "/",
       "destination": "/index.html"
     },
