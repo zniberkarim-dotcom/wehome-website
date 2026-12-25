@@ -65,7 +65,12 @@ describe("/network page", () => {
     ).not.toMatch(/gratuit/i);
     expect(fr.network.price_free).toBe("Gratuit");
     expect(fr.network.tier2_perks).toContain("Annonces mises en avant");
-    expect(fr.network.tier3_perks).toContain("Badge agent vérifié");
+    // Neither exists in the CRM yet: shown, but marked as coming. The AI agent (Pro) stays as it is.
+    expect(fr.network.tier3_perks).toContain("Badge agent vérifié (bientôt)");
+    expect(fr.network.tier3_perks).toContain("Priorité sur les demandes reçues par WeHome (bientôt)");
+    expect(en.network.tier3_perks).toContain("Verified agent badge (coming soon)");
+    expect(zh.network.tier3_perks).toContain("认证经纪人徽章（即将推出）");
+    expect(fr.network.tier2_perks).toContain("L'agent IA qui trouve des biens pour vos acheteurs");
   });
   it("the form no longer has hard-coded zone chips and offers the plan select", () => {
     expect(page).not.toMatch(/Maarif|Ain Diab|Hay Riad/);

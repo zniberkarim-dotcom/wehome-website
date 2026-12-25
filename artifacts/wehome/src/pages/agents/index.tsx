@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
@@ -76,8 +77,8 @@ export default function AgentsPage() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                  <Link
-                    href="/network"
+                  <a
+                    href={CRM_SIGNUP_URL}
                     className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-white text-primary shadow-sm hover:shadow-3xl hover:-translate-y-0.5 transition-all"
                   >
                     {fallback("agents.hero_cta_primary", "Rejoindre le réseau")}
@@ -85,7 +86,7 @@ export default function AgentsPage() {
                       size={18}
                       className="group-hover:translate-x-1 transition-transform"
                     />
-                  </Link>
+                  </a>
                   <a
                     href={whatsappRecrutement}
                     target="_blank"
@@ -274,13 +275,13 @@ export default function AgentsPage() {
             </div>
 
             <div className="text-center mt-12">
-              <Link
-                href="/network"
+              <a
+                href={CRM_SIGNUP_URL}
                 className="group inline-flex items-center gap-2 px-7 py-4 rounded-[6px] font-bold bg-primary text-white shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition-all"
               >
                 {fallback("agents.how_cta", "Rejoindre le réseau")}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -323,13 +324,13 @@ export default function AgentsPage() {
                     "Déposez votre candidature pour rejoindre le réseau."
                   )}
                 </p>
-                <Link
-                  href="/network"
+                <a
+                  href={CRM_SIGNUP_URL}
                   className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full font-bold bg-primary text-white hover:-translate-y-0.5 transition-all"
                 >
                   {fallback("agents.no_agents_cta", "Rejoindre le réseau")}
                   <ArrowRight size={14} />
-                </Link>
+                </a>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -421,8 +422,8 @@ export default function AgentsPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10">
-                <Link
-                  href="/network"
+                <a
+                  href={CRM_SIGNUP_URL}
                   className="group inline-flex items-center gap-2 px-8 py-4 rounded-[6px] font-bold bg-primary text-white shadow-xl shadow-black/5 hover:shadow-sm hover:shadow-black/5 hover:-translate-y-0.5 transition-all"
                 >
                   {fallback("agents.final_cta_primary", "Rejoindre le réseau")}
@@ -430,7 +431,7 @@ export default function AgentsPage() {
                     size={18}
                     className="group-hover:translate-x-1 transition-transform"
                   />
-                </Link>
+                </a>
                 <a
                   href={whatsappRecrutement}
                   target="_blank"

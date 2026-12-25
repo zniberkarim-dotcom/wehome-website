@@ -4,6 +4,8 @@ import {
   buildSitemap,
   injectListingHead,
   listingHead,
+  minimalListingPage,
+  resolveShareImage,
   priceLabel,
   shareImageUrl,
   slugifyCity,
@@ -108,5 +110,42 @@ describe("buildSitemap", () => {
   });
   it("slugifies accents", () => {
     expect(slugifyCity("Tétouan")).toBe("tetouan");
+  });
+});
+
+describe("resolveShareImage", () => {
+  const photo = "https://nvzpcyxmuzfycobppnfi.supabase.co/storage/v1/object/public/property-photos/properties/a/b.jpg";
+  const reply = (status: number, type = "image/jpeg") => (async () => new Response("x", { status, headers: { "content-type": type } })) as unknown as typeof fetch;
+  it("uses the resized copy when the storage answers 200 with an image", async () => {
+    expect(await resolveShareImage(photo, reply(200))).toContain("/storage/v1/render/image/public/");
+  });
+  it("uses the original photo when the resizer refuses (plan change, 403, 404, 5xx)", async () => {
+    for (const status of [400, 403, 404, 500]) expect(await resolveShareImage(photo, reply(status))).toBe(photo);
+  });
+  it("uses the original photo when the answer is not an image", async () => {
+    expect(await resolveShareImage(photo, reply(200, "text/html"))).toBe(photo);
+  });
+  it("uses the original photo when the request fails or times out", async () => {
+    const boom = (async () => { throw new Error("network"); }) as unknown as typeof fetch;
+    expect(await resolveShareImage(photo, boom)).toBe(photo);
+  });
+  it("leaves a photo that is not in the storage alone, and falls back to the site picture without a photo", async () => {
+    expect(await resolveShareImage("https://example.com/p.jpg", reply(500))).toBe("https://example.com/p.jpg");
+    expect(await resolveShareImage(undefined, reply(200))).toBe("https://www.wehome.ma/og-image.png");
+  });
+  it("lists the photos as stored in the structured data, and the chosen picture first", () => {
+    const ld = JSON.parse(listingHead({ ...listing, photos: [photo, photo.replace("b.jpg", "c.jpg")] }, photo).jsonLd);
+    expect(ld.image).toEqual([photo, photo.replace("b.jpg", "c.jpg")]);
+  });
+});
+
+describe("minimalListingPage", () => {
+  const page = minimalListingPage(listingHead(listing, "https://example.com/p.jpg"));
+  it("carries the listing's own tags when index.html cannot be read", () => {
+    expect(page).toContain("<title>Appartement Princesses");
+    expect(page).toContain('property="og:image" content="https://example.com/p.jpg"');
+    expect(page).toContain("application/ld+json");
+    expect(page).toContain('rel="canonical"');
+    expect(page).toContain("/bien/41f9aa75-088c-419b-bc0d-5baa97bde02e");
   });
 });

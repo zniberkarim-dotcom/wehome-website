@@ -179,21 +179,6 @@ export default function WeOfficePage() {
                       />
                     </a>
                   </div>
-
-                  <div className="grid grid-cols-3 gap-4 md:gap-6 mt-12 pt-8 border-t border-white/10 max-w-lg">
-                    <Stat
-                      value={fallback("weoffice.stat_1_value", "100+")}
-                      label={fallback("weoffice.stat_1_label", "Espaces référencés")}
-                    />
-                    <Stat
-                      value={fallback("weoffice.stat_2_value", "200k+")}
-                      label={fallback("weoffice.stat_2_label", "m² commercialisés")}
-                    />
-                    <Stat
-                      value={fallback("weoffice.stat_3_value", "30j")}
-                      label={fallback("weoffice.stat_3_label", "Délai moyen")}
-                    />
-                  </div>
                 </motion.div>
 
                 {/* Floating cards */}
@@ -612,17 +597,6 @@ export default function WeOfficePage() {
 /* ────────────────────────────────────────────────────────────────────────────
  * Sub-components
  * ────────────────────────────────────────────────────────────────────────── */
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div>
-      <div className="text-2xl md:text-3xl font-display font-bold text-white">{value}</div>
-      <div className="text-[10px] uppercase tracking-wider opacity-70 mt-1 leading-tight">
-        {label}
-      </div>
-    </div>
-  );
-}
 
 function FloatingCard({
   className,
