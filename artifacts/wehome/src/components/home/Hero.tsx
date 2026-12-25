@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Search,
   Home as HomeIcon,
@@ -20,7 +21,7 @@ import { useTranslation } from "react-i18next";
 import { PROPERTY_TYPES, buildSearchUrl } from "@/lib/data";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
-import { EMPTY_PLACE, fetchPlaceByKey, placeKey, slugifyPlace, type PlaceValue } from "@/lib/geo";
+import { EMPTY_PLACE, fetchPlaces, placeKey, type PlaceValue } from "@/lib/geo";
 
 const HERO_PHOTO = "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80";
 
@@ -105,8 +106,6 @@ const RENT_PRICE_RANGES: {
   },
 ];
 
-const POPULAR_CITIES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Agadir", "Fès"];
-
 const FEATURES_LIST = [
   { key: "Parking", i18nKey: "features.parking" },
   { key: "Piscine", i18nKey: "features.pool" },
@@ -129,6 +128,14 @@ export function Hero() {
 
   const [activeTab, setActiveTab] = useState<"acheter" | "louer" | "vendre">("acheter");
   const [place, setPlace] = useState<PlaceValue>(EMPTY_PLACE);
+  // Only cities that have at least one published listing are suggested: a chip must never lead to an empty page.
+  const citiesWithListings = useQuery({
+    queryKey: ["geo", "cities-with-listings"],
+    queryFn: () => fetchPlaces({ kind: "city", limit: 6 }),
+    staleTime: 5 * 60_000,
+    select: (cities) => cities.filter((c) => c.listings > 0),
+  });
+  const suggestedCities = citiesWithListings.data ?? [];
   const city = place.text;
   const [type, setType] = useState("");
   const [priceRange, setPriceRange] = useState("");
@@ -332,36 +339,31 @@ export function Hero() {
             <VendreCta t={t} />
           ) : (
             <>
-              {/* Quick-select cities */}
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground/50 mr-1">
-                  {fallback("hero.popular_cities", "Villes populaires")}
-                </span>
-                {POPULAR_CITIES.map((c) => {
-                  const active = place.place?.slug === slugifyPlace(c);
-                  return (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => {
-                        if (active) return setPlace(EMPTY_PLACE);
-                        setPlace({ text: c, place: null });
-                        void fetchPlaceByKey(slugifyPlace(c)).then(
-                          (p) => p && setPlace({ text: p.label, place: p }),
-                          () => undefined
-                        );
-                      }}
-                      className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                        active
-                          ? "bg-primary text-white border-primary shadow-md"
-                          : "bg-background/60 border-border/50 text-foreground/70 hover:bg-background hover:border-primary/40"
-                      }`}
-                    >
-                      {c}
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Quick-select cities: the ones that have listings */}
+              {suggestedCities.length > 0 && (
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground/50 mr-1">
+                    {fallback("hero.popular_cities", "Villes populaires")}
+                  </span>
+                  {suggestedCities.map((c) => {
+                    const active = place.place?.slug === c.slug;
+                    return (
+                      <button
+                        key={c.slug}
+                        type="button"
+                        onClick={() => setPlace(active ? EMPTY_PLACE : { text: c.label, place: c })}
+                        className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                          active
+                            ? "bg-primary text-white border-primary shadow-md"
+                            : "bg-background/60 border-border/50 text-foreground/70 hover:bg-background hover:border-primary/40"
+                        }`}
+                      >
+                        {c.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Main search row */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4">

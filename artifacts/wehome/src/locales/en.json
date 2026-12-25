@@ -206,7 +206,9 @@
     "feature_parking": "Parking",
     "feature_garage": "Garage",
     "feature_sea_view": "Sea view",
-    "feature_clear_view": "Clear view"
+    "feature_clear_view": "Clear view",
+    "notify_me": "Notify me",
+    "notify_hint": "Tell us what you are looking for and we will write to you as soon as a matching property comes up."
   },
   "card": {
     "transaction_sale": "For sale",

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { useSearch, useLocation, useRoute } from "wouter";
+import { useSearch, useLocation, useRoute, Link } from "wouter";
+import { notifyMeUrl } from "@/lib/contactPrefill";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
@@ -11,6 +12,7 @@ import {
   User,
   LayoutList,
   Map,
+  Bell,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
@@ -924,6 +926,16 @@ export default function BiensPage() {
                           {t("biens.reset_filters")}
                         </button>
                       )}
+                      <div className="mt-8 mx-auto max-w-sm rounded-2xl border border-border bg-sand/30 p-5">
+                        <p className="text-sm text-muted-foreground mb-3">{t("biens.notify_hint")}</p>
+                        <Link
+                          href={notifyMeUrl(params.transaction, params.place)}
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-[6px] bg-primary text-primary-foreground text-sm font-bold hover:bg-primary-hover transition-colors"
+                        >
+                          <Bell size={16} />
+                          {t("biens.notify_me")}
+                        </Link>
+                      </div>
                     </motion.div>
                   ) : (
                     <>

@@ -206,7 +206,9 @@
     "feature_parking": "Parking",
     "feature_garage": "Garage",
     "feature_sea_view": "Vue mer",
-    "feature_clear_view": "Vue dégagée"
+    "feature_clear_view": "Vue dégagée",
+    "notify_me": "Prévenez-moi",
+    "notify_hint": "Dites-nous ce que vous cherchez : nous vous écrivons dès qu’un bien correspond."
   },
   "card": {
     "transaction_sale": "Vente",

@@ -177,7 +177,9 @@
     "feature_parking": "停车位",
     "feature_garage": "车库",
     "feature_sea_view": "海景",
-    "feature_clear_view": "开阔视野"
+    "feature_clear_view": "开阔视野",
+    "notify_me": "有房源时通知我",
+    "notify_hint": "告诉我们您的需求，一有合适的房源我们就联系您。"
   },
   "card": {
     "transaction_sale": "出售",
