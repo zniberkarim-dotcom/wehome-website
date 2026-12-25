@@ -26,6 +26,7 @@ import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { supabase } from "@/lib/supabase";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 
 const whatsappWeOffice = `https://wa.me/212653535156?text=${encodeURIComponent(
   "Bonjour WeOffice,\n\nJe souhaite être contacté concernant un projet de bureaux ou local professionnel.\n\nMerci !"
@@ -115,7 +116,9 @@ export default function WeOfficePage() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setSubmitError(
-        err instanceof Error
+        isFormLimitError(err)
+          ? formLimitMessage()
+          : err instanceof Error
           ? `${fallback("weoffice.err_submit_prefix", "Erreur :")} ${err.message}`
           : fallback("weoffice.err_submit_generic", "Une erreur est survenue. Réessayez.")
       );

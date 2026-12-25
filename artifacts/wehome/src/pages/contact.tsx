@@ -16,10 +16,12 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { recordBuyerAlertConsent, submitLead, submitSearchNeed } from "@/lib/data";
 import {
+  BUYER_ALERT_CONFIRM_NOTE,
   BUYER_ALERT_LABEL,
   BUYER_ALERT_SOURCES,
   shouldRecordConsent,
 } from "@/lib/buyerAlertConsent";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 
@@ -112,7 +114,9 @@ export default function ContactPage() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(
-        err instanceof Error
+        isFormLimitError(err)
+          ? formLimitMessage()
+          : err instanceof Error
           ? `Erreur : ${err.message}`
           : "Impossible d'envoyer votre message. Réessayez ou contactez-nous sur WhatsApp."
       );
@@ -327,7 +331,12 @@ export default function ContactPage() {
                           onChange={(e) => setAlertsOptIn(e.target.checked)}
                           className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
                         />
-                        <span>{BUYER_ALERT_LABEL}</span>
+                        <span>
+                          {BUYER_ALERT_LABEL}
+                          <span className="mt-0.5 block text-xs text-muted-foreground">
+                            {BUYER_ALERT_CONFIRM_NOTE}
+                          </span>
+                        </span>
                       </label>
                     </div>
                   )}

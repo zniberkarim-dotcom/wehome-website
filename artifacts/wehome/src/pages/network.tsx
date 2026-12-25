@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { submitNetworkApplication } from "@/lib/data";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 import { ZonePicker } from "@/components/network/ZonePicker";
 import { FOUNDERS_OFFER, foundersPrice, NETWORK_TIERS } from "@/lib/networkConfig";
 import type { Zone } from "@/lib/networkApplication";
@@ -126,8 +127,8 @@ export default function NetworkPage() {
       });
       setSuccess(true);
       setForm(emptyForm);
-    } catch {
-      setError(t("network.err_generic"));
+    } catch (err) {
+      setError(isFormLimitError(err) ? formLimitMessage() : t("network.err_generic"));
     } finally {
       setLoading(false);
     }

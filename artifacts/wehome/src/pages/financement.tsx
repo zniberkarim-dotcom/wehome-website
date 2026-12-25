@@ -23,6 +23,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MortgageCalculator } from "@/components/financement/MortgageCalculator";
 import { formatMAD } from "@/lib/utils";
 import { supabase } from "@/lib/supabase";
+import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Capacité d'emprunt — calcul inverse
@@ -660,7 +661,9 @@ function FinancementLeadModal({
       setSuccess(true);
     } catch (err) {
       setSubmitError(
-        err instanceof Error
+        isFormLimitError(err)
+          ? formLimitMessage()
+          : err instanceof Error
           ? `${fallback("financement.modal_err_prefix", "Erreur :")} ${err.message}`
           : fallback("financement.modal_err_generic", "Une erreur est survenue. Réessayez.")
       );
