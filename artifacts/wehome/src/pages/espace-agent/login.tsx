@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
@@ -203,9 +204,9 @@ export default function PortalLoginPage() {
 
         <p className="text-center text-sm text-muted-foreground mt-6">
           Pas encore partenaire ?{" "}
-          <Link href="/network" className="text-primary font-semibold hover:underline">
+          <a href={CRM_SIGNUP_URL} className="text-primary font-semibold hover:underline">
             Rejoindre le réseau →
-          </Link>
+          </a>
         </p>
       </motion.div>
     </div>

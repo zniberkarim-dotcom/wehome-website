@@ -10,3 +10,6 @@ export const PRO_URL = API_BASE;
 export function isLegacyPortalPath(path: string): boolean {
   return /^\/espace-agent(\/|$)/i.test(path);
 }
+
+/** Where an agent joins the network: the CRM's own sign-up. The site has no sign-up of its own. */
+export const CRM_SIGNUP_URL = `${PRO_URL}/inscription`;

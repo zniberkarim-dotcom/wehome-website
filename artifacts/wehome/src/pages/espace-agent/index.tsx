@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { motion } from "framer-motion";
 import { Building2, Users, BarChart2, ArrowRight, CheckCircle2, Star } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
@@ -133,8 +134,8 @@ export default function EspaceAgentPage() {
               >
                 Se connecter
               </Link>
-              <Link
-                href="/network"
+              <a
+                href={CRM_SIGNUP_URL}
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg"
                 style={{
                   background: "hsl(var(--primary))",
@@ -143,7 +144,7 @@ export default function EspaceAgentPage() {
               >
                 Rejoindre le réseau
                 <ArrowRight size={17} />
-              </Link>
+              </a>
             </motion.div>
           </div>
         </section>
@@ -195,13 +196,13 @@ export default function EspaceAgentPage() {
                   Lors de l'activation de votre compte, vous bénéficiez immédiatement de toute
                   l'infrastructure WeHome — données, visibilité, et outils de suivi.
                 </p>
-                <Link
-                  href="/network"
+                <a
+                  href={CRM_SIGNUP_URL}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-colors"
                 >
                   Rejoindre le réseau
                   <ArrowRight size={16} />
-                </Link>
+                </a>
               </FadeUp>
 
               <FadeUp delay={0.1}>
@@ -236,8 +237,8 @@ export default function EspaceAgentPage() {
                 Déposez votre candidature. Nous vous recontactons rapidement.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/network"
+                <a
+                  href={CRM_SIGNUP_URL}
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-white hover:-translate-y-0.5 transition-all"
                   style={{
                     background: "hsl(var(--primary))",
@@ -245,7 +246,7 @@ export default function EspaceAgentPage() {
                   }}
                 >
                   Rejoindre le réseau <ArrowRight size={17} />
-                </Link>
+                </a>
                 <Link
                   href="/espace-agent/login"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-semibold border text-white hover:bg-white/10 transition-all"

@@ -92,6 +92,14 @@ function ToPro() {
   return null;
 }
 
+/** Leaves the website for the CRM sign-up (CRM_SIGNUP_URL in lib/pro.ts is the same address). A full page load, like ToPro. */
+function ToSignup() {
+  useEffect(() => {
+    window.location.replace(`${PRO_URL}/inscription`);
+  }, []);
+  return null;
+}
+
 function RedirectTo({ to }: { to: string }) {
   const [, navigate] = useLocation();
   useEffect(() => {
@@ -136,7 +144,7 @@ function Router() {
       {/* Espace Agent portal */}
       {/* "Espace pro": the CRM is the only pro tool. Every old /espace-agent URL leads there.
           The portal code is kept, unlinked, under /portail-legacy until the CRM wizard is confirmed in use; then it is deleted. */}
-      <Route path="/espace-agent/inscription">{() => <RedirectTo to="/network" />}</Route>
+      <Route path="/espace-agent/inscription" component={ToSignup} />
       <Route path="/espace-agent" component={ToPro} />
       <Route path="/espace-agent/:rest*" component={ToPro} />
       <Route path="/portail-legacy" component={EspaceAgentPage} />
@@ -155,7 +163,7 @@ function Router() {
 
       {/* Auth */}
       <Route path="/auth/login" component={LoginPage} />
-      <Route path="/auth/signup">{() => <RedirectTo to="/network" />}</Route>
+      <Route path="/auth/signup" component={ToSignup} />
 
       {/* Dashboard (protected — each page checks auth internally) */}
       <Route path="/dashboard" component={DashboardIndexPage} />
