@@ -1,8 +1,24 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/:first(biens|acheter|louer|bien|network|a-propos|estimer|financement|favoris|partenaires|services-pro|services|weoffice|entreprises|bureaux|mentions-legales|conditions|confidentialite|cookies|contact|espace-agent|portail-legacy|publier|vendre|agents|auth|dashboard)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:first(biens|acheter|louer|bien|network|a-propos|estimer|financement|favoris|partenaires|services-pro|services|weoffice|entreprises|bureaux|mentions-legales|conditions|confidentialite|cookies|contact|espace-agent|portail-legacy|publier|vendre|agents|auth|dashboard)/:rest*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/not-found"
     }
   ],
   "headers": [
