@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { useLocation, Link } from "wouter";
 import { motion } from "framer-motion";
 import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
@@ -110,9 +111,9 @@ export default function LoginPage() {
 
           <p className="text-center text-sm text-muted-foreground mt-6">
             Besoin d'un accès ?{" "}
-            <Link href="/network" className="text-primary font-semibold hover:underline">
+            <a href={CRM_SIGNUP_URL} className="text-primary font-semibold hover:underline">
               Rejoindre le réseau
-            </Link>
+            </a>
           </p>
         </div>
 

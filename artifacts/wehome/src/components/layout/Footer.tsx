@@ -1,4 +1,5 @@
 import { InstallApp } from "@/components/InstallApp";
+import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { Link } from "wouter";
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -103,9 +104,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/network" className="hover:text-primary transition-colors">
+                <a href={CRM_SIGNUP_URL} className="hover:text-primary transition-colors">
                   {t("footer.join_network")}
-                </Link>
+                </a>
               </li>
               <li className="empty:hidden">
                 <InstallApp />
