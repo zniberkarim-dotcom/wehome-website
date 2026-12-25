@@ -105,7 +105,7 @@ export default function SignupPage() {
                     required
                     value={prenom}
                     onChange={(e) => setPrenom(e.target.value)}
-                    placeholder="Karim"
+                    placeholder="Sara"
                     className="w-full pl-10 pr-3 py-3 rounded-xl bg-muted/40 border border-border/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                   />
                 </div>
@@ -124,7 +124,7 @@ export default function SignupPage() {
                     required
                     value={nom}
                     onChange={(e) => setNom(e.target.value)}
-                    placeholder="Zniberi"
+                    placeholder="Alaoui"
                     className="w-full pl-10 pr-3 py-3 rounded-xl bg-muted/40 border border-border/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                   />
                 </div>

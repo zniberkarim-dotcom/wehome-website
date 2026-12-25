@@ -725,7 +725,7 @@ export default function ServicesProPage() {
                       onChange={setField("name")}
                       required
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                      placeholder="Karim El Idrissi"
+                      placeholder="Sara Alaoui"
                     />
                   </Field>
                   <Field label="Téléphone (WhatsApp de préférence)" required>

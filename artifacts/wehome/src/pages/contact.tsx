@@ -214,7 +214,7 @@ export default function ContactPage() {
                       <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Karim Zniber"
+                        placeholder="Sara Alaoui"
                         className={inputCx}
                       />
                     </Field>
@@ -235,7 +235,7 @@ export default function ContactPage() {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+212 6 53 53 51 56"
+                        placeholder="+212 6 00 00 00 00"
                         className={inputCx}
                       />
                     </Field>

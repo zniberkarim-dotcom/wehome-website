@@ -180,7 +180,7 @@
     "feature_sea_view": "海景",
     "feature_clear_view": "开阔视野",
     "notify_me": "有房源时通知我",
-    "notify_hint": "告诉我们您的需求，一有合适的房源我们就联系您。"
+    "notify_hint": "告诉我们您的需求：一有合适的房源，经纪人就会联系您。"
   },
   "card": {
     "transaction_sale": "出售",
@@ -238,7 +238,7 @@
     "pillar1_title": "专业人才",
     "pillar1_body": "我们的经纪人不是销售人员。他们是房地产顾问 — 因熟悉卡萨布兰卡市场而被精心挑选, 经过专业的倾听训练, 以客户满意度作为评估标准。技术辅助他们, 永不取代他们。",
     "pillar2_title": "数据与透明",
-    "pillar2_body": "我们为您提供您应当知晓的信息: 真实的市场价格、各街区的趋势、平均销售周期、可比交易。您将凭借准确的信息做决策, 而不是商业话术。",
+    "pillar2_body": "我们为您提供您应当知晓的信息: 市场挂牌价中位数、各街区的趋势、可比房源。您将凭借准确的信息做决策, 而不是商业话术。",
     "pillar3_title": "技术服务",
     "pillar3_body": "我们的 CRM、平台、数据驱动的营销 — 这些工具存在的唯一原因是: 更好地服务于房产和客户。不是为了制造效果。不是为了取代人。而是为了帮助人变得卓越。",
     "ecosystem_overline": "为资产打造的生态系统",
@@ -299,7 +299,7 @@
   "publier": {
     "hero_badge": "免费 · 100% 线上",
     "hero_title": "免费发布您的房产",
-    "hero_subtitle": "3 分钟内描述您的房产。我们的团队审核后将发布到平台并推送给我们的买家网络。我们会尽快与您联系。",
+    "hero_subtitle": "描述您的房产。我们的团队审核后将发布到平台并推送给我们的买家网络。我们会尽快与您联系。",
     "pill_validation": "专家审核",
     "pill_24h": "我们会尽快与您联系",
     "pill_free": "100% 免费",
@@ -336,13 +336,13 @@
     "photo_add": "添加",
     "photo_hint": "JPG/PNG/WebP — 第一张照片将作为主图 ({{current}}/{{max}})",
     "first_name": "名字",
-    "first_name_placeholder": "Karim",
+    "first_name_placeholder": "Sara",
     "last_name": "姓氏",
-    "last_name_placeholder": "Zniber",
+    "last_name_placeholder": "Alaoui",
     "email": "电子邮件",
     "email_placeholder": "you@email.com",
     "phone": "电话",
-    "phone_placeholder": "+212 6 53 53 51 56",
+    "phone_placeholder": "+212 6 00 00 00 00",
     "message_optional": "给我们团队的留言 (可选)",
     "message_placeholder": "例如: 周末可看房, 价格可议…",
     "consent": "提交此表单即表示您同意我们的团队联系您以审核房源。在发布之前不会共享任何信息。",
@@ -419,7 +419,7 @@
     "f_motivation": "您的出售计划",
     "f_motivation_placeholder": "您希望出售...",
     "f_name": "名字和姓氏",
-    "f_name_placeholder": "Karim Zniber",
+    "f_name_placeholder": "Sara Alaoui",
     "f_phone": "电话",
     "f_phone_placeholder": "+212 6XX XXX XXX",
     "f_email": "电子邮件",
@@ -536,8 +536,8 @@
     ],
     "tier3_perks": [
       "包含 Network Pro 的全部功能",
-      "认证经纪人徽章",
-      "优先获得 WeHome 收到的咨询",
+      "认证经纪人徽章（即将推出）",
+      "优先获得 WeHome 收到的咨询（即将推出）",
       "高级统计"
     ],
     "stat_agents": "合作经纪人",
@@ -607,7 +607,7 @@
     "waitlist_title": "预约您的位置。",
     "waitlist_subtitle": "首批合作中介将享有优惠条件和发布时的优先访问权。",
     "f_name": "名字和姓氏",
-    "f_name_placeholder": "Karim Zniber",
+    "f_name_placeholder": "Sara Alaoui",
     "f_agency": "中介公司名称",
     "f_agency_placeholder": "Immo Premium Casablanca",
     "f_city": "城市",
@@ -722,7 +722,9 @@
     "item2_title": "专属经纪人",
     "item2_desc": "每套房源都有一位 WeHome 经纪人跟进：解答问题、安排看房，并陪伴买家做出决定。",
     "item3_title": "在 wehome.ma 上展示",
-    "item3_desc": "您的房产将在 wehome.ma 上展示照片、价格和街区，并推荐给已告知我们需求的买家。"
+    "item3_desc": "您的房产将在 wehome.ma 上展示照片、价格和街区，并推荐给已告知我们需求的买家。",
+    "item1_title": "市场洞察",
+    "item1_desc": "我们把摩洛哥房源的挂牌价转化为实用的参考 — 每平方米价格中位数、各街区趋势。这是您应得的信息。"
   },
   "cta_band": {
     "subtitle": "无论您是寻找下一个家，还是想按市场价格出售房产，WeHome 经纪人都会为您提供支持。"
