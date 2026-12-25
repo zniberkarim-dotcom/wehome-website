@@ -13,6 +13,7 @@ import {
   centralWhatsAppUrl,
 } from "@/lib/contact";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { verifiedSalesLabel } from "@/lib/verifiedSales";
 
 export default function AgentProfilePage() {
   const { t } = useTranslation();
@@ -123,6 +124,11 @@ export default function AgentProfilePage() {
                       </span>
                     ))}
                   </div>
+                )}
+                {verifiedSalesLabel(agent.ventes_verifiees) && (
+                  <p className="mt-3 inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                    {verifiedSalesLabel(agent.ventes_verifiees)}
+                  </p>
                 )}
                 {agent.bio && (
                   <p className="text-muted-foreground mt-4 leading-relaxed max-w-2xl">

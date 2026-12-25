@@ -861,7 +861,10 @@ export type PublicAgent = Pick<
   | "nom_agence"
   | "logo_agence_url"
   | "created_at"
->;
+> & {
+  /** Closings WeHome checked against the signed document (CRM ADR-044). A count only: never a price, a name or a place. Absent before the CRM migration. */
+  ventes_verifiees?: number | null;
+};
 
 export interface AgentProperty {
   id: string;
