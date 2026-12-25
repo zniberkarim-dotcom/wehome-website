@@ -5,7 +5,6 @@ import {
   Building2,
   Palette,
   ArrowRight,
-  ExternalLink,
   Sparkles,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -14,15 +13,13 @@ import { useState } from "react";
 /**
  * Ecosystem — showcases the 3 brands of the group.
  *  - WeHome (this site)
- *  - WeOffice (separate site weoffice.ma + internal landing /weoffice)
- *  - WeDesign (separate site wedesignagency.ma)
+ *  - WeOffice (internal landing /weoffice)
+ *  - WeDesign (contact form for now)
  *
- * TODO: confirm WeDesign final URL with team. Currently assumes .ma TLD.
+ * weoffice.ma and wedesignagency.ma do not exist yet (no DNS record): the cards link only to pages of this site.
  */
 
 const WEOFFICE_INTERNAL = "/weoffice";
-const WEOFFICE_EXTERNAL = "https://weoffice.ma";
-const WEDESIGN_EXTERNAL = "https://wedesignagency.ma";
 
 type Brand = {
   id: "wehome" | "weoffice" | "wedesign";
@@ -35,7 +32,6 @@ type Brand = {
   bulletsKeys: string[];
   bulletsFallbacks: string[];
   ctaInternal?: { href: string; labelKey: string; labelFallback: string };
-  ctaExternal?: { href: string; labelKey: string; labelFallback: string };
 };
 
 const BRANDS: Brand[] = [
@@ -78,11 +74,6 @@ const BRANDS: Brand[] = [
       labelKey: "ecosystem.weoffice_cta_internal",
       labelFallback: "Briefer WeOffice",
     },
-    ctaExternal: {
-      href: WEOFFICE_EXTERNAL,
-      labelKey: "ecosystem.weoffice_cta_external",
-      labelFallback: "Catalogue",
-    },
   },
   {
     id: "wedesign",
@@ -98,10 +89,10 @@ const BRANDS: Brand[] = [
       "Home staging réel + virtuel",
       "Valorisation avant vente / location",
     ],
-    ctaExternal: {
-      href: WEDESIGN_EXTERNAL,
-      labelKey: "ecosystem.wedesign_cta_external",
-      labelFallback: "Découvrir WeDesign",
+    ctaInternal: {
+      href: "/contact",
+      labelKey: "footer.contact_us",
+      labelFallback: "Contactez-nous",
     },
   },
 ];
@@ -239,17 +230,6 @@ function BrandCard({
               {fallback(brand.ctaInternal.labelKey, brand.ctaInternal.labelFallback)}
               <ArrowRight size={14} />
             </Link>
-          )}
-          {brand.ctaExternal && (
-            <a
-              href={brand.ctaExternal.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-bold ${styles.ctaSecondary} hover:-translate-y-0.5 transition-all`}
-            >
-              {fallback(brand.ctaExternal.labelKey, brand.ctaExternal.labelFallback)}
-              <ExternalLink size={14} />
-            </a>
           )}
         </div>
       </div>

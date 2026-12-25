@@ -696,12 +696,13 @@ export default function BiensPage() {
       <main className="flex-grow pt-20">
         {/* Sticky results header */}
         <div className="bg-sand/50 border-b border-border sticky top-[64px] z-30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 sm:gap-4">
+            {/* min-w-0: the count and the place wrap instead of pushing the sort selector off a narrow screen */}
+            <div className="flex items-center gap-3 min-w-0">
               {/* Mobile filter trigger */}
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                 <SheetTrigger asChild>
-                  <button className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-[6px] border border-border text-sm font-medium hover:border-primary transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <button className="lg:hidden shrink-0 flex items-center gap-2 px-3 py-2 rounded-[6px] border border-border text-sm font-medium hover:border-primary transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     <SlidersHorizontal size={16} />
                     {t("biens.filters_button")}
                     {activeFilterCount > 0 && (
@@ -723,8 +724,8 @@ export default function BiensPage() {
                 </SheetContent>
               </Sheet>
 
-              <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-sm font-semibold text-foreground">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <p className="text-sm font-semibold text-foreground min-w-0">
                   {isLoading ? (
                     <span className="text-muted-foreground">{t("biens.searching")}</span>
                   ) : (
@@ -758,7 +759,7 @@ export default function BiensPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0">
               {/* View toggle */}
               <div className="hidden sm:flex items-center border border-border rounded-full overflow-hidden h-9">
                 <button
@@ -793,7 +794,7 @@ export default function BiensPage() {
                     updateParams({ ...params, sort: v as FilterParams["sort"], page: undefined })
                   }
                 >
-                  <SelectTrigger className="w-[160px] h-9 text-sm rounded-full">
+                  <SelectTrigger className="w-[128px] sm:w-[160px] h-9 text-sm rounded-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
