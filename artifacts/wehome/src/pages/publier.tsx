@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
+import { useFieldControl } from "@/components/forms/fieldId";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -297,9 +298,9 @@ export default function PublierPage() {
                       onChange={(e) => setType(e.target.value)}
                       className="w-full px-3 py-3 rounded-xl bg-muted/50 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-medium transition-all"
                     >
-                      {PROPERTY_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
+                      {PROPERTY_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {t(`types.${type}`, { defaultValue: type })}
                         </option>
                       ))}
                     </select>
@@ -421,6 +422,7 @@ export default function PublierPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder={t("publier.description_placeholder")}
+                      aria-label={t("publier.description")}
                       rows={5}
                       className="w-full px-3 py-3 rounded-xl bg-muted/50 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all resize-none"
                     />
@@ -523,7 +525,7 @@ export default function PublierPage() {
 
                 <Link
                   href="/services-pro"
-                  className="inline-block -mt-6 text-sm text-muted-foreground underline hover:text-primary"
+                  className="inline-block -mt-7 py-1 text-sm text-muted-foreground underline hover:text-primary"
                 >
                   {t("publier.pro_link", "Améliorer mes photos (Service Pro)")}
                 </Link>
@@ -685,25 +687,31 @@ function Field({
   icon?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const { htmlFor, control } = useFieldControl(children, [Input]);
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85 mb-1.5">
+      <label
+        htmlFor={htmlFor}
+        className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85 mb-1.5"
+      >
         {icon && <span className="text-primary/70">{icon}</span>}
         {label}
         {required && <span className="text-destructive">*</span>}
       </label>
-      {children}
+      {control}
     </div>
   );
 }
 
 function Input({
+  id,
   value,
   onChange,
   placeholder,
   type = "text",
   inputMode,
 }: {
+  id?: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
@@ -712,6 +720,7 @@ function Input({
 }) {
   return (
     <input
+      id={id}
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}

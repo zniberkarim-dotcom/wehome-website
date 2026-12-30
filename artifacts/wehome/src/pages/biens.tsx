@@ -15,6 +15,7 @@ import {
   Bell,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { setPageMeta } from "@/lib/pageMeta";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyCard } from "@/components/home/PropertyCard";
@@ -42,7 +43,14 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
-import { EMPTY_PLACE, fetchPlaceByKey, fetchPlaces, placeKey, type PlaceValue } from "@/lib/geo";
+import {
+  EMPTY_PLACE,
+  fetchPlaces,
+  placeKey,
+  placeUrl,
+  resolvePlaceKey,
+  type PlaceValue,
+} from "@/lib/geo";
 
 const SORT_KEYS = [
   { value: "recent", labelKey: "biens.sort_recent" },
@@ -94,7 +102,7 @@ function toggleInArray<T>(arr: T[] | undefined, value: T): T[] | undefined {
 function usePlace(key: string | undefined, transaction?: FilterParams["transaction"]) {
   return useQuery({
     queryKey: ["geo", "place", key ?? "", transaction ?? ""],
-    queryFn: () => fetchPlaceByKey(key!, transaction),
+    queryFn: () => resolvePlaceKey(key!, transaction),
     enabled: !!key,
     staleTime: 5 * 60_000,
   });
@@ -312,19 +320,19 @@ function FilterPanel({
         }
       >
         <div className="flex flex-wrap gap-1.5">
-          {PROPERTY_TYPES.map((t) => {
-            const active = params.types?.includes(t) ?? false;
+          {PROPERTY_TYPES.map((type) => {
+            const active = params.types?.includes(type) ?? false;
             return (
               <button
-                key={t}
-                onClick={() => set({ types: toggleInArray(params.types, t) })}
+                key={type}
+                onClick={() => set({ types: toggleInArray(params.types, type) })}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   active
                     ? "bg-primary text-white border-primary"
                     : "bg-background text-muted-foreground border-border hover:bg-sand/50"
                 }`}
               >
-                {t}
+                {t(`types.${type}`, { defaultValue: type })}
               </button>
             );
           })}
@@ -558,6 +566,7 @@ function Pagination({
   pageSize: number;
   onPage: (p: number) => void;
 }) {
+  const { t } = useTranslation();
   const totalPages = Math.ceil(total / pageSize);
   if (totalPages <= 1) return null;
 
@@ -577,6 +586,7 @@ function Pagination({
       <button
         disabled={page === 1}
         onClick={() => onPage(page - 1)}
+        aria-label={t("a11y.prev_page")}
         className="w-9 h-9 rounded-[6px] border border-border flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
         <ChevronLeft size={16} />
@@ -593,6 +603,8 @@ function Pagination({
           <button
             key={p}
             onClick={() => onPage(p as number)}
+            aria-label={t("a11y.page_n", { n: p })}
+            aria-current={p === page ? "page" : undefined}
             className={`w-9 h-9 rounded-[6px] text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               p === page
                 ? "bg-primary text-white"
@@ -606,6 +618,7 @@ function Pagination({
       <button
         disabled={page === totalPages}
         onClick={() => onPage(page + 1)}
+        aria-label={t("a11y.next_page")}
         className="w-9 h-9 rounded-[6px] border border-border flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
         <ChevronRight size={16} />
@@ -638,25 +651,25 @@ export default function BiensPage() {
   };
   const page = params.page ?? 1;
   const { data: placeNow } = usePlace(params.place, params.transaction);
+  // A short address (/acheter/casablanca/anfa) is replaced by the real one (/acheter/casablanca/anfa-anfa-superieur) before searching.
+  const canonicalKey = placeNow ? placeKey(placeNow) : undefined;
+  const redirecting = !!routeKey && !!canonicalKey && canonicalKey !== routeKey;
   useEffect(() => {
-    const what =
-      params.transaction === "Location"
-        ? "Louer"
-        : params.transaction === "Vente"
-          ? "Acheter"
-          : "Biens";
-    document.title = placeNow
-      ? `${what} à ${placeNow.label} | WeHome`
-      : "Biens immobiliers | WeHome";
-  }, [placeNow, params.transaction]);
+    if (redirecting && canonicalKey) {
+      navigate(`${placeUrl(canonicalKey, params.transaction)}${search ? `?${search}` : ""}`, { replace: true });
+    }
+  }, [redirecting, canonicalKey]);
+  const headingKind = params.transaction === "Location" ? "rent" : params.transaction === "Vente" ? "sale" : "all";
+  const headingPlace = placeNow?.label ?? params.city;
 
   const {
     data: result,
-    isLoading,
+    isLoading: resultsLoading,
     isError,
   } = useQuery({
     queryKey: ["properties", search, params.transaction, params.place],
     queryFn: () => fetchProperties(params),
+    enabled: !redirecting,
   });
 
   // Fetch agent name when filtering by agent_id
@@ -666,8 +679,15 @@ export default function BiensPage() {
     enabled: !!params.agent_id,
   });
 
+  const isLoading = resultsLoading || redirecting;
   const properties = result?.data ?? [];
   const total = result?.total ?? 0;
+  // The page heading, also the tab title and share text: "12 biens à louer à Casablanca" (the server writes the same words before any script runs).
+  const heading = t(`biens.h1_${headingKind}${headingPlace ? "_in" : ""}`, { count: total, place: headingPlace });
+  useEffect(() => {
+    if (isLoading) return;
+    return setPageMeta({ title: `${heading} | WeHome`, description: t("biens.meta_desc", { h1: heading }) });
+  }, [isLoading, heading, t]);
 
   function updateParams(next: FilterParams) {
     navigate(buildSearchUrl(next));
@@ -725,20 +745,12 @@ export default function BiensPage() {
               </Sheet>
 
               <div className="flex items-center gap-2 flex-wrap min-w-0">
-                <p className="text-sm font-semibold text-foreground min-w-0">
+                {/* The real heading is the h1 below the bar; this copy keeps the count in view while scrolling (desktop). */}
+                <p aria-hidden="true" className="hidden sm:block text-sm font-semibold text-foreground min-w-0">
                   {isLoading ? (
                     <span className="text-muted-foreground">{t("biens.searching")}</span>
                   ) : (
-                    <>
-                      <span className="text-primary font-bold">{total}</span>{" "}
-                      {t("biens.found", { count: total })}
-                      {(placeNow?.label ?? params.city) && (
-                        <span className="text-muted-foreground font-normal">
-                          {" "}
-                          · {placeNow?.label ?? params.city}
-                        </span>
-                      )}
-                    </>
+                    heading
                   )}
                 </p>
                 {/* Agent filter badge */}
@@ -760,11 +772,13 @@ export default function BiensPage() {
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              {/* View toggle */}
-              <div className="hidden sm:flex items-center border border-border rounded-full overflow-hidden h-9">
+              {/* View toggle: also on phones (the map used to be desktop only) */}
+              <div role="group" aria-label={t("biens.view_label")} className="flex items-center border border-border rounded-full overflow-hidden h-9">
                 <button
                   onClick={() => setViewMode("list")}
                   title={t("biens.list_view")}
+                  aria-label={t("biens.list_view")}
+                  aria-pressed={viewMode === "list"}
                   className={`w-9 h-9 flex items-center justify-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     viewMode === "list"
                       ? "bg-primary text-white"
@@ -776,6 +790,8 @@ export default function BiensPage() {
                 <button
                   onClick={() => setViewMode("map")}
                   title={t("biens.map_view")}
+                  aria-label={t("biens.map_view")}
+                  aria-pressed={viewMode === "map"}
                   className={`w-9 h-9 flex items-center justify-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border-l border-border ${
                     viewMode === "map"
                       ? "bg-primary text-white"
@@ -810,7 +826,10 @@ export default function BiensPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-4">
+            {isLoading ? <span className="text-muted-foreground">{t("biens.searching")}</span> : heading}
+          </h1>
           <PlaceBar params={params} onUpdate={updateParams} />
         </div>
 
@@ -839,16 +858,16 @@ export default function BiensPage() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {isLoading ? (
-                    <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
+                    <div className="h-[calc(100svh-200px)] min-h-[420px] sm:min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
                   ) : (
                     <Suspense
                       fallback={
-                        <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
+                        <div className="h-[calc(100svh-200px)] min-h-[420px] sm:min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
                       }
                     >
                       <PropertyMap
                         properties={properties}
-                        className="h-[calc(100vh-200px)] min-h-[500px]"
+                        className="h-[calc(100svh-200px)] min-h-[420px] sm:min-h-[500px]"
                       />
                     </Suspense>
                   )}

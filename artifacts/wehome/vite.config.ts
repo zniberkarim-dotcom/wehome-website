@@ -46,11 +46,11 @@ export default defineConfig({
       output: {
         // Libraries change far less often than the site: separate files stay cached across deploys and download in parallel.
         manualChunks(id) {
+          // i18n lives with React: split apart, the two chunks imported each other (a shared helper) and the page stayed blank.
           if (!id.includes("node_modules")) return undefined;
-          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|wouter|regexparam|@tanstack)[\\/]/.test(id)) return "vendor-react";
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|wouter|regexparam|@tanstack|react-i18next|i18next|html-parse-stringify|void-elements|use-sync-external-store)[\\/]/.test(id)) return "vendor-react";
           if (id.includes("framer-motion") || id.includes("motion-dom") || id.includes("motion-utils")) return "vendor-motion";
           if (id.includes("@supabase")) return "vendor-supabase";
-          if (id.includes("i18next")) return "vendor-i18n";
           if (id.includes("@googlemaps")) return "vendor-maps";
           if (/[\\/]node_modules[\\/](clsx|tailwind-merge|class-variance-authority)[\\/]/.test(id)) return "vendor-ui";
           if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";

@@ -243,7 +243,7 @@ export function Hero() {
           sizes="100vw"
           fetchPriority="high"
           decoding="async"
-          alt="Villa de luxe avec piscine"
+          alt={t("hero.alt")}
           className="w-full h-full object-cover object-center"
           loading="eager"
         />
@@ -394,7 +394,7 @@ export function Hero() {
                     <option value="">{t("hero.type_placeholder")}</option>
                     {PROPERTY_TYPES.map((tt) => (
                       <option key={tt} value={tt}>
-                        {tt}
+                        {t(`types.${tt}`, { defaultValue: tt })}
                       </option>
                     ))}
                   </select>
@@ -433,7 +433,7 @@ export function Hero() {
               <div className="mt-4 flex items-center justify-between">
                 <button
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className="flex items-center gap-2 text-sm font-medium text-foreground/60 hover:text-primary transition-colors"
+                  className="flex items-center gap-2 py-1.5 text-sm font-medium text-foreground/60 hover:text-primary transition-colors"
                 >
                   <SlidersHorizontal size={16} />
                   {t("hero.advanced_filters")}

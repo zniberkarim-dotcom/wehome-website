@@ -1,3 +1,4 @@
+import { RouteMeta } from "@/components/RouteMeta";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -174,6 +175,7 @@ function App() {
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <ScrollToTop />
+            <RouteMeta />
             <DeferredRealtimeSync />
             <Suspense fallback={<div className="min-h-screen bg-background" />}>
               <Router />

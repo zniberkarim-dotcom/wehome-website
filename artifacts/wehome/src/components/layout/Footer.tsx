@@ -1,7 +1,7 @@
 import { InstallApp } from "@/components/InstallApp";
 import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { Link } from "wouter";
-import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Mail, Phone, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Logo } from "./Logo";
 
@@ -21,28 +21,17 @@ export function Footer() {
                 href="https://www.instagram.com/wehomeagency?igsh=ZDF5MTZ6ZzM3YXly"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={t("footer.instagram_label")}
                 className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
               >
                 <Instagram size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
-              >
-                <Facebook size={20} />
               </a>
             </div>
             <a
               href="https://www.instagram.com/wehomeagency?igsh=ZDF5MTZ6ZzM3YXly"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/40 text-sm font-medium hover:text-primary transition-colors"
+              className="inline-block py-1 text-white/40 text-sm font-medium hover:text-primary transition-colors"
             >
               @wehomeagency
             </a>
@@ -52,59 +41,59 @@ export function Footer() {
             <h4 className="font-display font-semibold text-lg text-white mb-6">
               {t("footer.quick_links")}
             </h4>
-            <ul className="space-y-4 text-sm text-white/60">
+            <ul className="space-y-1.5 text-sm text-white/60">
               <li>
-                <Link href="/acheter" className="hover:text-primary transition-colors">
+                <Link href="/acheter" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.buy_property")}
                 </Link>
               </li>
               <li>
-                <Link href="/louer" className="hover:text-primary transition-colors">
+                <Link href="/louer" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.rent_property")}
                 </Link>
               </li>
               <li>
-                <Link href="/publier" className="hover:text-primary transition-colors">
+                <Link href="/publier" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.sell_property")}
                 </Link>
               </li>
               <li>
-                <Link href="/services-pro" className="hover:text-primary transition-colors">
+                <Link href="/services-pro" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.services_pro", "Services Pro pour particuliers")}
                 </Link>
               </li>
               <li>
-                <Link href="/weoffice" className="hover:text-primary transition-colors">
+                <Link href="/weoffice" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.weoffice", "WeOffice — Bureaux & entreprises")}
                 </Link>
               </li>
               <li>
-                <Link href="/estimer" className="hover:text-primary transition-colors">
+                <Link href="/estimer" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.estimate_property")}
                 </Link>
               </li>
               <li>
-                <Link href="/financement" className="hover:text-primary transition-colors">
+                <Link href="/financement" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.financing_calc")}
                 </Link>
               </li>
               <li>
-                <Link href="/agents" className="hover:text-primary transition-colors">
+                <Link href="/agents" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.find_agent")}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-primary transition-colors">
+                <Link href="/contact" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.contact")}
                 </Link>
               </li>
               <li>
-                <Link href="/a-propos" className="hover:text-primary transition-colors">
+                <Link href="/a-propos" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.about")}
                 </Link>
               </li>
               <li>
-                <a href={CRM_SIGNUP_URL} className="hover:text-primary transition-colors">
+                <a href={CRM_SIGNUP_URL} className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.join_network")}
                 </a>
               </li>
@@ -118,24 +107,24 @@ export function Footer() {
             <h4 className="font-display font-semibold text-lg text-white mb-6">
               {t("footer.info")}
             </h4>
-            <ul className="space-y-4 text-sm text-white/60">
+            <ul className="space-y-1.5 text-sm text-white/60">
               <li>
-                <Link href="/conditions" className="hover:text-primary transition-colors">
+                <Link href="/conditions" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.terms")}
                 </Link>
               </li>
               <li>
-                <Link href="/confidentialite" className="hover:text-primary transition-colors">
+                <Link href="/confidentialite" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.privacy")}
                 </Link>
               </li>
               <li>
-                <Link href="/cookies" className="hover:text-primary transition-colors">
+                <Link href="/cookies" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.cookies")}
                 </Link>
               </li>
               <li>
-                <Link href="/mentions-legales" className="hover:text-primary transition-colors">
+                <Link href="/mentions-legales" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.legal_notice")}
                 </Link>
               </li>
@@ -146,7 +135,7 @@ export function Footer() {
             <h4 className="font-display font-semibold text-lg text-white mb-6">
               {t("footer.contact_us")}
             </h4>
-            <ul className="space-y-4 text-sm text-white/60">
+            <ul className="space-y-1.5 text-sm text-white/60">
               <li className="flex gap-3 items-start">
                 <MapPin size={18} className="text-primary shrink-0 mt-0.5" />
                 <span>
@@ -161,7 +150,7 @@ export function Footer() {
                   href="https://wa.me/212653535156"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
+                  className="inline-block py-1 hover:text-primary transition-colors"
                 >
                   +212 6 53 53 51 56
                 </a>

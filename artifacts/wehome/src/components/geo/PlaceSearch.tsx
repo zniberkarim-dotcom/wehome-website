@@ -198,6 +198,10 @@ export function PlaceSearch({
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${uid}-opt-${active}` : undefined}
         aria-invalid={rest["aria-invalid"]}
+        aria-label={
+          placeholder ??
+          t(mode === "quartier" ? "geo.ph_quartier" : mode === "city" ? "geo.ph_city" : "geo.ph_any")
+        }
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"

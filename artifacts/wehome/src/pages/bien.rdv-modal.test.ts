@@ -17,7 +17,7 @@ describe("the visit-request modal keeps its button on screen", () => {
     const scrollEnd = form.indexOf("Sticky footer");
     expect(scrollEnd).toBeGreaterThan(0);
     expect(form.indexOf('type="submit"')).toBeGreaterThan(scrollEnd);
-    expect(form).toContain("Envoyer la demande");
+    expect(form).toContain("bien.envoyer_la_demande");
     expect(form).toContain("safe-area-inset-bottom");
   });
 });

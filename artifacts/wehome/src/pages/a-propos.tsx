@@ -450,7 +450,7 @@ export default function AProposPage() {
                   {cta ? (
                     <Link
                       href={cta.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+                      className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold hover:underline"
                       style={{ color: "hsl(var(--primary))" }}
                     >
                       {cta.label} →

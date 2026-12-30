@@ -199,7 +199,7 @@ export function BeforeAfter() {
               sizes="(min-width: 1024px) 960px, 100vw"
               loading="lazy"
               decoding="async"
-              alt="Après — rendu WeHome"
+              alt={t("before_after.alt_after")}
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
               draggable={false}
             />
@@ -215,7 +215,7 @@ export function BeforeAfter() {
                 sizes="(min-width: 1024px) 960px, 100vw"
                 loading="lazy"
                 decoding="async"
-                alt="Avant — photo brute"
+                alt={t("before_after.alt_before")}
                 className="absolute inset-0 w-full h-full object-cover"
                 draggable={false}
               />

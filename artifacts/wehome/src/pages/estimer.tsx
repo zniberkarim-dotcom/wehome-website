@@ -165,9 +165,20 @@ function ButtonGroup({
   );
 }
 
-function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
+function FieldLabel({
+  children,
+  required,
+  htmlFor,
+}: {
+  children: React.ReactNode;
+  required?: boolean;
+  htmlFor?: string;
+}) {
   return (
-    <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-3">
+    <label
+      htmlFor={htmlFor}
+      className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-3"
+    >
       {children}
       {required && <span className="text-primary ml-1">*</span>}
     </label>
@@ -563,9 +574,12 @@ export default function EstimerPage() {
 
                     {/* Superficie */}
                     <div className="mb-6">
-                      <FieldLabel required>{t("estimer.f_superficie")}</FieldLabel>
+                      <FieldLabel required htmlFor="estimer-superficie">
+                        {t("estimer.f_superficie")}
+                      </FieldLabel>
                       <div className="relative">
                         <input
+                          id="estimer-superficie"
                           type="number"
                           value={superficie}
                           onChange={(e) => setSuperficie(e.target.value)}

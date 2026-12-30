@@ -19,7 +19,7 @@ export function LeadFormNotice({
             type="checkbox"
             checked={financing === true}
             onChange={(e) => onFinancing(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+            className="mt-0 h-6 w-6 shrink-0 accent-primary"
           />
           <span>{FINANCING_LABEL}</span>
         </label>

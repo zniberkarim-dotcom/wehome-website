@@ -480,11 +480,12 @@ export default function NetworkPage() {
                 {/* Nom */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-white/70 mb-2">
+                    <label htmlFor="network-f1" className="block text-sm font-medium text-white/70 mb-2">
                       {t("network.f_first_name")}{" "}
                       <span style={{ color: "hsl(var(--primary))" }}>*</span>
                     </label>
                     <input
+                      id="network-f1"
                       type="text"
                       value={form.first_name}
                       onChange={(e) => setField("first_name", e.target.value)}
@@ -499,11 +500,12 @@ export default function NetworkPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-white/70 mb-2">
+                    <label htmlFor="network-f2" className="block text-sm font-medium text-white/70 mb-2">
                       {t("network.f_last_name")}{" "}
                       <span style={{ color: "hsl(var(--primary))" }}>*</span>
                     </label>
                     <input
+                      id="network-f2"
                       type="text"
                       value={form.last_name}
                       onChange={(e) => setField("last_name", e.target.value)}
@@ -522,11 +524,12 @@ export default function NetworkPage() {
                 {/* Téléphone + Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-white/70 mb-2">
+                    <label htmlFor="network-f3" className="block text-sm font-medium text-white/70 mb-2">
                       {t("network.f_phone_wa")}{" "}
                       <span style={{ color: "hsl(var(--primary))" }}>*</span>
                     </label>
                     <input
+                      id="network-f3"
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setField("phone", e.target.value)}
@@ -541,10 +544,11 @@ export default function NetworkPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-white/70 mb-2">
+                    <label htmlFor="network-f4" className="block text-sm font-medium text-white/70 mb-2">
                       {t("network.f_email")}
                     </label>
                     <input
+                      id="network-f4"
                       type="email"
                       value={form.email}
                       onChange={(e) => setField("email", e.target.value)}
@@ -562,10 +566,11 @@ export default function NetworkPage() {
 
                 {/* Profil */}
                 <div>
-                  <label className="block text-sm font-medium text-white/70 mb-2">
+                  <label htmlFor="network-f5" className="block text-sm font-medium text-white/70 mb-2">
                     {t("network.f_profile")} <span style={{ color: "hsl(var(--primary))" }}>*</span>
                   </label>
                   <select
+                    id="network-f5"
                     value={form.profile_type}
                     onChange={(e) => setField("profile_type", e.target.value)}
                     className="w-full px-4 py-3 rounded-xl text-sm outline-none appearance-none transition-all duration-200"
@@ -590,7 +595,7 @@ export default function NetworkPage() {
 
                 {/* Zones: city, then quartiers, from the places reference */}
                 <div>
-                  <label className="block text-sm font-medium text-white/70 mb-3">
+                  <label htmlFor="network-f6" className="block text-sm font-medium text-white/70 mb-3">
                     {t("network.f_zones")}
                   </label>
                   <ZonePicker
@@ -605,6 +610,7 @@ export default function NetworkPage() {
                     {t("network.f_plan")}
                   </label>
                   <select
+                    id="network-f6"
                     value={form.plan_wanted}
                     onChange={(e) => setField("plan_wanted", e.target.value)}
                     className="w-full px-4 py-3 rounded-xl text-sm text-white outline-none appearance-none transition-all duration-200"
@@ -623,11 +629,12 @@ export default function NetworkPage() {
 
                 {/* Nombre de biens */}
                 <div>
-                  <label className="block text-sm font-medium text-white/70 mb-2">
+                  <label htmlFor="network-f7" className="block text-sm font-medium text-white/70 mb-2">
                     {t("network.f_property_count")}{" "}
                     <span style={{ color: "hsl(var(--primary))" }}>*</span>
                   </label>
                   <select
+                    id="network-f7"
                     value={form.property_count}
                     onChange={(e) => setField("property_count", e.target.value)}
                     className="w-full px-4 py-3 rounded-xl text-sm outline-none appearance-none transition-all duration-200"
@@ -656,10 +663,11 @@ export default function NetworkPage() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-medium text-white/70 mb-2">
+                  <label htmlFor="network-f8" className="block text-sm font-medium text-white/70 mb-2">
                     {t("network.f_message")}
                   </label>
                   <textarea
+                    id="network-f8"
                     rows={4}
                     value={form.message}
                     onChange={(e) => setField("message", e.target.value)}

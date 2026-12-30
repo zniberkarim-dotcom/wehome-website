@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
+import { useFieldControl } from "@/components/forms/fieldId";
 import { motion } from "framer-motion";
 import {
   Building2,
@@ -650,6 +651,7 @@ function CategoryCard({
   bullets: string[];
   featured?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -665,7 +667,7 @@ function CategoryCard({
       {featured && (
         <div className="absolute -top-3 left-7 inline-flex items-center gap-1.5 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider shadow-md">
           <Sparkles size={11} />
-          Le plus demandé
+          {t("weoffice.most_requested")}
         </div>
       )}
       <div
@@ -762,25 +764,31 @@ function Field({
   icon?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const { htmlFor, control } = useFieldControl(children, [Input]);
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85 mb-1.5">
+      <label
+        htmlFor={htmlFor}
+        className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85 mb-1.5"
+      >
         {icon && <span className="text-slate-700/70">{icon}</span>}
         {label}
         {required && <span className="text-destructive">*</span>}
       </label>
-      {children}
+      {control}
     </div>
   );
 }
 
 function Input({
+  id,
   value,
   onChange,
   placeholder,
   type = "text",
   inputMode,
 }: {
+  id?: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
@@ -789,6 +797,7 @@ function Input({
 }) {
   return (
     <input
+      id={id}
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}

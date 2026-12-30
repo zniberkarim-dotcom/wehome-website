@@ -99,9 +99,9 @@ export default function AgentsPage() {
                 </div>
 
                 <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-10 pt-8 border-t border-white/15 max-w-md text-sm opacity-90">
-                  <li>Données de marché</li>
-                  <li>Annonces vérifiées</li>
-                  <li>Estimation gratuite</li>
+                  <li>{t("agents.donnees_de_marche")}</li>
+                  <li>{t("agents.annonces_verifiees")}</li>
+                  <li>{t("agents.free_valuation")}</li>
                 </ul>
               </motion.div>
 
