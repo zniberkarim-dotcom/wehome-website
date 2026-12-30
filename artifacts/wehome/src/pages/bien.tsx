@@ -1008,7 +1008,7 @@ export default function BienPage() {
                     type="checkbox"
                     checked={rdvAlertsOptIn}
                     onChange={(e) => setRdvAlertsOptIn(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                    className="mt-0 h-6 w-6 shrink-0 accent-primary"
                   />
                   <span>
                     {BUYER_ALERT_LABEL}

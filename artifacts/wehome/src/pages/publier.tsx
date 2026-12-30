@@ -422,6 +422,7 @@ export default function PublierPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder={t("publier.description_placeholder")}
+                      aria-label={t("publier.description")}
                       rows={5}
                       className="w-full px-3 py-3 rounded-xl bg-muted/50 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all resize-none"
                     />
@@ -524,7 +525,7 @@ export default function PublierPage() {
 
                 <Link
                   href="/services-pro"
-                  className="inline-block -mt-6 text-sm text-muted-foreground underline hover:text-primary"
+                  className="inline-block -mt-7 py-1 text-sm text-muted-foreground underline hover:text-primary"
                 >
                   {t("publier.pro_link", "Améliorer mes photos (Service Pro)")}
                 </Link>

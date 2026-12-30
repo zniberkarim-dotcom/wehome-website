@@ -745,13 +745,14 @@ export default function BiensPage() {
               </Sheet>
 
               <div className="flex items-center gap-2 flex-wrap min-w-0">
-                <h1 className="text-sm font-semibold text-foreground min-w-0">
+                {/* The real heading is the h1 below the bar; this copy keeps the count in view while scrolling (desktop). */}
+                <p aria-hidden="true" className="hidden sm:block text-sm font-semibold text-foreground min-w-0">
                   {isLoading ? (
                     <span className="text-muted-foreground">{t("biens.searching")}</span>
                   ) : (
                     heading
                   )}
-                </h1>
+                </p>
                 {/* Agent filter badge */}
                 {params.agent_id && filteredAgent && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">
@@ -825,7 +826,10 @@ export default function BiensPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-4">
+            {isLoading ? <span className="text-muted-foreground">{t("biens.searching")}</span> : heading}
+          </h1>
           <PlaceBar params={params} onUpdate={updateParams} />
         </div>
 
