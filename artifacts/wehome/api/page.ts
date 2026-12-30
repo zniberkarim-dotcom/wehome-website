@@ -14,8 +14,9 @@ import {
 /**
  * The public pages of the site for the first byte of HTML: each gets its own title, description, share tags and heading, and the city
  * pages (/acheter/casablanca, /louer/casablanca/maarif) show their real number of listings ("12 biens à louer à Casablanca").
- * vercel.json sends these addresses here; the app (index.html) is served inside, so visitors see no difference. If the listing service
- * cannot answer, the page is served with the app's own tags and a short cache, never an error.
+ * vercel.json sends only robots here (matched on the user-agent, like /api/bien): visitors keep getting index.html straight from the CDN, and
+ * the app sets the same title, description and heading itself. If the listing service cannot answer, the robot gets the app's own tags and
+ * a short cache, never an error.
  */
 export default {
   async fetch(request: Request): Promise<Response> {

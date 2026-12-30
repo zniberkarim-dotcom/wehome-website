@@ -17,15 +17,36 @@
     },
     {
       "source": "/:first(biens|acheter|louer|estimer|publier|financement|network|a-propos|contact|partenaires|services-pro|weoffice|agents|mentions-legales|conditions|confidentialite|cookies)",
-      "destination": "/api/page?path=/:first"
+      "destination": "/api/page?path=/:first",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Applebot|Pinterest|SkypeUriPreview|Embedly|redditbot|vkShare|Snapchat|Viber|Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider).*"
+        }
+      ]
     },
     {
       "source": "/:kind(acheter|louer)/:ville",
-      "destination": "/api/page?kind=:kind&ville=:ville"
+      "destination": "/api/page?kind=:kind&ville=:ville",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Applebot|Pinterest|SkypeUriPreview|Embedly|redditbot|vkShare|Snapchat|Viber|Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider).*"
+        }
+      ]
     },
     {
       "source": "/:kind(acheter|louer)/:ville/:quartier",
-      "destination": "/api/page?kind=:kind&ville=:ville&quartier=:quartier"
+      "destination": "/api/page?kind=:kind&ville=:ville&quartier=:quartier",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Applebot|Pinterest|SkypeUriPreview|Embedly|redditbot|vkShare|Snapchat|Viber|Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider).*"
+        }
+      ]
     },
     {
       "source": "/",
