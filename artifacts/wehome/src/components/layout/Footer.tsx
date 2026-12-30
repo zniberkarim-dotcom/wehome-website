@@ -1,5 +1,6 @@
 import { InstallApp } from "@/components/InstallApp";
 import { CRM_SIGNUP_URL } from "@/lib/pro";
+import { SERVICES_PRO_ENABLED } from "@/lib/features";
 import { Link } from "wouter";
 import { Instagram, Mail, Phone, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -57,11 +58,13 @@ export function Footer() {
                   {t("footer.sell_property")}
                 </Link>
               </li>
-              <li>
-                <Link href="/services-pro" className="inline-block py-1 hover:text-primary transition-colors">
-                  {t("footer.services_pro", "Services Pro pour particuliers")}
-                </Link>
-              </li>
+              {SERVICES_PRO_ENABLED && (
+                <li>
+                  <Link href="/services-pro" className="inline-block py-1 hover:text-primary transition-colors">
+                    {t("footer.services_pro", "Services Pro pour particuliers")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/weoffice" className="inline-block py-1 hover:text-primary transition-colors">
                   {t("footer.weoffice", "WeOffice — Bureaux & entreprises")}

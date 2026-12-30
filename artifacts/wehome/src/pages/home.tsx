@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
 import { StatsBar } from "@/components/home/StatsBar";
 import { lazySection } from "@/components/LazySection";
+import { SERVICES_PRO_ENABLED } from "@/lib/features";
 
 // Everything under the first screen is fetched when the visitor gets close to it, not with the page.
 const FeaturedProperties = lazySection(
@@ -48,7 +49,7 @@ export default function HomePage() {
         <FeaturedProperties />
         <HowItWorks />
         <Services />
-        <BeforeAfter />
+        {SERVICES_PRO_ENABLED && <BeforeAfter />}
         <Ecosystem />
         <PepiteDuMois />
         <WhyChooseUs />

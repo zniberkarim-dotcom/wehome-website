@@ -1,3 +1,4 @@
+import { SERVICES_PRO_ENABLED } from "../src/lib/features.js";
 import { API_URL, clean, escapeHtml, injectListingHead, SITE_URL, slugifyCity, type Listing, type ListingHead } from "./_seo.js";
 
 /**
@@ -11,7 +12,7 @@ export interface PageDef {
   h1: string;
 }
 
-export const PAGES: Record<string, PageDef> = {
+const ALL_PAGES: Record<string, PageDef> = {
   "/biens": {
     title: "Biens immobiliers à vendre et à louer au Maroc | WeHome",
     description: "Tous les biens publiés sur WeHome : appartements, villas, bureaux et terrains à vendre ou à louer, avec photos, prix et contact d'un agent.",
@@ -98,6 +99,21 @@ export const PAGES: Record<string, PageDef> = {
     h1: "Politique relative aux cookies",
   },
 };
+
+/** The pages that exist for robots. /services-pro is there only when the Services Pro switch is on (src/lib/features.ts). */
+export function pagesFor(servicesPro: boolean): Record<string, PageDef> {
+  const pages = { ...ALL_PAGES };
+  if (!servicesPro) delete pages["/services-pro"];
+  return pages;
+}
+
+export const PAGES = pagesFor(SERVICES_PRO_ENABLED);
+
+/** While Services Pro is hidden, its two addresses lead to /publier with a temporary redirect (the page will come back, so never 301). */
+export function servicesProRedirect(path: string | null, servicesPro: boolean = SERVICES_PRO_ENABLED): Response | null {
+  if (servicesPro || (path !== "/services-pro" && path !== "/services")) return null;
+  return new Response(null, { status: 307, headers: { location: "/publier", "cache-control": "public, s-maxage=300" } });
+}
 
 export type Kind = "Vente" | "Location";
 

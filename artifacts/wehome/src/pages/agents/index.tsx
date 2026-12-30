@@ -116,7 +116,7 @@ export default function AgentsPage() {
                   className="absolute top-0 right-0 w-64"
                   delay={0.4}
                   icon={<Wand2 size={18} />}
-                  title={fallback("agents.float_card_1_title", "Photos retouchées IA")}
+                  title={fallback("agents.float_card_1_title", "Annonces vérifiées")}
                   description={fallback(
                     "agents.float_card_1_desc",
                     "Des annonces mieux présentées"
@@ -173,15 +173,15 @@ export default function AgentsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               <BenefitCard
                 icon={<Wand2 size={22} />}
-                title={fallback("agents.benefit_1_title", "Outils IA inclus")}
+                title={fallback("agents.benefit_1_title", "Données de marché")}
                 description={fallback(
                   "agents.benefit_1_desc",
-                  "Retouche photo IA, home staging virtuel et visite 3D pour présenter vos annonces."
+                  "Des données de marché et une estimation gratuite pour conseiller vos vendeurs et présenter vos annonces."
                 )}
                 tags={[
-                  fallback("agents.benefit_1_tag1", "Photos IA"),
-                  fallback("agents.benefit_1_tag2", "Staging virtuel"),
-                  fallback("agents.benefit_1_tag3", "3D"),
+                  fallback("agents.benefit_1_tag1", "Données de marché"),
+                  fallback("agents.benefit_1_tag2", "Annonces vérifiées"),
+                  fallback("agents.benefit_1_tag3", "Estimation gratuite"),
                 ]}
               />
               <BenefitCard

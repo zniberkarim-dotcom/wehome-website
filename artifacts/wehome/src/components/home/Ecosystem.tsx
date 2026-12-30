@@ -47,7 +47,7 @@ const BRANDS: Brand[] = [
     bulletsFallbacks: [
       "Biens premium sélectionnés",
       "Accompagnement personnalisé",
-      "Photos IA, home staging virtuel",
+      "Estimation gratuite en ligne",
     ],
     ctaInternal: {
       href: "/biens",

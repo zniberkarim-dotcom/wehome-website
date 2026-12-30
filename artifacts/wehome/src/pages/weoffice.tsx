@@ -324,10 +324,10 @@ export default function WeOfficePage() {
               />
               <BenefitDark
                 icon={<TrendingUp size={22} />}
-                title={fallback("weoffice.benefit_3_title", "Marketing intégré")}
+                title={fallback("weoffice.benefit_3_title", "Diffusion de votre local")}
                 description={fallback(
                   "weoffice.benefit_3_desc",
-                  "Pour les landlords : photos IA, plans 3D, vidéo drone, diffusion premium. Vos m² deviennent désirables."
+                  "Pour les propriétaires : votre local est présenté sur WeHome et proposé aux entreprises qui nous remettent leur brief."
                 )}
               />
               <BenefitDark

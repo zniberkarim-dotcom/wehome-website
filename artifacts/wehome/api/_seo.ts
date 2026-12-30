@@ -6,6 +6,7 @@
  * JavaScript therefore saw the home page's title and picture on every listing. The functions here return the same index.html with
  * the listing's own tags written into its <head>; the visitor's page, drawn by the app afterwards, is unchanged.
  */
+import { SERVICES_PRO_ENABLED } from "../src/lib/features.js";
 
 export const SITE_URL = "https://www.wehome.ma";
 export const API_URL = "https://crm.wehome.ma";
@@ -255,7 +256,10 @@ export function absolutizeDefaultImages(html: string): string {
 // ── Sitemap ─────────────────────────────────────────────────────────────────
 
 /** Public pages worth indexing. Account, dashboard, forms' success states and redirects are left out on purpose. */
-export const STATIC_PAGES = [
+/** The page shown only when the Services Pro switch is on (src/lib/features.ts). */
+export const SERVICES_PRO_PAGES = ["/services-pro"];
+
+const ALL_STATIC_PAGES = [
   "/",
   "/biens",
   "/acheter",
@@ -276,6 +280,12 @@ export const STATIC_PAGES = [
   "/cookies",
 ];
 
+export function staticPagesFor(servicesPro: boolean): string[] {
+  return ALL_STATIC_PAGES.filter((p) => servicesPro || !SERVICES_PRO_PAGES.includes(p));
+}
+
+export const STATIC_PAGES = staticPagesFor(SERVICES_PRO_ENABLED);
+
 export function slugifyCity(city: string): string {
   return city
     .normalize("NFD")
@@ -287,9 +297,9 @@ export function slugifyCity(city: string): string {
 
 const day = (iso?: string | null) => (iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? iso.slice(0, 10) : undefined);
 
-export function buildSitemap(listings: Listing[], today = new Date().toISOString().slice(0, 10)): string {
+export function buildSitemap(listings: Listing[], today = new Date().toISOString().slice(0, 10), pages: string[] = STATIC_PAGES): string {
   const urls: { loc: string; lastmod?: string; priority: string }[] = [];
-  for (const path of STATIC_PAGES) {
+  for (const path of pages) {
     urls.push({ loc: `${SITE_URL}${path}`, lastmod: today, priority: path === "/" ? "1.0" : "0.6" });
   }
   // City pages only for cities that have something to show: an empty page is a dead end for Google too.

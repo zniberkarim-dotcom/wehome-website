@@ -6,6 +6,7 @@ import {
   pickBestPlace,
   placeHead,
   renderPage,
+  servicesProRedirect,
   staticHead,
   type Kind,
   type PlaceRow,
@@ -22,6 +23,9 @@ export default {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const origin = url.origin;
+    // Services Pro hidden: no need for the app html, answer at once.
+    const redirect = servicesProRedirect(url.searchParams.get("path"));
+    if (redirect) return redirect;
     const html = absolutizeDefaultImages(await fetchAppHtml(origin));
     const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
     const page = (body: string, status = 200, cache = "public, s-maxage=300, stale-while-revalidate=3600") =>
@@ -29,7 +33,8 @@ export default {
     const plain = (status = 200) => page(html || "Page introuvable", status, "public, s-maxage=60");
     if (!html) return plain(503);
 
-    const path = url.searchParams.get("path");
+    const asked = url.searchParams.get("path");
+    const path = asked === "/services" ? "/services-pro" : asked;
     if (path) {
       const def = PAGES[path];
       return def ? page(renderPage(html, staticHead(path, def)), 200, "public, s-maxage=3600, stale-while-revalidate=86400") : plain();
