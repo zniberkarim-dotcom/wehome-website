@@ -10,6 +10,7 @@ import "@/lib/i18n"; // initialise i18next (FR/EN/ZH) — must run before any t(
 import HomePage from "@/pages/home";
 import NotFound from "@/pages/not-found";
 import { PRO_URL } from "@/lib/pro";
+import { SERVICES_PRO_ENABLED } from "@/lib/features";
 
 // Every page except the home page is fetched when the visitor goes there, so the first load carries the shell and the page being asked for.
 const NetworkPage = lazy(() => import("@/pages/network"));
@@ -109,6 +110,10 @@ function RedirectTo({ to }: { to: string }) {
   return null;
 }
 
+function ToPublier() {
+  return <RedirectTo to="/publier" />;
+}
+
 function Router() {
   return (
     <Switch>
@@ -129,8 +134,9 @@ function Router() {
       <Route path="/financement" component={FinancementPage} />
       <Route path="/favoris" component={FavorisPage} />
       <Route path="/partenaires" component={PartenairesPage} />
-      <Route path="/services-pro" component={ServicesProPage} />
-      <Route path="/services" component={ServicesProPage} />
+      {/* Services Pro: hidden while SERVICES_PRO_ENABLED is false (src/lib/features.ts); the visitor lands on /publier. */}
+      <Route path="/services-pro" component={SERVICES_PRO_ENABLED ? ServicesProPage : ToPublier} />
+      <Route path="/services" component={SERVICES_PRO_ENABLED ? ServicesProPage : ToPublier} />
       <Route path="/weoffice" component={WeOfficePage} />
       <Route path="/entreprises" component={WeOfficePage} />
       <Route path="/bureaux" component={WeOfficePage} />

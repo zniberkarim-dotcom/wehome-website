@@ -16,7 +16,11 @@
       "destination": "/api/bien?id=:id"
     },
     {
-      "source": "/:first(biens|acheter|louer|estimer|publier|financement|network|a-propos|contact|partenaires|services-pro|weoffice|agents|mentions-legales|conditions|confidentialite|cookies)",
+      "source": "/:first(services-pro|services)",
+      "destination": "/api/page?path=/:first"
+    },
+    {
+      "source": "/:first(biens|acheter|louer|estimer|publier|financement|network|a-propos|contact|partenaires|weoffice|agents|mentions-legales|conditions|confidentialite|cookies)",
       "destination": "/api/page?path=/:first",
       "has": [
         {

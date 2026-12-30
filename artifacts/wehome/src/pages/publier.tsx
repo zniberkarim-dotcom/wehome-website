@@ -28,6 +28,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
+import { SERVICES_PRO_ENABLED } from "@/lib/features";
 import { PROPERTY_TYPES, submitParticulierProperty, type ParticulierSubmission } from "@/lib/data";
 import {
   MAX_PHOTOS,
@@ -523,12 +524,14 @@ export default function PublierPage() {
                   </div>
                 </FormSection>
 
-                <Link
-                  href="/services-pro"
-                  className="inline-block -mt-7 py-1 text-sm text-muted-foreground underline hover:text-primary"
-                >
-                  {t("publier.pro_link", "Améliorer mes photos (Service Pro)")}
-                </Link>
+                {SERVICES_PRO_ENABLED && (
+                  <Link
+                    href="/services-pro"
+                    className="inline-block -mt-7 py-1 text-sm text-muted-foreground underline hover:text-primary"
+                  >
+                    {t("publier.pro_link", "Améliorer mes photos (Service Pro)")}
+                  </Link>
+                )}
 
                 {/* ── Section 3: vous ───────────────────────────────── */}
                 <FormSection
@@ -803,14 +806,16 @@ function SuccessState({ onPublishAnother }: { onPublishAnother: () => void }) {
         </a>
       </p>
 
-      <p className="mt-4">
-        <Link
-          href="/services-pro"
-          className="text-sm text-muted-foreground underline hover:text-primary"
-        >
-          {t("publier.pro_link", "Améliorer mes photos (Service Pro)")}
-        </Link>
-      </p>
+      {SERVICES_PRO_ENABLED && (
+        <p className="mt-4">
+          <Link
+            href="/services-pro"
+            className="text-sm text-muted-foreground underline hover:text-primary"
+          >
+            {t("publier.pro_link", "Améliorer mes photos (Service Pro)")}
+          </Link>
+        </p>
+      )}
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
         <Link
