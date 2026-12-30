@@ -42,7 +42,14 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { PlaceSearch } from "@/components/geo/PlaceSearch";
-import { EMPTY_PLACE, fetchPlaceByKey, fetchPlaces, placeKey, type PlaceValue } from "@/lib/geo";
+import {
+  EMPTY_PLACE,
+  fetchPlaces,
+  placeKey,
+  placeUrl,
+  resolvePlaceKey,
+  type PlaceValue,
+} from "@/lib/geo";
 
 const SORT_KEYS = [
   { value: "recent", labelKey: "biens.sort_recent" },
@@ -94,7 +101,7 @@ function toggleInArray<T>(arr: T[] | undefined, value: T): T[] | undefined {
 function usePlace(key: string | undefined, transaction?: FilterParams["transaction"]) {
   return useQuery({
     queryKey: ["geo", "place", key ?? "", transaction ?? ""],
-    queryFn: () => fetchPlaceByKey(key!, transaction),
+    queryFn: () => resolvePlaceKey(key!, transaction),
     enabled: !!key,
     staleTime: 5 * 60_000,
   });
@@ -638,6 +645,14 @@ export default function BiensPage() {
   };
   const page = params.page ?? 1;
   const { data: placeNow } = usePlace(params.place, params.transaction);
+  // A short address (/acheter/casablanca/anfa) is replaced by the real one (/acheter/casablanca/anfa-anfa-superieur) before searching.
+  const canonicalKey = placeNow ? placeKey(placeNow) : undefined;
+  const redirecting = !!routeKey && !!canonicalKey && canonicalKey !== routeKey;
+  useEffect(() => {
+    if (redirecting && canonicalKey) {
+      navigate(`${placeUrl(canonicalKey, params.transaction)}${search ? `?${search}` : ""}`, { replace: true });
+    }
+  }, [redirecting, canonicalKey]);
   useEffect(() => {
     const what =
       params.transaction === "Location"
@@ -652,11 +667,12 @@ export default function BiensPage() {
 
   const {
     data: result,
-    isLoading,
+    isLoading: resultsLoading,
     isError,
   } = useQuery({
     queryKey: ["properties", search, params.transaction, params.place],
     queryFn: () => fetchProperties(params),
+    enabled: !redirecting,
   });
 
   // Fetch agent name when filtering by agent_id
@@ -666,6 +682,7 @@ export default function BiensPage() {
     enabled: !!params.agent_id,
   });
 
+  const isLoading = resultsLoading || redirecting;
   const properties = result?.data ?? [];
   const total = result?.total ?? 0;
 

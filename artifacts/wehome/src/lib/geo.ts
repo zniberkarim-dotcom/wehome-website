@@ -154,6 +154,36 @@ export async function fetchPlaceByKey(
 }
 
 /**
+ * The best quartier for a short address part ("anfa"), among the candidates the CRM returned for that text.
+ * An exact spelling wins (the one with the most listings if several); else a name that starts with the text, if only one does;
+ * else the only candidate. Anything else is ambiguous: null, so the page says it does not know the place instead of guessing.
+ */
+export function pickBestPlace(candidates: Place[], query: string): Place | null {
+  const q = normalizePlace(query.replace(/-/g, " "));
+  if (!q || candidates.length === 0) return null;
+  const exact = candidates.filter(
+    (p) => (p.matched_on ? normalizePlace(p.matched_on) === q : false) || normalizePlace(p.name) === q
+  );
+  if (exact.length > 0) return [...exact].sort((a, b) => b.listings - a.listings)[0];
+  const prefix = candidates.filter((p) => normalizePlace(p.name).startsWith(q));
+  if (prefix.length === 1) return prefix[0];
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
+/**
+ * A place from a clean URL key, also when the quartier part is only a short form: /acheter/casablanca/anfa finds
+ * "anfa-anfa-superieur". The caller then replaces the address by the real one (placeKey of the result).
+ */
+export async function resolvePlaceKey(key: string, transaction?: Transaction): Promise<Place | null> {
+  const exact = await fetchPlaceByKey(key, transaction);
+  if (exact) return exact;
+  const [city, quartier] = key.split("/");
+  if (!city || !quartier) return null;
+  const candidates = await fetchPlaces({ q: quartier.replace(/-/g, " "), city, kind: "quartier", limit: 8 });
+  return pickBestPlace(candidates, quartier);
+}
+
+/**
  * Tell the CRM that a form saved a place it does not know, so a person reviews it. Fire and forget:
  * a failed flag must never fail the visitor's submission. Only a short place string is sent.
  */
