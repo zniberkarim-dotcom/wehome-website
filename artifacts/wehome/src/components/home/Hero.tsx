@@ -243,7 +243,7 @@ export function Hero() {
           sizes="100vw"
           fetchPriority="high"
           decoding="async"
-          alt="Villa de luxe avec piscine"
+          alt={t("hero.alt")}
           className="w-full h-full object-cover object-center"
           loading="eager"
         />

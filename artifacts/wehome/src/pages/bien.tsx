@@ -130,7 +130,7 @@ export default function BienPage() {
     const where = property.location ? ` — ${property.location}` : "";
     return setPageMeta({
       title: `${property.title}${where} | WeHome`,
-      description: `${property.title}${where}. ${property.transaction === "Location" ? "À louer" : "À vendre"} sur WeHome.`,
+      description: `${property.title}${where}. ${property.transaction === "Location" ? t("bien.a_louer") : t("bien.a_vendre")} sur WeHome.`,
     });
   }, [property]);
 
@@ -188,9 +188,9 @@ export default function BienPage() {
         <main className="flex-grow pt-24 pb-16 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl font-display font-bold text-foreground mb-4">
-              Bien introuvable
+              {t("bien.bien_introuvable")}
             </h1>
-            <p className="text-muted-foreground mb-8">Ce bien n'existe pas ou a été retiré.</p>
+            <p className="text-muted-foreground mb-8">{t("bien.ce_bien_n_existe")}</p>
             <Link
               href="/biens"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors"
@@ -242,7 +242,7 @@ export default function BienPage() {
       setRdvError(
         isFormLimitError(err)
           ? formLimitMessage()
-          : "Votre demande n'a pas pu être envoyée. Vérifiez vos informations et réessayez, ou appelez-nous."
+          : t("bien.votre_demande_n_a")
       );
     } finally {
       setRdvLoading(false);
@@ -268,7 +268,7 @@ export default function BienPage() {
         await recordFinancingConsent(formPhone, FINANCING_SOURCES.listing);
       setFormSuccess(true);
     } catch (err) {
-      setFormError(isFormLimitError(err) ? formLimitMessage() : "Erreur lors de l'envoi. Veuillez réessayer.");
+      setFormError(isFormLimitError(err) ? formLimitMessage() : t("bien.erreur_lors_de_l"));
     } finally {
       setFormLoading(false);
     }
@@ -445,7 +445,7 @@ export default function BienPage() {
                 )}
                 {property.isPepite && (
                   <span className="px-4 py-1.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-bold rounded-lg shadow-md uppercase tracking-wide flex items-center gap-1.5">
-                    ★ Pépite du mois
+                    {t("bien.pepite_du_mois")}
                   </span>
                 )}
                 <span className="px-4 py-1.5 bg-white/90 backdrop-blur-sm text-foreground text-sm font-bold rounded-lg shadow-sm">
@@ -497,11 +497,11 @@ export default function BienPage() {
                       <>
                         {formatMAD(property.price)}
                         {property.isRental && (
-                          <span className="text-xl font-medium text-muted-foreground">/mois</span>
+                          <span className="text-xl font-medium text-muted-foreground">{t("bien.mois")}</span>
                         )}
                       </>
                     ) : (
-                      <span className="text-2xl">{property.priceLabel || "Prix sur demande"}</span>
+                      <span className="text-2xl">{property.priceLabel || t("bien.prix_sur_demande")}</span>
                     )}
                   </div>
                   {hasPrice && property.priceLabel && (
@@ -581,7 +581,7 @@ export default function BienPage() {
                 {property.description && (
                   <div>
                     <h2 className="text-xl font-display font-bold text-foreground mb-4">
-                      Description
+                      {t("bien.description")}
                     </h2>
                     <ListingDescription
                       text={property.description}
@@ -594,10 +594,10 @@ export default function BienPage() {
                 {!property.isRental && hasPrice && (
                   <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm">
                     <h2 className="text-xl font-display font-bold text-foreground mb-1">
-                      Estimer votre financement
+                      {t("bien.estimer_votre_financement")}
                     </h2>
                     <p className="text-sm text-muted-foreground mb-6">
-                      Combien coûterait ce bien chaque mois ? Ajustez l'apport, la durée et le taux.
+                      {t("bien.combien_couterait_ce_bien")}
                     </p>
                     <MortgageCalculator initialPrix={property.price} compact />
                   </div>
@@ -608,11 +608,11 @@ export default function BienPage() {
               <div className="lg:col-span-1">
                 <div className="sticky top-28 bg-card border border-border rounded-3xl p-8 shadow-lg space-y-6">
                   <div>
-                    <p className="text-sm text-muted-foreground mb-1">Prix</p>
+                    <p className="text-sm text-muted-foreground mb-1">{t("bien.prix")}</p>
                     <p className="text-2xl font-display font-bold text-primary">
-                      {hasPrice ? formatMAD(property.price) : property.priceLabel || "Sur demande"}
+                      {hasPrice ? formatMAD(property.price) : property.priceLabel || t("bien.sur_demande")}
                       {hasPrice && property.isRental && (
-                        <span className="text-base font-medium text-muted-foreground">/mois</span>
+                        <span className="text-base font-medium text-muted-foreground">{t("bien.mois_2")}</span>
                       )}
                     </p>
                   </div>
@@ -645,7 +645,7 @@ export default function BienPage() {
                           <p className="font-display font-bold text-foreground text-lg leading-tight">
                             {agentData.prenom} {agentData.nom}
                           </p>
-                          <p className="text-sm text-primary font-semibold mt-0.5">Agent WeHome</p>
+                          <p className="text-sm text-primary font-semibold mt-0.5">{t("bien.agent_wehome")}</p>
                           {agentData.specialites && agentData.specialites.length > 0 && (
                             <div className="flex flex-wrap justify-center gap-1 mt-2">
                               {agentData.specialites.slice(0, 3).map((s) => (
@@ -694,7 +694,7 @@ export default function BienPage() {
                             className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-border text-foreground/70 font-semibold text-xs hover:border-primary hover:text-primary transition-colors"
                           >
                             <Mail size={14} />
-                            Email
+                            {t("bien.email")}
                           </a>
                         </div>
                         <button
@@ -706,7 +706,7 @@ export default function BienPage() {
                           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-primary/40 bg-primary/5 text-primary font-semibold text-sm hover:bg-primary hover:text-white transition-colors"
                         >
                           <Calendar size={15} />
-                          Prendre rendez-vous
+                          {t("bien.prendre_rendez_vous")}
                         </button>
                       </div>
 
@@ -716,7 +716,7 @@ export default function BienPage() {
                         className="flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
                       >
                         <ExternalLink size={12} />
-                        Voir le profil complet
+                        {t("bien.voir_le_profil_complet")}
                       </Link>
 
                       <hr className="border-border" />
@@ -734,7 +734,7 @@ export default function BienPage() {
                           <p className="font-display font-bold text-foreground text-base">
                             {property.agent}
                           </p>
-                          <p className="text-sm text-primary font-semibold mt-0.5">Agent WeHome</p>
+                          <p className="text-sm text-primary font-semibold mt-0.5">{t("bien.agent_wehome_2")}</p>
                         </div>
                       </div>
                       <div className="space-y-2">
@@ -766,7 +766,7 @@ export default function BienPage() {
                             className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-primary/40 bg-primary/5 text-primary font-semibold text-xs hover:bg-primary hover:text-white transition-colors"
                           >
                             <Calendar size={14} />
-                            RDV
+                            {t("bien.rdv")}
                           </button>
                         </div>
                       </div>
@@ -779,20 +779,20 @@ export default function BienPage() {
                       <div className="text-center py-4">
                         <CheckCircle size={40} className="text-green-500 mx-auto mb-3" />
                         <p className="font-display font-bold text-foreground text-lg mb-1">
-                          Message envoyé !
+                          {t("bien.message_envoye")}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          Notre équipe vous contactera très prochainement.
+                          {t("bien.notre_equipe_vous_contactera")}
                         </p>
                       </div>
                     </SuccessAnchor>
                   ) : (
                     <div>
                       <h3 className="font-display font-bold text-foreground mb-1">
-                        Contactez WeHome
+                        {t("bien.contactez_wehome")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-5">
-                        Intéressé par ce bien ? Laissez-nous vos coordonnées.
+                        {t("bien.interesse_par_ce_bien")}
                       </p>
 
                       <form onSubmit={handleContactSubmit} className="space-y-3">
@@ -801,7 +801,7 @@ export default function BienPage() {
                           required
                           value={formName}
                           onChange={(e) => setFormName(e.target.value)}
-                          placeholder="Votre nom *"
+                          placeholder={t("bien.votre_nom")}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                         />
                         <input
@@ -809,20 +809,20 @@ export default function BienPage() {
                           required
                           value={formPhone}
                           onChange={(e) => setFormPhone(e.target.value)}
-                          placeholder="Téléphone *"
+                          placeholder={t("bien.telephone")}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                         />
                         <input
                           type="email"
                           value={formEmail}
                           onChange={(e) => setFormEmail(e.target.value)}
-                          placeholder="Email (optionnel)"
+                          placeholder={t("bien.email_optionnel")}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                         />
                         <textarea
                           value={formMessage}
                           onChange={(e) => setFormMessage(e.target.value)}
-                          placeholder="Votre message..."
+                          placeholder={t("bien.votre_message")}
                           rows={3}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium resize-none"
                         />
@@ -841,7 +841,7 @@ export default function BienPage() {
                           ) : (
                             <Send size={18} />
                           )}
-                          {formLoading ? "Envoi en cours..." : "Envoyer"}
+                          {formLoading ? t("bien.envoi_en_cours") : "Envoyer"}
                         </button>
 
                         <a
@@ -861,7 +861,7 @@ export default function BienPage() {
 
                   <div className="text-center">
                     <p className="text-xs text-muted-foreground">
-                      Référence: {property.reference ?? property.id}
+                      {t("bien.reference")} {property.reference ?? property.id}
                     </p>
                   </div>
                 </div>
@@ -883,7 +883,7 @@ export default function BienPage() {
       >
         <DialogContent className="sm:max-w-md rounded-3xl flex flex-col gap-0 p-0 overflow-hidden">
           <DialogHeader className="px-6 pt-6 pb-3">
-            <DialogTitle className="font-display text-xl">Demander une visite</DialogTitle>
+            <DialogTitle className="font-display text-xl">{t("bien.demander_une_visite")}</DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
               {property?.title} — {property?.location}
             </DialogDescription>
@@ -894,15 +894,15 @@ export default function BienPage() {
               <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle size={28} className="text-green-600" />
               </div>
-              <p className="font-display font-bold text-foreground text-lg mb-2">Demande envoyée !</p>
+              <p className="font-display font-bold text-foreground text-lg mb-2">{t("bien.demande_envoyee")}</p>
               <p className="text-sm text-muted-foreground">
-                Votre conseiller vous contactera pour confirmer l'un de vos créneaux.
+                {t("bien.votre_conseiller_vous_contactera")}
               </p>
               <button
                 onClick={() => setRdvOpen(false)}
                 className="mt-5 px-6 py-2.5 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition-colors"
               >
-                Fermer
+                {t("bien.fermer")}
               </button>
             </div>
           ) : (
@@ -910,7 +910,7 @@ export default function BienPage() {
               <div className="flex-1 min-h-0 overflow-y-auto px-6 pb-4 space-y-4">
               <fieldset>
                 <legend className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
-                  Vos créneaux (jusqu'à {MAX_SLOTS}) *
+                  {t("bien.slots_legend", { max: MAX_SLOTS })}
                 </legend>
                 <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                   {slotDays.map((d) => (
@@ -943,7 +943,7 @@ export default function BienPage() {
                   ))}
                 </div>
                 <p className="mt-1.5 text-xs text-muted-foreground">
-                  Choisissez les moments qui vous arrangent : votre conseiller en confirmera un.
+                  {t("bien.choisissez_les_moments_qui")}
                 </p>
               </fieldset>
               <input
@@ -959,21 +959,21 @@ export default function BienPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
-                  Votre nom *
+                  {t("bien.votre_nom_2")}
                 </label>
                 <input
                   type="text"
                   required
                   value={rdvName}
                   onChange={(e) => setRdvName(e.target.value)}
-                  placeholder="Prénom et nom"
+                  placeholder={t("bien.prenom_et_nom")}
                   className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
-                  Téléphone *
+                  {t("bien.telephone_2")}
                 </label>
                 <input
                   type="tel"
@@ -987,7 +987,7 @@ export default function BienPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
-                  Email (optionnel)
+                  {t("bien.email_optionnel_2")}
                 </label>
                 <input
                   type="email"
@@ -1020,7 +1020,7 @@ export default function BienPage() {
               <div className="shrink-0 border-t bg-background px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
                 {rdvError && <p className="mb-2 text-xs text-destructive">{rdvError}</p>}
                 {rdvSlots.length === 0 && (
-                  <p className="mb-2 text-xs text-muted-foreground">Choisissez au moins un créneau.</p>
+                  <p className="mb-2 text-xs text-muted-foreground">{t("bien.choisissez_au_moins_un")}</p>
                 )}
                 <button
                   type="submit"
@@ -1032,7 +1032,7 @@ export default function BienPage() {
                   ) : (
                     <Calendar size={18} />
                   )}
-                  {rdvLoading ? "Envoi en cours..." : "Envoyer la demande"}
+                  {rdvLoading ? t("bien.envoi_en_cours_2") : t("bien.envoyer_la_demande")}
                 </button>
               </div>
             </form>

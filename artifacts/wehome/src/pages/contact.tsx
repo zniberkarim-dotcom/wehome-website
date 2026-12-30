@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { useFieldControl } from "@/components/forms/fieldId";
 import { motion } from "framer-motion";
@@ -54,6 +55,7 @@ function toNum(v: string): number | null {
 }
 
 export default function ContactPage() {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -83,7 +85,7 @@ export default function ContactPage() {
     e.preventDefault();
     setError("");
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setError("Merci de compléter tous les champs obligatoires.");
+      setError(t("contact.merci_de_completer_tous"));
       return;
     }
     if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -133,7 +135,7 @@ export default function ContactPage() {
           ? formLimitMessage()
           : err instanceof Error
           ? `Erreur : ${err.message}`
-          : "Impossible d'envoyer votre message. Réessayez ou contactez-nous sur WhatsApp."
+          : t("contact.impossible_d_envoyer_votre")
       );
     } finally {
       setLoading(false);
@@ -150,10 +152,10 @@ export default function ContactPage() {
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_30%,white_0%,transparent_50%),radial-gradient(circle_at_80%_70%,white_0%,transparent_50%)]" />
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-6xl font-display font-bold leading-tight">
-              Parlons de votre projet
+              {t("contact.parlons_de_votre_projet")}
             </h1>
             <p className="text-lg md:text-xl mt-5 opacity-95 leading-relaxed max-w-2xl mx-auto">
-              Une question, un projet, une opportunité ? Nous vous recontactons rapidement.
+              {t("contact.une_question_un_projet")}
             </p>
           </div>
         </section>
@@ -176,11 +178,10 @@ export default function ContactPage() {
                       <CheckCircle2 size={40} />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-                      Message envoyé !
+                      {t("contact.message_envoye")}
                     </h2>
                     <p className="text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
-                      Merci pour votre message. Nous vous recontactons rapidement à l'adresse
-                      indiquée.
+                      {t("contact.merci_pour_votre_message")}
                     </p>
                     <button
                       onClick={() => {
@@ -194,7 +195,7 @@ export default function ContactPage() {
                       }}
                       className="mt-6 px-6 py-2.5 rounded-[6px] font-semibold text-sm border-2 border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
                     >
-                      Envoyer un autre message
+                      {t("contact.envoyer_un_autre_message")}
                     </button>
                   </motion.div>
                 </SuccessAnchor>
@@ -202,16 +203,15 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <h2 className="text-2xl font-display font-bold text-foreground">
-                      Écrivez-nous
+                      {t("contact.ecrivez_nous")}
                     </h2>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Tous les champs marqués d'un <span className="text-destructive">*</span> sont
-                      obligatoires.
+                      {t("contact.tous_les_champs_marques")} <span className="text-destructive">*</span> {t("contact.sont_obligatoires")}
                     </p>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <Field label="Nom complet" required>
+                    <Field label={t("contact.nom_complet")} required>
                       <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -219,7 +219,7 @@ export default function ContactPage() {
                         className={inputCx}
                       />
                     </Field>
-                    <Field label="Email" required>
+                    <Field label={t("contact.email")} required>
                       <input
                         type="email"
                         value={email}
@@ -231,7 +231,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <Field label="Téléphone (optionnel)">
+                    <Field label={t("contact.telephone_optionnel")}>
                       <input
                         type="tel"
                         value={phone}
@@ -240,7 +240,7 @@ export default function ContactPage() {
                         className={inputCx}
                       />
                     </Field>
-                    <Field label="Sujet" required>
+                    <Field label={t("contact.sujet")} required>
                       <select
                         value={subject}
                         onChange={(e) => setSubject(e.target.value as (typeof SUBJECTS)[number])}
@@ -248,14 +248,14 @@ export default function ContactPage() {
                       >
                         {SUBJECTS.map((s) => (
                           <option key={s} value={s}>
-                            {s}
+                            {t(`contact.subject_${SUBJECTS.indexOf(s)}`)}
                           </option>
                         ))}
                       </select>
                     </Field>
                   </div>
 
-                  <Field label="Ville ou quartier concerné (optionnel)">
+                  <Field label={t("contact.ville_ou_quartier_concerne")}>
                     <PlaceSearch
                       mode="any"
                       allowFree
@@ -268,7 +268,7 @@ export default function ContactPage() {
 
                   {searchKind && (
                     <div className="grid sm:grid-cols-2 gap-4" data-testid="contact-search-fields">
-                      <Field label="Chambres (min / max)">
+                      <Field label={t("contact.chambres_min_max")}>
                         <div className="flex gap-2">
                           <input
                             type="number"
@@ -277,8 +277,8 @@ export default function ContactPage() {
                             inputMode="numeric"
                             value={bedMin}
                             onChange={(e) => setBedMin(e.target.value)}
-                            placeholder="min"
-                            aria-label="Chambres minimum"
+                            placeholder={t("contact.min")}
+                            aria-label={t("contact.chambres_minimum")}
                             className={inputCx}
                           />
                           <input
@@ -288,8 +288,8 @@ export default function ContactPage() {
                             inputMode="numeric"
                             value={bedMax}
                             onChange={(e) => setBedMax(e.target.value)}
-                            placeholder="max"
-                            aria-label="Chambres maximum"
+                            placeholder={t("contact.max")}
+                            aria-label={t("contact.chambres_maximum")}
                             className={inputCx}
                           />
                         </div>
@@ -297,8 +297,8 @@ export default function ContactPage() {
                       <Field
                         label={
                           searchKind === "achat"
-                            ? "Budget (MAD, min / max)"
-                            : "Loyer par mois (MAD, min / max)"
+                            ? t("contact.budget_min_max")
+                            : t("contact.loyer_par_mois_mad")
                         }
                       >
                         <div className="flex gap-2">
@@ -308,8 +308,8 @@ export default function ContactPage() {
                             inputMode="numeric"
                             value={budMin}
                             onChange={(e) => setBudMin(e.target.value)}
-                            placeholder="min"
-                            aria-label="Budget minimum"
+                            placeholder={t("contact.min_2")}
+                            aria-label={t("contact.budget_minimum")}
                             className={inputCx}
                           />
                           <input
@@ -318,13 +318,13 @@ export default function ContactPage() {
                             inputMode="numeric"
                             value={budMax}
                             onChange={(e) => setBudMax(e.target.value)}
-                            placeholder="max"
-                            aria-label="Budget maximum"
+                            placeholder={t("contact.max_2")}
+                            aria-label={t("contact.budget_maximum")}
                             className={inputCx}
                           />
                         </div>
                       </Field>
-                      <Field label="Surface minimum (m²)">
+                      <Field label={t("contact.surface_minimum_m")}>
                         <input
                           type="number"
                           min={0}
@@ -336,8 +336,7 @@ export default function ContactPage() {
                         />
                       </Field>
                       <p className="text-xs text-foreground/60 self-end pb-2">
-                        Votre numéro de téléphone nous permet de vous rappeler avec des biens
-                        adaptés.
+                        {t("contact.votre_numero_de_telephone")}
                       </p>
                       <label className="sm:col-span-2 flex items-start gap-2.5 text-sm text-foreground/80 cursor-pointer">
                         <input
@@ -356,11 +355,11 @@ export default function ContactPage() {
                     </div>
                   )}
 
-                  <Field label="Votre message" required>
+                  <Field label={t("contact.votre_message")} required>
                     <textarea
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Décrivez votre projet ou votre question…"
+                      placeholder={t("contact.decrivez_votre_projet_ou")}
                       rows={6}
                       className={`${inputCx} resize-none`}
                     />
@@ -387,12 +386,12 @@ export default function ContactPage() {
                     {loading ? (
                       <>
                         <Loader2 size={18} className="animate-spin" />
-                        Envoi en cours…
+                        {t("contact.envoi_en_cours")}
                       </>
                     ) : (
                       <>
                         <Send size={18} />
-                        Envoyer le message
+                        {t("contact.envoyer_le_message")}
                       </>
                     )}
                   </button>
@@ -403,11 +402,11 @@ export default function ContactPage() {
             {/* Coordonnées */}
             <aside className="lg:col-span-2 space-y-6">
               <div className="bg-card border border-border rounded-3xl p-6 shadow-sm space-y-5">
-                <h3 className="font-display font-bold text-foreground text-lg">Nos coordonnées</h3>
+                <h3 className="font-display font-bold text-foreground text-lg">{t("contact.nos_coordonnees")}</h3>
 
                 <InfoRow
                   icon={<Phone size={18} />}
-                  title="Téléphone / WhatsApp"
+                  title={t("contact.telephone_whatsapp")}
                   body={
                     <a
                       href="tel:+212653535156"
@@ -419,7 +418,7 @@ export default function ContactPage() {
                 />
                 <InfoRow
                   icon={<Mail size={18} />}
-                  title="Email"
+                  title={t("contact.email_2")}
                   body={
                     <a
                       href="mailto:contact@wehome.ma"
@@ -431,20 +430,20 @@ export default function ContactPage() {
                 />
                 <InfoRow
                   icon={<MapPin size={18} />}
-                  title="Adresse"
+                  title={t("contact.adresse")}
                   body={
                     <span className="text-sm text-foreground/80">
                       Boulevard Mohammed V<br />
-                      Casablanca, Maroc
+                      {t("contact.casablanca_maroc")}
                     </span>
                   }
                 />
                 <InfoRow
                   icon={<Clock size={18} />}
-                  title="Horaires"
+                  title={t("contact.horaires")}
                   body={
                     <span className="text-sm text-foreground/80">
-                      Lundi – Samedi
+                      {t("contact.lundi_samedi")}
                       <br />
                       9h – 19h
                     </span>
@@ -459,7 +458,7 @@ export default function ContactPage() {
                 className="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-2xl bg-[#25D366] text-white font-bold shadow-lg shadow-[#25D366]/20 hover:shadow-xl hover:shadow-[#25D366]/30 hover:-translate-y-0.5 transition-all"
               >
                 <MessageCircle size={20} />
-                Discutons sur WhatsApp
+                {t("contact.discutons_sur_whatsapp")}
               </a>
             </aside>
           </div>

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
@@ -57,193 +59,194 @@ interface SalePack {
   featured?: boolean;
 }
 
-const SALE_PACKS: SalePack[] = [
+const salePacks = (t: TFunction): SalePack[] => [
   {
     key: "essentiel",
     name: "Essentiel",
     price: "2 990 MAD",
-    tagline: "Le minimum pour ne plus vendre avec 3 photos floues.",
+    tagline: t("svcpro.le_minimum_pour_ne"),
     icon: Camera,
     features: [
-      "15 photos IA retouchées (luminosité, ciel, perspective)",
-      "Home staging virtuel sur 5 pièces",
-      "Plan 2D du bien",
-      "Annonce rédigée par un pro de l'immobilier",
-      "Diffusion sur WeHome + 2 portails",
-      "Mise en ligne sous 48h",
+      t("svcpro.15_photos_ia_retouchees"),
+      t("svcpro.home_staging_virtuel_sur"),
+      t("svcpro.plan_2d_du_bien"),
+      t("svcpro.annonce_redigee_par_un"),
+      t("svcpro.diffusion_sur_wehome_2"),
+      t("svcpro.mise_en_ligne_sous"),
     ],
-    cta: "Choisir Essentiel",
+    cta: t("svcpro.choisir_essentiel"),
   },
   {
     key: "signature",
     name: "Signature",
     price: "6 990 MAD",
-    tagline: "Niveau agence, sans la commission.",
-    highlight: "Le plus choisi",
+    tagline: t("svcpro.niveau_agence_sans_la"),
+    highlight: t("svcpro.le_plus_choisi"),
     icon: Crown,
     featured: true,
     features: [
-      "Tout l'Essentiel",
+      t("svcpro.tout_l_essentiel"),
       "Visite 3D immersive (type Matterport)",
-      "Vidéo drone si bien avec extérieur",
-      "Estimation pro avec analyse comparative du quartier",
-      "Diffusion étendue : 5 à 7 portails (Avito, Sarouty, Mubawab, etc.)",
-      "Badge « Bien Vérifié WeHome » + mise en avant 30 jours",
-      "Mise en ligne sous 72h",
+      t("svcpro.video_drone_si_bien"),
+      t("svcpro.estimation_pro_avec_analyse"),
+      t("svcpro.diffusion_etendue_5_a"),
+      t("svcpro.badge_bien_verifie_wehome"),
+      t("svcpro.mise_en_ligne_sous_2"),
     ],
-    cta: "Choisir Signature",
+    cta: t("svcpro.choisir_signature"),
   },
   {
     key: "conciergerie",
     name: "Conciergerie",
     price: "14 990 MAD",
-    priceDetail: "+ 0,5 % à la signature",
-    tagline: "Vous voulez vendre, pas devenir agent immobilier. On prend tout en main.",
+    priceDetail: t("svcpro.0_5_a_la"),
+    tagline: t("svcpro.vous_voulez_vendre_pas"),
     icon: Award,
     features: [
       "Tout Signature",
-      "Gestion complète des visites par un agent WeHome",
-      "Qualification et filtrage des acheteurs",
-      "Négociation menée par notre équipe",
-      "Accompagnement jusqu'à la signature notaire",
-      "Garantie résultat : vendu en 90 jours ou remboursement partiel",
-      "Suivi WhatsApp dédié 7j/7",
+      t("svcpro.gestion_complete_des_visites"),
+      t("svcpro.qualification_et_filtrage_des"),
+      t("svcpro.negociation_menee_par_notre"),
+      t("svcpro.accompagnement_jusqu_a_la"),
+      t("svcpro.garantie_resultat_vendu_en"),
+      t("svcpro.suivi_whatsapp_dedie_7j"),
     ],
     cta: "Demander Conciergerie",
   },
 ];
 
-const RENTAL_PACKS: SalePack[] = [
+const rentalPacks = (t: TFunction): SalePack[] => [
   {
     key: "location-express",
     name: "Location Express",
     price: "1 990 MAD",
-    tagline: "Pour louer vite, au bon prix, avec un dossier propre.",
+    tagline: t("svcpro.pour_louer_vite_au"),
     icon: Home,
     features: [
-      "10 photos IA retouchées",
-      "Home staging virtuel sur 3 pièces",
-      "Annonce rédigée + diffusion WeHome + 2 portails",
-      "Mise en ligne sous 48h",
+      t("svcpro.10_photos_ia_retouchees"),
+      t("svcpro.home_staging_virtuel_sur_2"),
+      t("svcpro.annonce_redigee_diffusion_wehome"),
+      t("svcpro.mise_en_ligne_sous_3"),
     ],
-    cta: "Choisir Express",
+    cta: t("svcpro.choisir_express"),
   },
   {
     key: "location-cle-en-main",
     name: "Location Clé en Main",
     price: "3 990 MAD",
-    priceDetail: "+ 50 % du 1er mois de loyer",
-    tagline: "On s'occupe de tout, jusqu'à la signature du bail.",
+    priceDetail: t("svcpro.50_du_1er_mois"),
+    tagline: t("svcpro.on_s_occupe_de"),
     icon: Key,
     features: [
       "Tout Express",
-      "Visite 3D + vidéo verticale (Reels)",
-      "Gestion des visites et tri des candidats locataires",
-      "Vérification dossier locataire (employeur, garant, revenus)",
-      "Rédaction du bail conforme loi 67-12",
-      "Diffusion étendue 5+ portails",
+      t("svcpro.visite_3d_video_verticale"),
+      t("svcpro.gestion_des_visites_et"),
+      t("svcpro.verification_dossier_locataire_employeur"),
+      t("svcpro.redaction_du_bail_conforme"),
+      t("svcpro.diffusion_etendue_5_portails"),
     ],
-    cta: "Choisir Clé en Main",
+    cta: t("svcpro.choisir_cle_en_main"),
   },
 ];
 
-const PROCESS_STEPS = [
+const processSteps = (t: TFunction) => [
   {
     icon: MessageCircle,
-    title: "Vous nous contactez",
-    desc: "Formulaire ou WhatsApp. Nous vous recontactons rapidement.",
+    title: t("svcpro.vous_nous_contactez"),
+    desc: t("svcpro.formulaire_ou_whatsapp_nous"),
   },
   {
     icon: Camera,
-    title: "Shooting + visite 3D",
-    desc: "Notre équipe passe chez vous. Photos, 3D, drone si besoin. 1h sur place.",
+    title: t("svcpro.shooting_visite_3d"),
+    desc: t("svcpro.notre_equipe_passe_chez"),
   },
   {
     icon: Wand2,
-    title: "Magie IA + mise en ligne",
-    desc: "Retouches, home staging virtuel, rédaction. En ligne sous 48-72h.",
+    title: t("svcpro.magie_ia_mise_en"),
+    desc: t("svcpro.retouches_home_staging_virtuel"),
   },
   {
     icon: Eye,
-    title: "Visiteurs qualifiés",
-    desc: "Vous recevez les contacts. Pour Conciergerie, on gère les visites pour vous.",
+    title: t("svcpro.visiteurs_qualifies"),
+    desc: t("svcpro.vous_recevez_les_contacts"),
   },
 ];
 
-const FAQ_ITEMS = [
+const faqItems = (t: TFunction) => [
   {
-    q: "En quoi vous êtes différents d'une agence classique à 2,5 % ?",
-    a: "Une agence à 2,5 % sur une vente à 2M MAD vous coûte 50 000 MAD. Notre pack Conciergerie sur la même vente revient à 14 990 + 10 000 = ~25 000 MAD au total. Vous économisez 25 000 MAD, et vous avez exactement le même niveau de service : photos pro, visites gérées, négociation, accompagnement notaire. La seule différence : on facture le travail, pas un pourcentage déguisé.",
+    q: t("svcpro.en_quoi_vous_etes"),
+    a: t("svcpro.une_agence_a_2"),
   },
   {
-    q: "Comment vos photos IA peuvent être de qualité équivalente à un photographe pro ?",
-    a: "Nos retouches utilisent les outils utilisés par les agences haut de gamme aux États-Unis et en Europe : correction de luminosité, ciel remplacé, perspective redressée, encombrement enlevé. Pour le home staging virtuel, on ajoute du mobilier moderne dans des pièces vides ou mal meublées, ce qui peut augmenter le prix de vente perçu de 5 à 10 %. C'est légal et standard, à condition d'indiquer « visualisation » dans l'annonce, ce qu'on fait systématiquement.",
+    q: t("svcpro.comment_vos_photos_ia"),
+    a: t("svcpro.nos_retouches_utilisent_les"),
   },
   {
-    q: "La visite 3D, c'est vraiment utile au Maroc ?",
-    a: "Oui, et plus que jamais. 40 % des acheteurs au Maroc sont des MRE ou des étrangers qui ne peuvent pas se déplacer pour chaque visite. Une visite 3D filtre les curieux et ne fait venir que les vrais acheteurs intéressés. Résultat : vous faites 5 visites au lieu de 30, et chaque visite a une bien plus forte chance de conclure.",
+    q: t("svcpro.la_visite_3d_c"),
+    a: t("svcpro.oui_et_plus_que"),
   },
   {
-    q: "Est-ce que je peux acheter juste les photos sans le reste ?",
-    a: "Oui, le pack Essentiel à 2 990 MAD est conçu pour ça. C'est notre point d'entrée. Beaucoup de clients commencent par Essentiel, puis si le bien ne part pas en 30 jours, ils upgradent vers Signature ou Conciergerie sans payer deux fois (on déduit ce que vous avez déjà payé).",
+    q: t("svcpro.est_ce_que_je"),
+    a: t("svcpro.oui_le_pack_essentiel"),
   },
   {
-    q: "Garantie résultat sur Conciergerie, ça veut dire quoi exactement ?",
-    a: "Si votre bien n'est pas vendu sous 90 jours à partir de la mise en ligne, vous recevez un remboursement de 50 % du pack Conciergerie (soit 7 495 MAD). On garde la peau dans le jeu : si on échoue, on paye. Conditions complètes au moment de la signature du mandat.",
+    q: t("svcpro.garantie_resultat_sur_conciergerie"),
+    a: t("svcpro.si_votre_bien_n"),
   },
   {
-    q: "Et si je veux ajouter juste la visite 3D ou juste le drone ?",
-    a: "Add-ons disponibles à la carte : visite 3D seule (2 490 MAD), shooting drone seul (990 MAD), estimation pro PDF seule (799 MAD), home staging virtuel sur une pièce supplémentaire (290 MAD/pièce). Contactez-nous via le formulaire en précisant ce que vous voulez.",
+    q: t("svcpro.et_si_je_veux"),
+    a: t("svcpro.add_ons_disponibles_a"),
   },
 ];
 
-const COMPARISON = [
+const comparison = (t: TFunction) => [
   {
-    feature: "Photos professionnelles retouchées",
+    feature: t("svcpro.photos_professionnelles_retouchees"),
     wehome: true,
     agence: true,
     avito: false,
   },
   {
-    feature: "Home staging virtuel IA",
+    feature: t("svcpro.home_staging_virtuel_ia"),
     wehome: true,
     agence: false,
     avito: false,
   },
   {
-    feature: "Visite 3D immersive",
+    feature: t("svcpro.visite_3d_immersive"),
     wehome: true,
-    agence: "Rare",
+    agence: t("svcpro.rare"),
     avito: false,
   },
   {
-    feature: "Estimation pro comparative",
-    wehome: true,
-    agence: true,
-    avito: false,
-  },
-  {
-    feature: "Diffusion multi-portails",
+    feature: t("svcpro.estimation_pro_comparative"),
     wehome: true,
     agence: true,
     avito: false,
   },
   {
-    feature: "Gestion des visites",
-    wehome: "Pack Conciergerie",
+    feature: t("svcpro.diffusion_multi_portails"),
+    wehome: true,
     agence: true,
     avito: false,
   },
   {
-    feature: "Coût total sur vente 2M MAD",
+    feature: t("svcpro.gestion_des_visites"),
+    wehome: t("svcpro.cell_pack_conciergerie"),
+    agence: true,
+    avito: false,
+  },
+  {
+    feature: t("svcpro.cout_total_sur_vente"),
     wehome: "≈ 25 000 MAD",
     agence: "50 000 MAD",
-    avito: "Gratuit",
+    avito: t("svcpro.gratuit"),
     highlight: true,
   },
 ];
 
 export default function ServicesProPage() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [success, setSuccess] = useState(false);
   const [selectedPack, setSelectedPack] = useState<PackKey>("signature");
@@ -267,7 +270,7 @@ export default function ServicesProPage() {
       setForm((s) => ({ ...s, [k]: e.target.value }));
 
   function packLabel(key: PackKey): string {
-    const all = [...SALE_PACKS, ...RENTAL_PACKS];
+    const all = [...salePacks(t), ...rentalPacks(t)];
     return all.find((p) => p.key === key)?.name ?? key;
   }
 
@@ -275,8 +278,8 @@ export default function ServicesProPage() {
     e.preventDefault();
     if (!form.name || !form.phone) {
       toast({
-        title: "Champs requis",
-        description: "Merci d'indiquer au moins votre nom et votre téléphone.",
+        title: t("svcpro.champs_requis"),
+        description: t("svcpro.merci_d_indiquer_au"),
       });
       return;
     }
@@ -315,10 +318,10 @@ export default function ServicesProPage() {
     } catch (err) {
       console.error(err);
       toast({
-        title: "Erreur",
+        title: t("svcpro.erreur"),
         description: isFormLimitError(err)
           ? formLimitMessage()
-          : "Impossible d'envoyer la demande. Contactez-nous au +212 6 53 53 51 56.",
+          : t("svcpro.impossible_d_envoyer_la"),
       });
     } finally {
       setSubmitting(false);
@@ -351,17 +354,15 @@ export default function ServicesProPage() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
                 <Sparkles size={16} />
-                Services Pro pour Particuliers
+                {t("svcpro.services_pro_pour_particuliers")}
               </div>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground mb-6 leading-tight">
-                Vendez comme un particulier,
+                {t("svcpro.vendez_comme_un_particulier")}
                 <br />
-                <span className="text-primary">avec les armes d'une agence pro.</span>
+                <span className="text-primary">{t("svcpro.avec_les_armes_d")}</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-10">
-                Photos IA retouchées, home staging virtuel, visite 3D immersive, conseil pro. Tout
-                ce qui fait qu'un bien se vend en 30 jours au lieu de 6 mois — pour une fraction de
-                la commission d'une agence.
+                {t("svcpro.photos_ia_retouchees_home")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <button
@@ -370,7 +371,7 @@ export default function ServicesProPage() {
                   }
                   className="px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  Voir les packs
+                  {t("svcpro.voir_les_packs")}
                   <ArrowRight size={20} />
                 </button>
                 <a
@@ -380,7 +381,7 @@ export default function ServicesProPage() {
                   className="px-8 py-4 bg-secondary text-secondary-foreground border border-border rounded-xl font-bold text-lg flex items-center gap-3 hover:bg-secondary/80 hover:-translate-y-1 transition-all duration-300"
                 >
                   <Phone size={20} />
-                  Parler à un conseiller
+                  {t("svcpro.parler_a_un_conseiller")}
                 </a>
               </div>
 
@@ -390,25 +391,25 @@ export default function ServicesProPage() {
                   <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
                     - 50 %
                   </div>
-                  <div className="text-sm text-muted-foreground">vs commission agence</div>
+                  <div className="text-sm text-muted-foreground">{t("svcpro.vs_commission_agence")}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
                     48 h
                   </div>
-                  <div className="text-sm text-muted-foreground">de mise en ligne</div>
+                  <div className="text-sm text-muted-foreground">{t("svcpro.de_mise_en_ligne")}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
                     90 j
                   </div>
-                  <div className="text-sm text-muted-foreground">garantie résultat</div>
+                  <div className="text-sm text-muted-foreground">{t("svcpro.garantie_resultat")}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
                     7+
                   </div>
-                  <div className="text-sm text-muted-foreground">portails de diffusion</div>
+                  <div className="text-sm text-muted-foreground">{t("svcpro.portails_de_diffusion")}</div>
                 </div>
               </div>
             </motion.div>
@@ -421,15 +422,15 @@ export default function ServicesProPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Pour vendre votre bien
+              {t("svcpro.pour_vendre_votre_bien")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Trois niveaux d'accompagnement. Vous choisissez selon votre temps et votre budget.
+              {t("svcpro.trois_niveaux_d_accompagnement")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {SALE_PACKS.map((pack, i) => {
+            {salePacks(t).map((pack, i) => {
               const Icon = pack.icon;
               return (
                 <motion.div
@@ -461,7 +462,7 @@ export default function ServicesProPage() {
                   </div>
 
                   <h3 className="text-2xl font-display font-bold text-foreground mb-2">
-                    {pack.name}
+                    {t(`svcpro.pack_${pack.key}`)}
                   </h3>
                   <p className="text-sm text-muted-foreground mb-6">{pack.tagline}</p>
 
@@ -506,29 +507,29 @@ export default function ServicesProPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Pourquoi pas une agence ? Pourquoi pas Avito ?
+              {t("svcpro.pourquoi_pas_une_agence")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Comparons honnêtement, sur une vente type à 2 millions de dirhams.
+              {t("svcpro.comparons_honnetement_sur_une")}
             </p>
           </div>
 
           <div className="bg-card rounded-3xl border border-border overflow-hidden shadow-xl">
             <div className="grid grid-cols-4 gap-0 bg-secondary/50 border-b border-border">
               <div className="p-4 md:p-6 font-semibold text-sm md:text-base text-foreground">
-                Critère
+                {t("svcpro.critere")}
               </div>
               <div className="p-4 md:p-6 text-center font-bold text-sm md:text-base text-primary bg-primary/5">
-                WeHome Pro
+                {t("svcpro.wehome_pro")}
               </div>
               <div className="p-4 md:p-6 text-center font-semibold text-sm md:text-base text-muted-foreground">
-                Agence classique
+                {t("svcpro.agence_classique")}
               </div>
               <div className="p-4 md:p-6 text-center font-semibold text-sm md:text-base text-muted-foreground">
-                Avito seul
+                {t("svcpro.avito_seul")}
               </div>
             </div>
-            {COMPARISON.map((row, i) => (
+            {comparison(t).map((row, i) => (
               <div
                 key={i}
                 className={`grid grid-cols-4 gap-0 border-b border-border last:border-b-0 ${
@@ -553,10 +554,10 @@ export default function ServicesProPage() {
             <TrendingDown className="text-accent shrink-0" size={32} />
             <div>
               <div className="font-display font-bold text-lg text-foreground">
-                Sur une vente à 2M MAD, vous économisez environ 25 000 MAD vs agence classique.
+                {t("svcpro.sur_une_vente_a")}
               </div>
               <div className="text-sm text-muted-foreground mt-1">
-                Pour le même niveau de service.
+                {t("svcpro.pour_le_meme_niveau")}
               </div>
             </div>
           </div>
@@ -568,15 +569,15 @@ export default function ServicesProPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Comment ça se passe ?
+              {t("svcpro.comment_ca_se_passe")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              De votre demande à votre première visite : 4 étapes, 72 heures maximum.
+              {t("svcpro.de_votre_demande_a")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {PROCESS_STEPS.map((step, i) => {
+            {processSteps(t).map((step, i) => {
               const Icon = step.icon;
               return (
                 <motion.div
@@ -610,19 +611,18 @@ export default function ServicesProPage() {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4">
               <Key size={16} />
-              Vous louez plutôt que vous vendez ?
+              {t("svcpro.vous_louez_plutot_que")}
             </div>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              Packs spécial location
+              {t("svcpro.packs_special_location")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Même logique : on rend votre annonce irrésistible, et si vous voulez, on gère tout
-              jusqu'à la signature du bail.
+              {t("svcpro.meme_logique_on_rend")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {RENTAL_PACKS.map((pack, i) => {
+            {rentalPacks(t).map((pack, i) => {
               const Icon = pack.icon;
               return (
                 <motion.div
@@ -637,7 +637,7 @@ export default function ServicesProPage() {
                     <Icon size={28} />
                   </div>
                   <h3 className="text-2xl font-display font-bold text-foreground mb-2">
-                    {pack.name}
+                    {t(`svcpro.pack_${pack.key}`)}
                   </h3>
                   <p className="text-sm text-muted-foreground mb-6">{pack.tagline}</p>
                   <div className="mb-8">
@@ -676,10 +676,10 @@ export default function ServicesProPage() {
           <div className="bg-card rounded-3xl p-8 md:p-12 border border-border shadow-sm">
             <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
-                Réservez votre pack
+                {t("svcpro.reservez_votre_pack")}
               </h2>
               <p className="text-muted-foreground">
-                Nous vous recontactons rapidement pour organiser le shooting.
+                {t("svcpro.nous_vous_recontactons_rapidement")}
               </p>
             </div>
 
@@ -687,9 +687,9 @@ export default function ServicesProPage() {
               <SuccessAnchor>
                 <div className="text-center py-6">
                   <h3 className="text-2xl font-display font-bold text-foreground mb-2">
-                    Demande envoyée
+                    {t("svcpro.demande_envoyee")}
                   </h3>
-                  <p className="text-muted-foreground">Nous vous recontactons rapidement.</p>
+                  <p className="text-muted-foreground">{t("svcpro.nous_vous_recontactons_rapidement_2")}</p>
                 </div>
               </SuccessAnchor>
             ) : (
@@ -697,10 +697,10 @@ export default function ServicesProPage() {
                 {/* Pack sélectionné — pills */}
                 <div>
                   <label className="block text-sm font-semibold text-foreground mb-3">
-                    Pack souhaité
+                    {t("svcpro.pack_souhaite")}
                   </label>
                   <div className="flex flex-wrap gap-2">
-                    {[...SALE_PACKS, ...RENTAL_PACKS].map((p) => (
+                    {[...salePacks(t), ...rentalPacks(t)].map((p) => (
                       <button
                         type="button"
                         key={p.key}
@@ -711,14 +711,14 @@ export default function ServicesProPage() {
                             : "bg-background text-foreground border-border hover:border-primary/50"
                         }`}
                       >
-                        {p.name}
+                        {t(`svcpro.pack_${p.key}`)}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Field label="Nom complet" required>
+                  <Field label={t("svcpro.nom_complet")} required>
                     <input
                       type="text"
                       value={form.name}
@@ -728,7 +728,7 @@ export default function ServicesProPage() {
                       placeholder="Sara Alaoui"
                     />
                   </Field>
-                  <Field label="Téléphone (WhatsApp de préférence)" required>
+                  <Field label={t("svcpro.telephone_whatsapp_de_preference")} required>
                     <input
                       type="tel"
                       value={form.phone}
@@ -744,10 +744,10 @@ export default function ServicesProPage() {
                       value={form.email}
                       onChange={setField("email")}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                      placeholder="karim@example.com"
+                      placeholder="vous@email.com"
                     />
                   </Field>
-                  <Field label="Ville du bien">
+                  <Field label={t("svcpro.ville_du_bien")}>
                     <input
                       type="text"
                       value={form.city}
@@ -756,32 +756,32 @@ export default function ServicesProPage() {
                       placeholder="Casablanca, Rabat, Marrakech…"
                     />
                   </Field>
-                  <Field label="Transaction">
+                  <Field label={t("svcpro.transaction")}>
                     <select
                       value={form.transaction}
                       onChange={setField("transaction")}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option>Vente</option>
-                      <option>Location</option>
+                      <option value="Vente">{t("svcpro.opt_sale")}</option>
+                      <option value="Location">{t("svcpro.opt_rent")}</option>
                     </select>
                   </Field>
-                  <Field label="Type de bien">
+                  <Field label={t("svcpro.type_de_bien")}>
                     <select
                       value={form.propertyType}
                       onChange={setField("propertyType")}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option>Appartement</option>
-                      <option>Villa</option>
-                      <option>Riad</option>
-                      <option>Maison</option>
-                      <option>Terrain</option>
-                      <option>Local commercial</option>
-                      <option>Bureau</option>
+                      <option value="Appartement">{t("svcpro.opt_apartment")}</option>
+                      <option value="Villa">{t("svcpro.opt_villa")}</option>
+                      <option value="Riad">{t("svcpro.opt_riad")}</option>
+                      <option value="Maison">{t("svcpro.opt_house")}</option>
+                      <option value="Terrain">{t("svcpro.opt_land")}</option>
+                      <option value="Local commercial">{t("svcpro.opt_shop")}</option>
+                      <option value="Bureau">{t("svcpro.opt_office")}</option>
                     </select>
                   </Field>
-                  <Field label="Surface approximative (m²)">
+                  <Field label={t("svcpro.surface_approximative_m")}>
                     <input
                       type="text"
                       value={form.surface}
@@ -792,13 +792,13 @@ export default function ServicesProPage() {
                   </Field>
                 </div>
 
-                <Field label="Message (optionnel)">
+                <Field label={t("svcpro.message_optionnel")}>
                   <textarea
                     value={form.message}
                     onChange={setField("message")}
                     rows={4}
                     className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-                    placeholder="Délai souhaité, contraintes particulières, questions…"
+                    placeholder={t("svcpro.delai_souhaite_contraintes_particulieres")}
                   />
                 </Field>
 
@@ -807,13 +807,12 @@ export default function ServicesProPage() {
                   disabled={submitting}
                   className="w-full py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 disabled:opacity-60 disabled:translate-y-0"
                 >
-                  {submitting ? "Envoi en cours…" : "Envoyer ma demande"}
+                  {submitting ? t("svcpro.envoi_en_cours") : t("svcpro.envoyer_ma_demande")}
                   {!submitting && <ArrowRight size={20} />}
                 </button>
 
                 <p className="text-xs text-muted-foreground text-center">
-                  En envoyant ce formulaire, vous acceptez d'être contacté par WeHome au sujet de
-                  votre demande. Aucun engagement financier à ce stade.
+                  {t("svcpro.en_envoyant_ce_formulaire")}
                 </p>
               </form>
             )}
@@ -826,11 +825,11 @@ export default function ServicesProPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Questions fréquentes
+              {t("svcpro.questions_frequentes")}
             </h2>
           </div>
           <div className="space-y-3">
-            {FAQ_ITEMS.map((item, i) => (
+            {faqItems(t).map((item, i) => (
               <div key={i} className="bg-card rounded-2xl border border-border overflow-hidden">
                 <button
                   type="button"
@@ -872,10 +871,10 @@ export default function ServicesProPage() {
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
             <div className="relative z-10">
               <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6">
-                Vendez vite. Vendez bien. Vendez sans commission.
+                {t("svcpro.vendez_vite_vendez_bien")}
               </h2>
               <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Nous vous recontactons rapidement. Aucun engagement avant le shooting.
+                {t("svcpro.nous_vous_recontactons_rapidement_3")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <button
@@ -886,7 +885,7 @@ export default function ServicesProPage() {
                   }
                   className="px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg flex items-center gap-3 shadow-lg shadow-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  Réserver maintenant
+                  {t("svcpro.reserver_maintenant")}
                   <ArrowRight size={20} />
                 </button>
                 <a

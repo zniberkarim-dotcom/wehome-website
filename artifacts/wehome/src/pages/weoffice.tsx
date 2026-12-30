@@ -651,6 +651,7 @@ function CategoryCard({
   bullets: string[];
   featured?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -666,7 +667,7 @@ function CategoryCard({
       {featured && (
         <div className="absolute -top-3 left-7 inline-flex items-center gap-1.5 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider shadow-md">
           <Sparkles size={11} />
-          Le plus demandé
+          {t("weoffice.most_requested")}
         </div>
       )}
       <div
