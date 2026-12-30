@@ -15,6 +15,7 @@ import {
   Bell,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { setPageMeta } from "@/lib/pageMeta";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyCard } from "@/components/home/PropertyCard";
@@ -658,17 +659,8 @@ export default function BiensPage() {
       navigate(`${placeUrl(canonicalKey, params.transaction)}${search ? `?${search}` : ""}`, { replace: true });
     }
   }, [redirecting, canonicalKey]);
-  useEffect(() => {
-    const what =
-      params.transaction === "Location"
-        ? "Louer"
-        : params.transaction === "Vente"
-          ? "Acheter"
-          : "Biens";
-    document.title = placeNow
-      ? `${what} à ${placeNow.label} | WeHome`
-      : "Biens immobiliers | WeHome";
-  }, [placeNow, params.transaction]);
+  const headingKind = params.transaction === "Location" ? "rent" : params.transaction === "Vente" ? "sale" : "all";
+  const headingPlace = placeNow?.label ?? params.city;
 
   const {
     data: result,
@@ -690,6 +682,12 @@ export default function BiensPage() {
   const isLoading = resultsLoading || redirecting;
   const properties = result?.data ?? [];
   const total = result?.total ?? 0;
+  // The page heading, also the tab title and share text: "12 biens à louer à Casablanca" (the server writes the same words before any script runs).
+  const heading = t(`biens.h1_${headingKind}${headingPlace ? "_in" : ""}`, { count: total, place: headingPlace });
+  useEffect(() => {
+    if (isLoading) return;
+    return setPageMeta({ title: `${heading} | WeHome`, description: t("biens.meta_desc", { h1: heading }) });
+  }, [isLoading, heading, t]);
 
   function updateParams(next: FilterParams) {
     navigate(buildSearchUrl(next));
@@ -747,22 +745,13 @@ export default function BiensPage() {
               </Sheet>
 
               <div className="flex items-center gap-2 flex-wrap min-w-0">
-                <p className="text-sm font-semibold text-foreground min-w-0">
+                <h1 className="text-sm font-semibold text-foreground min-w-0">
                   {isLoading ? (
                     <span className="text-muted-foreground">{t("biens.searching")}</span>
                   ) : (
-                    <>
-                      <span className="text-primary font-bold">{total}</span>{" "}
-                      {t("biens.found", { count: total })}
-                      {(placeNow?.label ?? params.city) && (
-                        <span className="text-muted-foreground font-normal">
-                          {" "}
-                          · {placeNow?.label ?? params.city}
-                        </span>
-                      )}
-                    </>
+                    heading
                   )}
-                </p>
+                </h1>
                 {/* Agent filter badge */}
                 {params.agent_id && filteredAgent && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">

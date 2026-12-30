@@ -16,6 +16,18 @@
       "destination": "/api/bien?id=:id"
     },
     {
+      "source": "/:first(biens|acheter|louer|estimer|publier|financement|network|a-propos|contact|partenaires|services-pro|weoffice|agents|mentions-legales|conditions|confidentialite|cookies)",
+      "destination": "/api/page?path=/:first"
+    },
+    {
+      "source": "/:kind(acheter|louer)/:ville",
+      "destination": "/api/page?kind=:kind&ville=:ville"
+    },
+    {
+      "source": "/:kind(acheter|louer)/:ville/:quartier",
+      "destination": "/api/page?kind=:kind&ville=:ville&quartier=:quartier"
+    },
+    {
       "source": "/",
       "destination": "/index.html"
     },

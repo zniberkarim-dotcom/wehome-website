@@ -32,7 +32,7 @@ export interface Listing {
   createdAt?: string | null;
 }
 
-const clean = (v: string | null | undefined) => (v ?? "").replace(/\s+/g, " ").trim();
+export const clean = (v: string | null | undefined) => (v ?? "").replace(/\s+/g, " ").trim();
 
 /** Same rule as src/lib/displayTitle.ts (kept in step by hand: this folder cannot import from src/). */
 export function listingTitle(p: Pick<Listing, "title" | "type" | "neighborhood" | "city">): string {
@@ -127,6 +127,8 @@ export interface ListingHead {
   url: string;
   image: string;
   jsonLd: string;
+  /** Pages that must stay out of search results. */
+  noindex?: boolean;
 }
 
 /** `shareImage` is the picture for the preview (see resolveShareImage); without it the resized copy is assumed. */
@@ -216,8 +218,11 @@ export function injectListingHead(html: string, head: ListingHead): string {
   out = setMeta(out, "name", "twitter:image", head.image);
   const extra = [
     `<link rel="canonical" href="${escapeHtml(head.url)}" />`,
-    `<script type="application/ld+json">${head.jsonLd}</script>`,
-  ].join("\n    ");
+    head.jsonLd ? `<script type="application/ld+json">${head.jsonLd}</script>` : "",
+    head.noindex ? `<meta name="robots" content="noindex" />` : "",
+  ]
+    .filter(Boolean)
+    .join("\n    ");
   return out.replace("</head>", () => `    ${extra}\n  </head>`);
 }
 
