@@ -1,7 +1,7 @@
 import { InstallApp } from "@/components/InstallApp";
 import { CRM_SIGNUP_URL } from "@/lib/pro";
 import { Link } from "wouter";
-import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Mail, Phone, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Logo } from "./Logo";
 
@@ -21,21 +21,10 @@ export function Footer() {
                 href="https://www.instagram.com/wehomeagency?igsh=ZDF5MTZ6ZzM3YXly"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={t("footer.instagram_label")}
                 className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
               >
                 <Instagram size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
-              >
-                <Facebook size={20} />
               </a>
             </div>
             <a

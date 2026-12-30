@@ -721,7 +721,8 @@
     "contact_us": "Contact us",
     "address_line1": "Boulevard Mohammed V",
     "address_line2": "Casablanca, Morocco",
-    "copyright": "© {{year}} WeHome — Morocco's real estate platform. All rights reserved."
+    "copyright": "© {{year}} WeHome — Morocco's real estate platform. All rights reserved.",
+    "instagram_label": "WeHome on Instagram"
   },
   "before_after": {
     "badge": "WeHome technology",

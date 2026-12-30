@@ -690,7 +690,8 @@
     "contact_us": "联系我们",
     "address_line1": "穆罕默德五世大道",
     "address_line2": "卡萨布兰卡, 摩洛哥",
-    "copyright": "© {{year}} WeHome — 摩洛哥房地产平台。版权所有。"
+    "copyright": "© {{year}} WeHome — 摩洛哥房地产平台。版权所有。",
+    "instagram_label": "WeHome 的 Instagram"
   },
   "stats": {
     "estimate_value": "免费估价",
