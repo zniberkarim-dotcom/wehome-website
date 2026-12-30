@@ -20,7 +20,7 @@ export function InstallApp({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => void install()}
-      className={cn("flex items-center gap-2 text-sm font-medium hover:text-primary", className)}
+      className={cn("flex items-center gap-2 py-1 text-sm font-medium hover:text-primary", className)}
     >
       <Download size={15} className="shrink-0" />
       {t("pwa.install", "Installer l'application")}

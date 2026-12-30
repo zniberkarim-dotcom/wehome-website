@@ -88,7 +88,7 @@ export function WhyChooseUs() {
               {cta && (
                 <Link
                   href={cta.href}
-                  className="inline-flex items-center gap-1.5 mt-5 text-xs font-bold tracking-wide uppercase text-white/70 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 mt-4 py-1.5 text-xs font-bold tracking-wide uppercase text-white/70 hover:text-white transition-colors"
                 >
                   {t(cta.label)} →
                 </Link>

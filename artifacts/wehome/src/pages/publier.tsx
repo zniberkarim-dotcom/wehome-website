@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
+import { useFieldControl } from "@/components/forms/fieldId";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -685,25 +686,31 @@ function Field({
   icon?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const { htmlFor, control } = useFieldControl(children, [Input]);
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85 mb-1.5">
+      <label
+        htmlFor={htmlFor}
+        className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85 mb-1.5"
+      >
         {icon && <span className="text-primary/70">{icon}</span>}
         {label}
         {required && <span className="text-destructive">*</span>}
       </label>
-      {children}
+      {control}
     </div>
   );
 }
 
 function Input({
+  id,
   value,
   onChange,
   placeholder,
   type = "text",
   inputMode,
 }: {
+  id?: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
@@ -712,6 +719,7 @@ function Input({
 }) {
   return (
     <input
+      id={id}
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}

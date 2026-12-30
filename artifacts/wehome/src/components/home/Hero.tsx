@@ -433,7 +433,7 @@ export function Hero() {
               <div className="mt-4 flex items-center justify-between">
                 <button
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className="flex items-center gap-2 text-sm font-medium text-foreground/60 hover:text-primary transition-colors"
+                  className="flex items-center gap-2 py-1.5 text-sm font-medium text-foreground/60 hover:text-primary transition-colors"
                 >
                   <SlidersHorizontal size={16} />
                   {t("hero.advanced_filters")}

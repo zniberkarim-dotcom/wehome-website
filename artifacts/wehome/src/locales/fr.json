@@ -836,5 +836,15 @@
   "pwa": {
     "install": "Installer l'application",
     "ios_hint": "Touchez Partager, puis Sur l'écran d'accueil"
+  },
+  "a11y": {
+    "prev_photo": "Photo précédente",
+    "next_photo": "Photo suivante",
+    "photo_n": "Photo {{n}}",
+    "fullscreen": "Afficher en plein écran",
+    "close": "Fermer",
+    "prev_page": "Page précédente",
+    "next_page": "Page suivante",
+    "page_n": "Page {{n}}"
   }
 }

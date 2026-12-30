@@ -284,6 +284,7 @@ export default function BienPage() {
             </div>
             <button
               onClick={() => setFullscreen(false)}
+              aria-label={t("a11y.close")}
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
             >
               <X size={24} />
@@ -308,12 +309,14 @@ export default function BienPage() {
               <>
                 <button
                   onClick={goPrev}
+                  aria-label={t("a11y.prev_photo")}
                   className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10"
                 >
                   <ChevronLeft size={28} />
                 </button>
                 <button
                   onClick={goNext}
+                  aria-label={t("a11y.next_photo")}
                   className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10"
                 >
                   <ChevronRight size={28} />
@@ -327,8 +330,14 @@ export default function BienPage() {
                 <button
                   key={i}
                   onClick={() => setCurrentIndex(i)}
-                  className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-6" : "bg-white/40 hover:bg-white/60"}`}
-                />
+                  aria-label={t("a11y.photo_n", { n: i + 1 })}
+                  aria-current={i === currentIndex ? "true" : undefined}
+                  className="w-6 h-6 flex items-center justify-center"
+                >
+                  <span
+                    className={`block rounded-full w-2.5 h-2.5 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-6" : "bg-white/40 hover:bg-white/60"}`}
+                  />
+                </button>
               ))}
             </div>
           )}
@@ -379,12 +388,14 @@ export default function BienPage() {
                     <>
                       <button
                         onClick={goPrev}
+                        aria-label={t("a11y.prev_photo")}
                         className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-lg z-10"
                       >
                         <ChevronLeft size={24} />
                       </button>
                       <button
                         onClick={goNext}
+                        aria-label={t("a11y.next_photo")}
                         className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-lg z-10"
                       >
                         <ChevronRight size={24} />
@@ -394,13 +405,20 @@ export default function BienPage() {
                           <button
                             key={i}
                             onClick={() => setCurrentIndex(i)}
-                            className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-6 shadow-md" : "bg-white/60 hover:bg-white/80"}`}
-                          />
+                            aria-label={t("a11y.photo_n", { n: i + 1 })}
+                            aria-current={i === currentIndex ? "true" : undefined}
+                            className="w-6 h-6 flex items-center justify-center"
+                          >
+                            <span
+                              className={`block rounded-full w-2.5 h-2.5 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-6 shadow-md" : "bg-white/60 hover:bg-white/80"}`}
+                            />
+                          </button>
                         ))}
                       </div>
                       <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
                         <button
                           onClick={() => setFullscreen(true)}
+                          aria-label={t("a11y.fullscreen")}
                           className="w-9 h-9 rounded-lg bg-black/50 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/70 transition-colors"
                         >
                           <Maximize2 size={18} />

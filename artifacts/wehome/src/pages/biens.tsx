@@ -565,6 +565,7 @@ function Pagination({
   pageSize: number;
   onPage: (p: number) => void;
 }) {
+  const { t } = useTranslation();
   const totalPages = Math.ceil(total / pageSize);
   if (totalPages <= 1) return null;
 
@@ -584,6 +585,7 @@ function Pagination({
       <button
         disabled={page === 1}
         onClick={() => onPage(page - 1)}
+        aria-label={t("a11y.prev_page")}
         className="w-9 h-9 rounded-[6px] border border-border flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
         <ChevronLeft size={16} />
@@ -600,6 +602,8 @@ function Pagination({
           <button
             key={p}
             onClick={() => onPage(p as number)}
+            aria-label={t("a11y.page_n", { n: p })}
+            aria-current={p === page ? "page" : undefined}
             className={`w-9 h-9 rounded-[6px] text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               p === page
                 ? "bg-primary text-white"
@@ -613,6 +617,7 @@ function Pagination({
       <button
         disabled={page === totalPages}
         onClick={() => onPage(page + 1)}
+        aria-label={t("a11y.next_page")}
         className="w-9 h-9 rounded-[6px] border border-border flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
         <ChevronRight size={16} />

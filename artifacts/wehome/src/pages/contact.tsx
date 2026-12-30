@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
+import { useFieldControl } from "@/components/forms/fieldId";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -410,7 +411,7 @@ export default function ContactPage() {
                   body={
                     <a
                       href="tel:+212653535156"
-                      className="text-sm text-foreground/80 hover:text-primary transition-colors"
+                      className="inline-block py-1 text-sm text-foreground/80 hover:text-primary transition-colors"
                     >
                       +212 6 53 53 51 56
                     </a>
@@ -422,7 +423,7 @@ export default function ContactPage() {
                   body={
                     <a
                       href="mailto:contact@wehome.ma"
-                      className="text-sm text-foreground/80 hover:text-primary transition-colors"
+                      className="inline-block py-1 text-sm text-foreground/80 hover:text-primary transition-colors"
                     >
                       contact@wehome.ma
                     </a>
@@ -486,13 +487,17 @@ function Field({
   required?: boolean;
   children: React.ReactNode;
 }) {
+  const { htmlFor, control } = useFieldControl(children);
   return (
     <div>
-      <label className="block text-xs font-bold uppercase tracking-wide text-foreground/75 mb-1.5">
+      <label
+        htmlFor={htmlFor}
+        className="block text-xs font-bold uppercase tracking-wide text-foreground/75 mb-1.5"
+      >
         {label}
         {required && <span className="text-destructive ml-0.5">*</span>}
       </label>
-      {children}
+      {control}
     </div>
   );
 }

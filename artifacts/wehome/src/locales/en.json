@@ -836,5 +836,15 @@
   "pwa": {
     "install": "Install the app",
     "ios_hint": "Tap Share, then Add to Home Screen"
+  },
+  "a11y": {
+    "prev_photo": "Previous photo",
+    "next_photo": "Next photo",
+    "photo_n": "Photo {{n}}",
+    "fullscreen": "View full screen",
+    "close": "Close",
+    "prev_page": "Previous page",
+    "next_page": "Next page",
+    "page_n": "Page {{n}}"
   }
 }

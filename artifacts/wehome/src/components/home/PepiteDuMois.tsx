@@ -139,17 +139,19 @@ export function PepiteDuMois() {
                   <>
                     <button
                       onClick={goPrev}
+                      aria-label={t("a11y.prev_photo")}
                       className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-md shadow-black/10 z-10"
                     >
                       <ChevronLeft size={22} />
                     </button>
                     <button
                       onClick={goNext}
+                      aria-label={t("a11y.next_photo")}
                       className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-md shadow-black/10 z-10"
                     >
                       <ChevronRight size={22} />
                     </button>
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-0 z-10">
                       {imageUrls.map((_, i) => (
                         <button
                           key={i}
@@ -158,8 +160,14 @@ export function PepiteDuMois() {
                             e.stopPropagation();
                             setCurrentIndex(i);
                           }}
-                          className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-5 shadow-md" : "bg-white/60 hover:bg-white/80"}`}
-                        />
+                          aria-label={t("a11y.photo_n", { n: i + 1 })}
+                          aria-current={i === currentIndex ? "true" : undefined}
+                          className="w-6 h-6 flex items-center justify-center"
+                        >
+                          <span
+                            className={`block rounded-full w-2.5 h-2.5 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-5 shadow-md" : "bg-white/60 hover:bg-white/80"}`}
+                          />
+                        </button>
                       ))}
                     </div>
                   </>

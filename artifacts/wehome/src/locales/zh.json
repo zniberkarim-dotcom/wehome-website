@@ -730,5 +730,15 @@
   },
   "cta_band": {
     "subtitle": "无论您是寻找下一个家，还是想按市场价格出售房产，WeHome 经纪人都会为您提供支持。"
+  },
+  "a11y": {
+    "prev_photo": "上一张照片",
+    "next_photo": "下一张照片",
+    "photo_n": "第 {{n}} 张照片",
+    "fullscreen": "全屏查看",
+    "close": "关闭",
+    "prev_page": "上一页",
+    "next_page": "下一页",
+    "page_n": "第 {{n}} 页"
   }
 }

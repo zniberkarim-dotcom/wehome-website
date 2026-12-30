@@ -161,18 +161,20 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
           <>
             <button
               onClick={goPrev}
+              aria-label={t("a11y.prev_photo")}
               className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-md z-10"
             >
               <ChevronLeft size={20} />
             </button>
             <button
               onClick={goNext}
+              aria-label={t("a11y.next_photo")}
               className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-md z-10"
             >
               <ChevronRight size={20} />
             </button>
 
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-0 z-10">
               {imageUrls.map((_, i) => (
                 <button
                   key={i}
@@ -180,10 +182,14 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
                     e.stopPropagation();
                     setCurrentIndex(i);
                   }}
-                  className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                    i === currentIndex ? "bg-white w-4" : "bg-white/60 hover:bg-white/80"
-                  }`}
-                />
+                  aria-label={t("a11y.photo_n", { n: i + 1 })}
+                  aria-current={i === currentIndex ? "true" : undefined}
+                  className="w-6 h-6 flex items-center justify-center"
+                >
+                  <span
+                    className={`block rounded-full w-2 h-2 rounded-full transition-all duration-200 ${i === currentIndex ? "bg-white w-4" : "bg-white/60 hover:bg-white/80"}`}
+                  />
+                </button>
               ))}
             </div>
           </>
