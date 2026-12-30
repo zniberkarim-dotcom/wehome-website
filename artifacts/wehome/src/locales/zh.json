@@ -37,7 +37,25 @@
     "furnished": "带家具",
     "furnished_only": "仅限带家具",
     "features": "配套设施",
-    "vendre_title": "免费发布您的房产"
+    "vendre_title": "免费发布您的房产",
+    "popular_cities": "热门城市",
+    "custom_budget": "自定义预算（MAD）",
+    "per_month": "· 每月",
+    "budget_min_placeholder": "最低 — 例如 5000",
+    "budget_max_placeholder": "最高 — 例如 15000",
+    "custom_budget_active": "已启用自定义预算 · 预算区间将被忽略",
+    "surface_max": "最大面积（m²）",
+    "surface_max_placeholder": "例如 200",
+    "bathrooms_min": "最少卫生间数",
+    "bathrooms_any": "不限",
+    "salons_min": "最少客厅数",
+    "salons_any": "不限",
+    "vendre_badge": "免费 · 全程线上",
+    "vendre_sub": "描述您的房产，添加照片，就这么简单。我们的团队会在发布前审核您的房源，并尽快与您联系。",
+    "vendre_pill_expert": "专家审核",
+    "vendre_pill_24h": "我们会尽快联系您",
+    "vendre_pill_free": "100% 免费",
+    "vendre_cta": "发布我的房源"
   },
   "price_ranges": {
     "any": "任何价格",
@@ -193,7 +211,10 @@
     "stat_bedrooms_short": "卧",
     "stat_rooms_short": "间",
     "stat_salons_short": "厅",
-    "stat_baths_short": "卫"
+    "stat_baths_short": "卫",
+    "status_reserved": "已预订",
+    "status_under_offer": "已签意向书",
+    "status_pepite": "精选"
   },
   "agents": {
     "page_title": "我们的经纪人团队",
@@ -708,17 +729,40 @@
     "bar_label": "就此房源联系 WeHome",
     "bar_whatsapp": "WhatsApp",
     "bar_call": "致电",
-    "bar_visit": "预约看房"
+    "bar_visit": "预约看房",
+    "back_to_listings": "返回房源"
   },
   "why": {
     "card2_title": "每套房源都有专属经纪人",
     "card2_body": "每套房源都由一位 WeHome 经纪人负责介绍，解答您的问题并安排看房。",
-    "card4_body": "我们向认同我们标准的合作中介开放平台。欢迎从一开始就加入。"
+    "card4_body": "我们向认同我们标准的合作中介开放平台。欢迎从一开始就加入。",
+    "card1_title": "市场价格与经纪人意见",
+    "card3_title": "全程陪伴",
+    "card4_title": "网络正在建设中",
+    "card1_body": "基于您所在街区的市场价格和经纪人的意见。",
+    "card3_body": "从估价到交钥匙 — 无论您身在摩洛哥何处，专属经纪人都会在每个环节陪伴您。",
+    "card4_cta": "加入网络",
+    "overline": "我们的不同",
+    "title_part1": "为什么 WeHome",
+    "title_part2": "与众不同",
+    "sub_part1": "WeHome 不只是一个房源平台。",
+    "sub_part2": "它是摩洛哥房地产市场的信任基础设施。"
   },
   "how": {
     "step1_body": "浏览我们的房源，查看照片、价格和街区。WeHome 经纪人会回复您并安排看房。",
     "step2_body": "根据您所在街区的市场价格和经纪人的意见免费估价。您的房产将展示在 wehome.ma 上。全程陪伴直至签约。",
-    "step3_body": "WeHome 正在摩洛哥建设一个共享的房地产网络。加入合作中介候补名单，成为首批成员。"
+    "step3_body": "WeHome 正在摩洛哥建设一个共享的房地产网络。加入合作中介候补名单，成为首批成员。",
+    "step1_audience": "买家",
+    "step2_audience": "卖家",
+    "step3_audience": "专业人士",
+    "step1_title": "放心找房",
+    "step2_title": "以合理价格出售",
+    "step3_title": "您是中介机构吗？",
+    "step2_cta": "估算我的房产 →",
+    "step3_cta": "加入网络 →",
+    "overline": "WeHome 如何运作",
+    "title_part1": "一个平台，",
+    "title_part2": "三种受益方式。"
   },
   "services": {
     "item2_title": "专属经纪人",
@@ -726,10 +770,17 @@
     "item3_title": "在 wehome.ma 上展示",
     "item3_desc": "您的房产将在 wehome.ma 上展示照片、价格和街区，并推荐给已告知我们需求的买家。",
     "item1_title": "市场洞察",
-    "item1_desc": "我们把摩洛哥房源的挂牌价转化为实用的参考 — 每平方米价格中位数、各街区趋势。这是您应得的信息。"
+    "item1_desc": "我们把摩洛哥房源的挂牌价转化为实用的参考 — 每平方米价格中位数、各街区趋势。这是您应得的信息。",
+    "overline": "平台",
+    "title_part1": "WeHome 带来的价值，",
+    "title_part2": "别处没有。",
+    "subtitle": "一边是丢下买家不管的平台，一边是缺少数据的中介 — WeHome 建立市场期待已久的标准。"
   },
   "cta_band": {
-    "subtitle": "无论您是寻找下一个家，还是想按市场价格出售房产，WeHome 经纪人都会为您提供支持。"
+    "subtitle": "无论您是寻找下一个家，还是想按市场价格出售房产，WeHome 经纪人都会为您提供支持。",
+    "title": "准备好行动了吗？",
+    "cta_sell": "出售我的房产",
+    "cta_buy": "寻找房产"
   },
   "a11y": {
     "prev_photo": "上一张照片",
@@ -740,5 +791,60 @@
     "prev_page": "上一页",
     "next_page": "下一页",
     "page_n": "第 {{n}} 页"
+  },
+  "geo": {
+    "ph_any": "城市或街区",
+    "ph_city": "城市",
+    "ph_quartier": "街区",
+    "clear": "清除",
+    "use_typed": "使用“{{text}}”",
+    "none": "未找到地点",
+    "unavailable": "搜索暂不可用，请手动输入地点。",
+    "pick_city_first": "请先选择城市。"
+  },
+  "before_after": {
+    "badge": "WeHome 技术",
+    "title_part1": "WeHome AI 改造",
+    "title_part2": "您的房源",
+    "subtitle": "拖动滑块，看看我们的团队能为您的照片做什么：AI 修图和虚拟家居布置。",
+    "label_before": "之前",
+    "label_after": "WeHome 之后",
+    "hint": "拖动滑块进行对比",
+    "cta_primary": "优化我的照片",
+    "cta_secondary": "发布我的房源"
+  },
+  "ecosystem": {
+    "badge": "我们的生态",
+    "title_part1": "三大板块，",
+    "title_part2": "一个生态。",
+    "subtitle": "住宅、商业与空间设计。每个板块都有自己的专长、工具和团队 — 让每个项目都得到应有的对待。"
+  },
+  "featured": {
+    "title": "精选房源",
+    "subtitle": "探索我们精选的优质房产，由独特的数据驱动方式推广。",
+    "empty": "暂无可用房源。",
+    "see_all": "查看全部房源"
+  },
+  "types": {
+    "Villa": "别墅",
+    "Appartement": "公寓",
+    "Penthouse": "顶层复式",
+    "Duplex": "双层公寓",
+    "Triplex": "三层公寓",
+    "Studio": "单间公寓",
+    "Bureau": "办公室",
+    "Terrain": "土地",
+    "Commerce": "商铺",
+    "Ferme": "农场",
+    "Rez de jardin": "带花园底层",
+    "Bâtiment industriel": "工业厂房"
+  },
+  "pepite": {
+    "section_title": "本月精选",
+    "photo_badge": "本月精选",
+    "exclusive": "独家房源",
+    "price_on_request": "价格面议",
+    "finished_ribbon": "本月之选",
+    "finished_cta": "查看本月精选"
   }
 }
