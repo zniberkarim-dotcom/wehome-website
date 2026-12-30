@@ -180,7 +180,8 @@
     "feature_sea_view": "海景",
     "feature_clear_view": "开阔视野",
     "notify_me": "有房源时通知我",
-    "notify_hint": "告诉我们您的需求：一有合适的房源，经纪人就会联系您。"
+    "notify_hint": "告诉我们您的需求：一有合适的房源，经纪人就会联系您。",
+    "view_label": "结果显示方式"
   },
   "card": {
     "transaction_sale": "出售",

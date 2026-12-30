@@ -208,7 +208,8 @@
     "feature_sea_view": "Sea view",
     "feature_clear_view": "Clear view",
     "notify_me": "Notify me",
-    "notify_hint": "Tell us what you are looking for: an agent will contact you as soon as a matching property comes up."
+    "notify_hint": "Tell us what you are looking for: an agent will contact you as soon as a matching property comes up.",
+    "view_label": "Results display"
   },
   "card": {
     "transaction_sale": "For sale",

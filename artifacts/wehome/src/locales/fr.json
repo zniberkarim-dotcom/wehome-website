@@ -208,7 +208,8 @@
     "feature_sea_view": "Vue mer",
     "feature_clear_view": "Vue dégagée",
     "notify_me": "Prévenez-moi",
-    "notify_hint": "Dites-nous ce que vous cherchez : un agent vous contacte dès qu'un bien correspond."
+    "notify_hint": "Dites-nous ce que vous cherchez : un agent vous contacte dès qu'un bien correspond.",
+    "view_label": "Affichage des résultats"
   },
   "card": {
     "transaction_sale": "Vente",

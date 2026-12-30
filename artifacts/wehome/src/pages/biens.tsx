@@ -777,11 +777,13 @@ export default function BiensPage() {
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              {/* View toggle */}
-              <div className="hidden sm:flex items-center border border-border rounded-full overflow-hidden h-9">
+              {/* View toggle: also on phones (the map used to be desktop only) */}
+              <div role="group" aria-label={t("biens.view_label")} className="flex items-center border border-border rounded-full overflow-hidden h-9">
                 <button
                   onClick={() => setViewMode("list")}
                   title={t("biens.list_view")}
+                  aria-label={t("biens.list_view")}
+                  aria-pressed={viewMode === "list"}
                   className={`w-9 h-9 flex items-center justify-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     viewMode === "list"
                       ? "bg-primary text-white"
@@ -793,6 +795,8 @@ export default function BiensPage() {
                 <button
                   onClick={() => setViewMode("map")}
                   title={t("biens.map_view")}
+                  aria-label={t("biens.map_view")}
+                  aria-pressed={viewMode === "map"}
                   className={`w-9 h-9 flex items-center justify-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border-l border-border ${
                     viewMode === "map"
                       ? "bg-primary text-white"
@@ -856,16 +860,16 @@ export default function BiensPage() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {isLoading ? (
-                    <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
+                    <div className="h-[calc(100svh-200px)] min-h-[420px] sm:min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
                   ) : (
                     <Suspense
                       fallback={
-                        <div className="h-[calc(100vh-200px)] min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
+                        <div className="h-[calc(100svh-200px)] min-h-[420px] sm:min-h-[500px] bg-sand/30 rounded-2xl border border-border animate-pulse" />
                       }
                     >
                       <PropertyMap
                         properties={properties}
-                        className="h-[calc(100vh-200px)] min-h-[500px]"
+                        className="h-[calc(100svh-200px)] min-h-[420px] sm:min-h-[500px]"
                       />
                     </Suspense>
                   )}
