@@ -1002,7 +1002,8 @@
     "bien_introuvable": "Bien introuvable",
     "a_vendre": "À vendre",
     "a_louer": "À louer",
-    "slots_legend": "Vos créneaux (jusqu'à {{max}}) *"
+    "slots_legend": "Vos créneaux (jusqu'à {{max}}) *",
+    "envoyer": "Envoyer"
   },
   "pepite": {
     "section_title": "La Pépite du Mois",

@@ -394,7 +394,7 @@ export function Hero() {
                     <option value="">{t("hero.type_placeholder")}</option>
                     {PROPERTY_TYPES.map((tt) => (
                       <option key={tt} value={tt}>
-                        {tt}
+                        {t(`types.${tt}`, { defaultValue: tt })}
                       </option>
                     ))}
                   </select>

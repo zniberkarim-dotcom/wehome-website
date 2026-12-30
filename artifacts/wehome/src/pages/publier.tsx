@@ -298,9 +298,9 @@ export default function PublierPage() {
                       onChange={(e) => setType(e.target.value)}
                       className="w-full px-3 py-3 rounded-xl bg-muted/50 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-medium transition-all"
                     >
-                      {PROPERTY_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
+                      {PROPERTY_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {t(`types.${type}`, { defaultValue: type })}
                         </option>
                       ))}
                     </select>

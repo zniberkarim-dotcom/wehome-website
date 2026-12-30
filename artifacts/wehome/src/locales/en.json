@@ -1002,7 +1002,8 @@
     "bien_introuvable": "Property not found",
     "a_vendre": "For sale",
     "a_louer": "For rent",
-    "slots_legend": "Your time slots (up to {{max}}) *"
+    "slots_legend": "Your time slots (up to {{max}}) *",
+    "envoyer": "Send"
   },
   "pepite": {
     "section_title": "Pick of the Month",

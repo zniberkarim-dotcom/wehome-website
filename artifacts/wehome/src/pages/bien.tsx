@@ -802,6 +802,7 @@ export default function BienPage() {
                           value={formName}
                           onChange={(e) => setFormName(e.target.value)}
                           placeholder={t("bien.votre_nom")}
+                          aria-label={t("bien.votre_nom")}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                         />
                         <input
@@ -810,6 +811,7 @@ export default function BienPage() {
                           value={formPhone}
                           onChange={(e) => setFormPhone(e.target.value)}
                           placeholder={t("bien.telephone")}
+                          aria-label={t("bien.telephone")}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                         />
                         <input
@@ -817,12 +819,14 @@ export default function BienPage() {
                           value={formEmail}
                           onChange={(e) => setFormEmail(e.target.value)}
                           placeholder={t("bien.email_optionnel")}
+                          aria-label={t("bien.email_optionnel")}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
                         />
                         <textarea
                           value={formMessage}
                           onChange={(e) => setFormMessage(e.target.value)}
                           placeholder={t("bien.votre_message")}
+                          aria-label={t("bien.votre_message")}
                           rows={3}
                           className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium resize-none"
                         />
@@ -841,7 +845,7 @@ export default function BienPage() {
                           ) : (
                             <Send size={18} />
                           )}
-                          {formLoading ? t("bien.envoi_en_cours") : "Envoyer"}
+                          {formLoading ? t("bien.envoi_en_cours") : t("bien.envoyer")}
                         </button>
 
                         <a
@@ -958,10 +962,11 @@ export default function BienPage() {
               />
 
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
+                <label htmlFor="rdv-f1" className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
                   {t("bien.votre_nom_2")}
                 </label>
                 <input
+                  id="rdv-f1"
                   type="text"
                   required
                   value={rdvName}
@@ -972,10 +977,11 @@ export default function BienPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
+                <label htmlFor="rdv-f2" className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
                   {t("bien.telephone_2")}
                 </label>
                 <input
+                  id="rdv-f2"
                   type="tel"
                   required
                   value={rdvPhone}
@@ -986,10 +992,11 @@ export default function BienPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
+                <label htmlFor="rdv-f3" className="block text-xs font-semibold text-foreground/70 mb-1.5 uppercase tracking-wider">
                   {t("bien.email_optionnel_2")}
                 </label>
                 <input
+                  id="rdv-f3"
                   type="email"
                   value={rdvEmail}
                   onChange={(e) => setRdvEmail(e.target.value)}

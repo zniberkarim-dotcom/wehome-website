@@ -320,19 +320,19 @@ function FilterPanel({
         }
       >
         <div className="flex flex-wrap gap-1.5">
-          {PROPERTY_TYPES.map((t) => {
-            const active = params.types?.includes(t) ?? false;
+          {PROPERTY_TYPES.map((type) => {
+            const active = params.types?.includes(type) ?? false;
             return (
               <button
-                key={t}
-                onClick={() => set({ types: toggleInArray(params.types, t) })}
+                key={type}
+                onClick={() => set({ types: toggleInArray(params.types, type) })}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   active
                     ? "bg-primary text-white border-primary"
                     : "bg-background text-muted-foreground border-border hover:bg-sand/50"
                 }`}
               >
-                {t}
+                {t(`types.${type}`, { defaultValue: type })}
               </button>
             );
           })}

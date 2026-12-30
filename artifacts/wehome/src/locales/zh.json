@@ -881,7 +881,8 @@
     "bien_introuvable": "未找到该房产",
     "a_vendre": "出售",
     "a_louer": "出租",
-    "slots_legend": "您的时间段（最多 {{max}} 个）*"
+    "slots_legend": "您的时间段（最多 {{max}} 个）*",
+    "envoyer": "发送"
   },
   "why": {
     "card2_title": "每套房源都有专属经纪人",
