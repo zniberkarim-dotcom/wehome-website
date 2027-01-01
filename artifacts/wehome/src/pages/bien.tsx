@@ -13,8 +13,6 @@ import {
   recordFinancingConsent,
 } from "@/lib/data";
 import {
-  BUYER_ALERT_CONFIRM_NOTE,
-  BUYER_ALERT_LABEL,
   BUYER_ALERT_SOURCES,
   shouldRecordConsent,
 } from "@/lib/buyerAlertConsent";
@@ -67,10 +65,12 @@ import { MortgageCalculator } from "@/components/financement/MortgageCalculator"
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
 import { PlaceLinks } from "@/components/geo/PlaceText";
 import { LeadFormNotice } from "@/components/forms/LeadFormNotice";
+import { useConsentTexts } from "@/lib/consentTexts";
 import { FINANCING_SOURCES, shouldRecordFinancing } from "@/lib/leadTransparency";
 
 export default function BienPage() {
   const { t } = useTranslation();
+  const consent = useConsentTexts();
   const params = useParams<{ id: string }>();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [failedIndexes, setFailedIndexes] = useState<Set<number>>(new Set());
@@ -234,9 +234,9 @@ export default function BienPage() {
         notes: `Demande depuis wehome.ma — Réf: ${property!.reference ?? property!.id}`,
       });
       if (shouldRecordConsent(rdvAlertsOptIn, rdvEmail))
-        await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit);
+        await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit, consent.lang);
       if (shouldRecordFinancing(rdvFinancing, rdvPhone))
-        await recordFinancingConsent(rdvPhone, FINANCING_SOURCES.visit);
+        await recordFinancingConsent(rdvPhone, FINANCING_SOURCES.visit, consent.lang);
       setRdvSuccess(true);
     } catch (err) {
       setRdvError(
@@ -265,7 +265,7 @@ export default function BienPage() {
         property_reference: property.reference ?? property.id,
       });
       if (shouldRecordFinancing(formFinancing, formPhone))
-        await recordFinancingConsent(formPhone, FINANCING_SOURCES.listing);
+        await recordFinancingConsent(formPhone, FINANCING_SOURCES.listing, consent.lang);
       setFormSuccess(true);
     } catch (err) {
       setFormError(isFormLimitError(err) ? formLimitMessage() : t("bien.erreur_lors_de_l"));
@@ -1011,9 +1011,9 @@ export default function BienPage() {
                     className="mt-0 h-6 w-6 shrink-0 accent-primary"
                   />
                   <span>
-                    {BUYER_ALERT_LABEL}
+                    {consent.text.alert_label}
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {BUYER_ALERT_CONFIRM_NOTE}
+                      {consent.text.alert_confirm}
                     </span>
                   </span>
                 </label>

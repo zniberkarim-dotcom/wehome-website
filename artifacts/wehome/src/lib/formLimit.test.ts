@@ -43,7 +43,7 @@ describe("consent wording after the double opt-in", () => {
     expect(BUYER_ALERT_CONFIRM_NOTE).toContain("e-mail de confirmation");
     expect(BUYER_ALERT_WORDING_VERSION).toBe("v2-2027-01");
     expect(BUYER_ALERT_WORDING_VERSION).toMatch(/^[a-z0-9._-]{1,40}$/);
-    expect(read("../pages/contact.tsx")).toContain("{BUYER_ALERT_CONFIRM_NOTE}");
-    expect(read("../pages/bien.tsx")).toContain("{BUYER_ALERT_CONFIRM_NOTE}");
+    expect(read("../pages/contact.tsx")).toContain("{consent.text.alert_confirm}");
+    expect(read("../pages/bien.tsx")).toContain("{consent.text.alert_confirm}");
   });
 });
