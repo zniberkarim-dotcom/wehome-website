@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Search, Home, Network, ArrowRight } from "lucide-react";
-import { CRM_SIGNUP_URL } from "@/lib/pro";
+import { AGENCY_CONTACT_URL } from "@/lib/pro";
 
 const STEPS = [
   {
@@ -26,7 +26,7 @@ const STEPS = [
     audience: "how.step3_audience",
     title: "how.step3_title",
     body: "how.step3_body",
-    cta: { label: "how.step3_cta", href: CRM_SIGNUP_URL, external: true },
+    cta: { label: "how.step3_cta", href: AGENCY_CONTACT_URL, external: false },
     number: "03",
   },
 ];

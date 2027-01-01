@@ -731,7 +731,7 @@
     "hero_badge": "Sign-up open",
     "hero_title_line1": "A shared real estate",
     "hero_title_line2": "shared real estate network, open to agencies.",
-    "hero_subtitle": "WeHome invites agencies to join a common platform — shared listings, common standards, more visibility. Sign-up is open.",
+    "hero_subtitle": "WeHome invites agencies to join its platform — more visibility on wehome.ma and common standards. Sharing listings between agencies is still being built. Sign-up is open.",
     "hero_cta": "Register my agency",
     "what_overline": "What you get",
     "what_title_line1": "Joining WeHome",
@@ -746,19 +746,21 @@
     "faq_1_q": "Do I keep my commissions?",
     "faq_1_a": "Yes. WeHome does not take a commission on your transactions. The subscription terms are shown on the professional area.",
     "faq_2_q": "Can my competitors see my listings?",
-    "faq_2_a": "Your listings are visible to buyers on the platform. Other agencies see available properties but not your client contacts. That's exactly the MLS model — transparency for the market, not for competitors.",
+    "faq_2_a": "Your listings are visible to buyers on wehome.ma. Sharing listings between agencies is not open yet: when it is, other agencies will see available properties, never your client contacts. That is the MLS principle — transparency for the market, not for competitors.",
     "faq_3_q": "In which cities will the network be available?",
     "faq_3_a": "The network starts in Casablanca. Other cities will follow according to partners' demand.",
     "faq_4_q": "When can I join the network?",
-    "faq_4_a": "Right now: sign-up is open on WeHome's professional area.",
+    "faq_4_a": "Right now. Agencies write to us through the “Register my agency” form and the WeHome team opens their account; independent agents sign up directly on the professional area. Sharing listings between agencies is not available yet.",
     "closing_title_line1": "Morocco's real estate market",
     "closing_title_line2": "needs a common standard.",
     "closing_subtitle": "Let's build it together.",
     "signup_overline": "Sign up",
-    "signup_title": "Create your agency's account.",
-    "signup_subtitle": "Sign-up is done on our professional area, in a few minutes.",
-    "signup_cta": "Sign up on the pro area",
-    "signup_note": "Every request is reviewed by the WeHome team before the account is activated."
+    "signup_title": "Register your agency.",
+    "signup_subtitle": "Write to us: the WeHome team replies, opens your agency's account and guides your first steps.",
+    "signup_cta": "Register my agency",
+    "signup_note": "Every request is reviewed by the WeHome team before the account is activated.",
+    "signup_indep": "Are you an independent agent?",
+    "signup_indep_cta": "Sign up directly on the pro area"
   },
   "legal": {
     "overline": "Legal information",
@@ -902,7 +904,7 @@
     "step3_title": "Are you an agency?",
     "step1_body": "Browse our properties with their photos, price and neighbourhood. A WeHome agent answers you and arranges the visit.",
     "step2_body": "A free valuation based on market prices in your neighbourhood and an agent's opinion. Your property is presented on wehome.ma. Support through to signature.",
-    "step3_body": "WeHome is building a shared real estate network in Morocco. Partner agencies can sign up right now on the professional area.",
+    "step3_body": "WeHome is building a shared real estate network in Morocco: sharing listings between agencies is not open yet. Agencies can already ask to register.",
     "step2_cta": "Value my property →",
     "step3_cta": "Register my agency →",
     "overline": "How WeHome works",
@@ -1266,7 +1268,8 @@
     "subject_3": "Sell / list my property",
     "subject_4": "Become a partner agent",
     "subject_5": "Press / partnership",
-    "subject_6": "Other"
+    "subject_6": "Register my agency",
+    "subject_7": "Other"
   },
   "meta": {
     "home": {

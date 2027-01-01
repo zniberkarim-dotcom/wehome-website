@@ -43,6 +43,7 @@ const SUBJECTS = [
   "Vendre / publier mon bien",
   "Devenir agent partenaire",
   "Presse / partenariat",
+  "Inscrire mon agence",
   "Autre",
 ] as const;
 

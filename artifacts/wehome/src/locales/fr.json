@@ -731,7 +731,7 @@
     "hero_badge": "Inscription ouverte",
     "hero_title_line1": "Un réseau",
     "hero_title_line2": "immobilier partagé, ouvert aux agences.",
-    "hero_subtitle": "WeHome invite les agences à rejoindre une plateforme commune — des annonces partagées, des standards communs, plus de visibilité. L'inscription est ouverte.",
+    "hero_subtitle": "WeHome invite les agences à rejoindre sa plateforme : plus de visibilité sur wehome.ma et des standards communs. Le partage de biens entre agences est en construction. L'inscription est ouverte.",
     "hero_cta": "Inscrire mon agence",
     "what_overline": "Ce que vous obtenez",
     "what_title_line1": "Rejoindre WeHome,",
@@ -746,19 +746,21 @@
     "faq_1_q": "Est-ce que je garde mes commissions ?",
     "faq_1_a": "Oui. WeHome ne prend pas de commission sur vos transactions. Les conditions d'abonnement sont présentées sur l'espace professionnel.",
     "faq_2_q": "Est-ce que mes concurrents voient mes listings ?",
-    "faq_2_a": "Vos listings sont visibles aux acheteurs sur la plateforme. Les autres agences voient les biens disponibles mais pas vos contacts clients. C'est exactement le modèle MLS — la transparence au service du marché, pas de la concurrence.",
+    "faq_2_a": "Vos listings sont visibles des acheteurs sur wehome.ma. Le partage de biens entre agences n'est pas encore ouvert : quand il le sera, les autres agences verront les biens disponibles, jamais vos contacts clients. C'est le principe du MLS — la transparence au service du marché, pas de la concurrence.",
     "faq_3_q": "Dans quelles villes le réseau sera-t-il disponible ?",
     "faq_3_a": "Le réseau démarre à Casablanca. D'autres villes suivront selon la demande des partenaires.",
     "faq_4_q": "Quand puis-je rejoindre le réseau ?",
-    "faq_4_a": "Dès maintenant : l'inscription est ouverte sur l'espace professionnel de WeHome.",
+    "faq_4_a": "Dès maintenant. Les agences nous écrivent avec le formulaire « Inscrire mon agence » et l'équipe WeHome ouvre leur compte ; les agents indépendants s'inscrivent directement sur l'espace professionnel. Le partage de biens entre agences n'est pas encore disponible.",
     "closing_title_line1": "Le marché immobilier marocain",
     "closing_title_line2": "a besoin d'un standard commun.",
     "closing_subtitle": "Construisons-le ensemble.",
     "signup_overline": "Inscription",
-    "signup_title": "Créez le compte de votre agence.",
-    "signup_subtitle": "L'inscription se fait sur notre espace professionnel, en quelques minutes.",
-    "signup_cta": "S'inscrire sur l'espace pro",
-    "signup_note": "Chaque demande est examinée par l'équipe WeHome avant l'activation du compte."
+    "signup_title": "Inscrivez votre agence.",
+    "signup_subtitle": "Écrivez-nous : l'équipe WeHome vous répond, ouvre le compte de votre agence et vous accompagne dans vos premiers pas.",
+    "signup_cta": "Inscrire mon agence",
+    "signup_note": "Chaque demande est examinée par l'équipe WeHome avant l'activation du compte.",
+    "signup_indep": "Vous êtes agent indépendant ?",
+    "signup_indep_cta": "Inscrivez-vous directement sur l'espace pro"
   },
   "legal": {
     "overline": "Informations légales",
@@ -902,7 +904,7 @@
     "step3_title": "Vous êtes une agence ?",
     "step1_body": "Parcourez nos biens avec leurs photos, leur prix et leur quartier. Un agent WeHome vous répond et organise la visite.",
     "step2_body": "Estimation gratuite à partir des prix du marché dans votre quartier et de l'avis d'un agent. Votre bien est présenté sur wehome.ma. Accompagnement jusqu'à la signature.",
-    "step3_body": "WeHome construit un réseau immobilier partagé au Maroc. Les agences partenaires peuvent s'inscrire dès maintenant sur l'espace professionnel.",
+    "step3_body": "WeHome construit un réseau immobilier partagé au Maroc : le partage de biens entre agences n'est pas encore ouvert. Les agences peuvent déjà demander leur inscription.",
     "step2_cta": "Estimer mon bien →",
     "step3_cta": "Inscrire mon agence →",
     "overline": "Comment WeHome fonctionne",
@@ -1266,7 +1268,8 @@
     "subject_3": "Vendre / publier mon bien",
     "subject_4": "Devenir agent partenaire",
     "subject_5": "Presse / partenariat",
-    "subject_6": "Autre"
+    "subject_6": "Inscrire mon agence",
+    "subject_7": "Autre"
   },
   "meta": {
     "home": {

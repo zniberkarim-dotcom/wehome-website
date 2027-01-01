@@ -4,7 +4,8 @@ import { Globe, Tag, ShieldCheck, ChevronDown, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CRM_SIGNUP_URL } from "@/lib/pro";
+import { Link } from "wouter";
+import { AGENCY_CONTACT_URL, CRM_SIGNUP_URL } from "@/lib/pro";
 import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
 
 const PARTENAIRES_HERO = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80";
@@ -76,7 +77,7 @@ export default function PartenairesPage() {
       {/* ══════════════════════════════════════════════════════════
           HERO
       ══════════════════════════════════════════════════════════ */}
-      {(
+      {
         <section className="relative min-h-[80vh] flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
@@ -140,23 +141,26 @@ export default function PartenairesPage() {
               {t("partenaires.hero_subtitle")}
             </motion.p>
 
-            <motion.a
-              href={CRM_SIGNUP_URL}
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.58 }}
-              className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
-              style={{
-                background: "hsl(var(--primary))",
-                boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
-              }}
             >
-              {t("partenaires.hero_cta")}
-              <ArrowRight size={18} />
-            </motion.a>
+              <Link
+                href={AGENCY_CONTACT_URL}
+                className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
+                style={{
+                  background: "hsl(var(--primary))",
+                  boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
+                }}
+              >
+                {t("partenaires.hero_cta")}
+                <ArrowRight size={18} />
+              </Link>
+            </motion.div>
           </div>
         </section>
-      )}
+      }
 
       {/* ══════════════════════════════════════════════════════════
           WHAT AGENTS GET
@@ -228,8 +232,8 @@ export default function PartenairesPage() {
             <p className="text-muted-foreground text-sm leading-relaxed mb-8">
               {t("partenaires.signup_subtitle")}
             </p>
-            <a
-              href={CRM_SIGNUP_URL}
+            <Link
+              href={AGENCY_CONTACT_URL}
               className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
               style={{
                 background: "hsl(var(--primary))",
@@ -238,8 +242,17 @@ export default function PartenairesPage() {
             >
               {t("partenaires.signup_cta")}
               <ArrowRight size={18} />
-            </a>
+            </Link>
             <p className="text-xs text-muted-foreground mt-4">{t("partenaires.signup_note")}</p>
+            <p className="text-sm text-muted-foreground mt-8">
+              {t("partenaires.signup_indep")}{" "}
+              <a
+                href={CRM_SIGNUP_URL}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                {t("partenaires.signup_indep_cta")}
+              </a>
+            </p>
           </FadeIn>
         </div>
       </section>
@@ -311,8 +324,8 @@ export default function PartenairesPage() {
             {t("partenaires.closing_title_line2")}
           </h2>
           <p className="text-white/50 text-lg mb-10">{t("partenaires.closing_subtitle")}</p>
-          <a
-            href={CRM_SIGNUP_URL}
+          <Link
+            href={AGENCY_CONTACT_URL}
             className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
             style={{
               background: "hsl(var(--primary))",
@@ -321,7 +334,7 @@ export default function PartenairesPage() {
           >
             <ArrowRight size={18} />
             {t("partenaires.hero_cta")}
-          </a>
+          </Link>
         </FadeIn>
       </section>
 

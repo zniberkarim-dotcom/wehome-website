@@ -6,6 +6,9 @@ import { fetchPlaceByKey, type PlaceValue } from "@/lib/geo";
  * search form with that subject and place already chosen. Nothing is sent until the visitor submits the form.
  */
 export type SearchSubject = "Acheter un bien" | "Louer un bien";
+/** The subject an agency arrives with from /partenaires and the home page (`/contact?sujet=agence`). Agencies do not sign up in the CRM: they write to us. */
+export const AGENCY_SUBJECT = "Inscrire mon agence";
+export type PrefillSubject = SearchSubject | typeof AGENCY_SUBJECT;
 
 /** The link a search with no result offers. `transaction` is the page's filter ("Location" → rent, anything else → buy). */
 export function notifyMeUrl(transaction: string | undefined, placeKey: string | undefined): string {
@@ -14,10 +17,16 @@ export function notifyMeUrl(transaction: string | undefined, placeKey: string | 
   return `/contact?${q.toString()}`;
 }
 
-/** The subject asked for in the address (`?sujet=acheter|louer`), or undefined. */
-export function prefillSubject(search: string): SearchSubject | undefined {
+/** The subject asked for in the address (`?sujet=acheter|louer|agence`), or undefined. */
+export function prefillSubject(search: string): PrefillSubject | undefined {
   const v = new URLSearchParams(search).get("sujet");
-  return v === "acheter" ? "Acheter un bien" : v === "louer" ? "Louer un bien" : undefined;
+  return v === "acheter"
+    ? "Acheter un bien"
+    : v === "louer"
+      ? "Louer un bien"
+      : v === "agence"
+        ? AGENCY_SUBJECT
+        : undefined;
 }
 
 /** The place key asked for in the address (`?ville=casablanca/maarif`): letters, digits and dashes only. */
