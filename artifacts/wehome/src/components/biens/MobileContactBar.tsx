@@ -12,10 +12,15 @@ import { CENTRAL_PHONE } from "@/lib/contact";
 export function MobileContactBar({
   whatsappUrl,
   onVisit,
+  onWhatsApp,
+  onCall,
   hidden = false,
 }: {
   whatsappUrl: string;
   onVisit: () => void;
+  /** Optional counters (contact clicks per listing): called when the link is tapped, before the browser follows it. */
+  onWhatsApp?: () => void;
+  onCall?: () => void;
   /** True while a dialog or the full-screen gallery is open: the bar steps aside, the spacer stays. */
   hidden?: boolean;
 }) {
@@ -33,6 +38,7 @@ export function MobileContactBar({
           <div className="mx-auto grid max-w-md grid-cols-[1fr_0.9fr_1.8fr] gap-2">
             <a
               href={whatsappUrl}
+              onClick={onWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
               className={`${item} border-2 border-foreground/80 text-foreground`}
@@ -42,6 +48,7 @@ export function MobileContactBar({
             </a>
             <a
               href={`tel:${CENTRAL_PHONE}`}
+              onClick={onCall}
               className={`${item} border border-border text-foreground`}
             >
               <Phone size={15} aria-hidden />

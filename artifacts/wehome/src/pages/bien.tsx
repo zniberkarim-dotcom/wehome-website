@@ -13,8 +13,6 @@ import {
   recordFinancingConsent,
 } from "@/lib/data";
 import {
-  BUYER_ALERT_CONFIRM_NOTE,
-  BUYER_ALERT_LABEL,
   BUYER_ALERT_SOURCES,
   shouldRecordConsent,
 } from "@/lib/buyerAlertConsent";
@@ -62,15 +60,18 @@ import {
 } from "@/components/ui/dialog";
 import { useSwipe } from "@/hooks/useSwipe";
 import { recordPropertyView } from "@/lib/views";
+import { recordContactClick, type ContactKind } from "@/lib/contactClicks";
 import { setPageMeta } from "@/lib/pageMeta";
 import { MortgageCalculator } from "@/components/financement/MortgageCalculator";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
 import { PlaceLinks } from "@/components/geo/PlaceText";
 import { LeadFormNotice } from "@/components/forms/LeadFormNotice";
+import { useConsentTexts } from "@/lib/consentTexts";
 import { FINANCING_SOURCES, shouldRecordFinancing } from "@/lib/leadTransparency";
 
 export default function BienPage() {
   const { t } = useTranslation();
+  const consent = useConsentTexts();
   const params = useParams<{ id: string }>();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [failedIndexes, setFailedIndexes] = useState<Set<number>>(new Set());
@@ -211,6 +212,10 @@ export default function BienPage() {
 
   const hasPrice = property.price > 0;
 
+  // Contact clicks are counted per listing (a number, nothing about the visitor): see lib/contactClicks.ts.
+  const trackContact = (kind: ContactKind) => {
+    if (property?.id) void recordContactClick(property.id, kind);
+  };
   const whatsappMessage = encodeURIComponent(
     `Bonjour WeHome,\n\nJe suis intéressé(e) par le bien "${property.title}" (Réf: ${property.reference ?? property.id}) situé à ${property.location}.\n\nPouvez-vous me donner plus d'informations ?\n\nMerci !`
   );
@@ -234,10 +239,11 @@ export default function BienPage() {
         notes: `Demande depuis wehome.ma — Réf: ${property!.reference ?? property!.id}`,
       });
       if (shouldRecordConsent(rdvAlertsOptIn, rdvEmail))
-        await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit);
+        await recordBuyerAlertConsent(rdvEmail, BUYER_ALERT_SOURCES.visit, consent.lang);
       if (shouldRecordFinancing(rdvFinancing, rdvPhone))
-        await recordFinancingConsent(rdvPhone, FINANCING_SOURCES.visit);
+        await recordFinancingConsent(rdvPhone, FINANCING_SOURCES.visit, consent.lang);
       setRdvSuccess(true);
+      trackContact("visit");
     } catch (err) {
       setRdvError(
         isFormLimitError(err)
@@ -265,7 +271,7 @@ export default function BienPage() {
         property_reference: property.reference ?? property.id,
       });
       if (shouldRecordFinancing(formFinancing, formPhone))
-        await recordFinancingConsent(formPhone, FINANCING_SOURCES.listing);
+        await recordFinancingConsent(formPhone, FINANCING_SOURCES.listing, consent.lang);
       setFormSuccess(true);
     } catch (err) {
       setFormError(isFormLimitError(err) ? formLimitMessage() : t("bien.erreur_lors_de_l"));
@@ -672,6 +678,7 @@ export default function BienPage() {
                       <div className="space-y-2">
                         <a
                           href={`tel:${CENTRAL_PHONE}`}
+                          onClick={() => trackContact("call")}
                           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors shadow-sm shadow-black/5"
                         >
                           <Phone size={16} />
@@ -680,6 +687,7 @@ export default function BienPage() {
                         <div className="grid grid-cols-2 gap-2">
                           <a
                             href={centralWhatsAppUrl(whatsappMessage)}
+                            onClick={() => trackContact("whatsapp")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border-2 border-foreground/80 text-foreground font-semibold text-xs hover:bg-foreground hover:text-background transition-colors"
@@ -740,6 +748,7 @@ export default function BienPage() {
                       <div className="space-y-2">
                         <a
                           href="tel:+212653535156"
+                          onClick={() => trackContact("call")}
                           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors"
                         >
                           <Phone size={16} />
@@ -748,6 +757,7 @@ export default function BienPage() {
                         <div className="grid grid-cols-2 gap-2">
                           <a
                             href={whatsappUrl}
+                            onClick={() => trackContact("whatsapp")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border-2 border-foreground/80 text-foreground font-semibold text-xs hover:bg-foreground hover:text-background transition-colors"
@@ -850,6 +860,7 @@ export default function BienPage() {
 
                         <a
                           href={whatsappUrl}
+                          onClick={() => trackContact("whatsapp")}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full py-3 rounded-xl border-2 border-foreground text-foreground font-bold flex items-center justify-center gap-2 hover:bg-foreground hover:text-background transition-colors duration-300 text-sm"
@@ -1011,9 +1022,9 @@ export default function BienPage() {
                     className="mt-0 h-6 w-6 shrink-0 accent-primary"
                   />
                   <span>
-                    {BUYER_ALERT_LABEL}
+                    {consent.text.alert_label}
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {BUYER_ALERT_CONFIRM_NOTE}
+                      {consent.text.alert_confirm}
                     </span>
                   </span>
                 </label>
@@ -1050,6 +1061,8 @@ export default function BienPage() {
       <Footer />
       <MobileContactBar
         whatsappUrl={centralWhatsAppUrl(whatsappMessage)}
+        onWhatsApp={() => trackContact("whatsapp")}
+        onCall={() => trackContact("call")}
         hidden={rdvOpen || fullscreen}
         onVisit={() => {
           setRdvOpen(true);

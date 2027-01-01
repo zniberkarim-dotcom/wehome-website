@@ -1,21 +1,11 @@
-import { useRef, useState } from "react";
-import { SuccessAnchor } from "@/components/SuccessAnchor";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "wouter";
-import {
-  Globe,
-  Tag,
-  ShieldCheck,
-  ChevronDown,
-  CheckCircle2,
-  Loader2,
-  ArrowRight,
-} from "lucide-react";
+import { Globe, Tag, ShieldCheck, ChevronDown, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { submitPartenairesWaitlist } from "@/lib/data";
-import { formLimitMessage, isFormLimitError } from "@/lib/formLimit";
+import { Link } from "wouter";
+import { AGENCY_CONTACT_URL, CRM_SIGNUP_URL } from "@/lib/pro";
 import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
 
 const PARTENAIRES_HERO = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80";
@@ -74,85 +64,20 @@ const FAQ = [
   { qKey: "partenaires.faq_4_q", aKey: "partenaires.faq_4_a" },
 ];
 
-// City names stay in Latin script across all locales (only the placeholder is translated).
-const VILLES = [
-  "Casablanca",
-  "Rabat",
-  "Marrakech",
-  "Tanger",
-  "Agadir",
-  "Fès",
-  "Meknès",
-  "Oujda",
-  "Kénitra",
-  "Témara",
-  "Autre",
-];
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function PartenairesPage() {
   const { t } = useTranslation();
-  const formRef = useRef<HTMLDivElement>(null);
-  const scrollToForm = () =>
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  // Form state
-  const [nom, setNom] = useState("");
-  const [nomAgence, setNomAgence] = useState("");
-  const [ville, setVille] = useState("");
-  const [telephone, setTelephone] = useState("");
-  const [email, setEmail] = useState("");
-
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const prenom = nom.trim().split(" ")[0] || "vous";
-
-  const validate = () => {
-    const e: Record<string, string> = {};
-    if (!nom.trim()) e.nom = t("partenaires.err_name");
-    if (!nomAgence.trim()) e.nomAgence = t("partenaires.err_agency");
-    if (!ville) e.ville = t("partenaires.err_city");
-    if (!telephone.trim()) e.telephone = t("partenaires.err_phone");
-    if (!email.trim() || !email.includes("@")) e.email = t("partenaires.err_email");
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setLoading(true);
-    setSubmitError("");
-    try {
-      await submitPartenairesWaitlist({
-        nom: nom.trim(),
-        nom_agence: nomAgence.trim(),
-        ville,
-        telephone: telephone.trim(),
-        email: email.trim(),
-      });
-      setSuccess(true);
-    } catch (err) {
-      setSubmitError(isFormLimitError(err) ? formLimitMessage() : t("partenaires.err_generic"));
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
-      <Navbar theme={success ? "light" : "dark"} />
+      <Navbar theme="dark" />
 
       {/* ══════════════════════════════════════════════════════════
           HERO
       ══════════════════════════════════════════════════════════ */}
-      {!success && (
+      {
         <section className="relative min-h-[80vh] flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
@@ -216,23 +141,26 @@ export default function PartenairesPage() {
               {t("partenaires.hero_subtitle")}
             </motion.p>
 
-            <motion.button
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.58 }}
-              onClick={scrollToForm}
-              className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
-              style={{
-                background: "hsl(var(--primary))",
-                boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
-              }}
             >
-              {t("partenaires.hero_cta")}
-              <ArrowRight size={18} />
-            </motion.button>
+              <Link
+                href={AGENCY_CONTACT_URL}
+                className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
+                style={{
+                  background: "hsl(var(--primary))",
+                  boxShadow: "0 8px 32px rgba(139,26,46,0.5)",
+                }}
+              >
+                {t("partenaires.hero_cta")}
+                <ArrowRight size={18} />
+              </Link>
+            </motion.div>
           </div>
         </section>
-      )}
+      }
 
       {/* ══════════════════════════════════════════════════════════
           WHAT AGENTS GET
@@ -292,194 +220,40 @@ export default function PartenairesPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          WAITLIST FORM
+          SIGN UP (open: the agency creates its account in the CRM)
       ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 md:py-28" style={{ background: "#f7f6f5" }} ref={formRef}>
+      <section className="py-20 md:py-28" style={{ background: "#f7f6f5" }}>
         <div className="max-w-xl mx-auto px-4 sm:px-6">
-          <FadeIn className="text-center mb-10">
-            <Overline>{t("partenaires.waitlist_overline")}</Overline>
+          <FadeIn className="text-center">
+            <Overline>{t("partenaires.signup_overline")}</Overline>
             <h2 className="font-display font-bold text-foreground text-3xl md:text-4xl mb-3">
-              {t("partenaires.waitlist_title")}
+              {t("partenaires.signup_title")}
             </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {t("partenaires.waitlist_subtitle")}
+            <p className="text-muted-foreground text-sm leading-relaxed mb-8">
+              {t("partenaires.signup_subtitle")}
+            </p>
+            <Link
+              href={AGENCY_CONTACT_URL}
+              className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
+              style={{
+                background: "hsl(var(--primary))",
+                boxShadow: "0 8px 32px rgba(139,26,46,0.35)",
+              }}
+            >
+              {t("partenaires.signup_cta")}
+              <ArrowRight size={18} />
+            </Link>
+            <p className="text-xs text-muted-foreground mt-4">{t("partenaires.signup_note")}</p>
+            <p className="text-sm text-muted-foreground mt-8">
+              {t("partenaires.signup_indep")}{" "}
+              <a
+                href={CRM_SIGNUP_URL}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                {t("partenaires.signup_indep_cta")}
+              </a>
             </p>
           </FadeIn>
-
-          <div className="bg-white rounded-3xl shadow-xl border border-border/40 p-8 md:p-10">
-            <AnimatePresence mode="wait">
-              {success ? (
-                <SuccessAnchor key="success">
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-center py-6"
-                  >
-                    <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
-                      style={{ background: "rgba(139,26,46,0.08)" }}
-                    >
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                      >
-                        <CheckCircle2 size={34} style={{ color: "hsl(var(--primary))" }} />
-                      </motion.div>
-                    </div>
-                    <h3 className="font-display font-bold text-foreground text-2xl mb-3">
-                      {t("partenaires.success_title", { name: prenom })}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed mb-7 text-sm max-w-sm mx-auto">
-                      {t("partenaires.success_body")}
-                    </p>
-                    <Link
-                      href="/"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-foreground/70 border border-border/50 hover:border-border hover:text-foreground transition-colors"
-                    >
-                      {t("partenaires.back_home")}
-                    </Link>
-                  </motion.div>
-                </SuccessAnchor>
-              ) : (
-                <motion.form
-                  key="form"
-                  onSubmit={handleSubmit}
-                  initial={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="space-y-4"
-                >
-                  {/* Nom */}
-                  <div>
-                    <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                      {t("partenaires.f_name")}{" "}
-                      <span style={{ color: "hsl(var(--primary))" }}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={nom}
-                      onChange={(e) => setNom(e.target.value)}
-                      placeholder={t("partenaires.f_name_placeholder")}
-                      className="w-full px-4 py-3.5 rounded-xl border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
-                    />
-                    {errors.nom && <p className="text-xs text-destructive mt-1.5">{errors.nom}</p>}
-                  </div>
-
-                  {/* Nom agence */}
-                  <div>
-                    <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                      {t("partenaires.f_agency")}{" "}
-                      <span style={{ color: "hsl(var(--primary))" }}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={nomAgence}
-                      onChange={(e) => setNomAgence(e.target.value)}
-                      placeholder={t("partenaires.f_agency_placeholder")}
-                      className="w-full px-4 py-3.5 rounded-xl border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
-                    />
-                    {errors.nomAgence && (
-                      <p className="text-xs text-destructive mt-1.5">{errors.nomAgence}</p>
-                    )}
-                  </div>
-
-                  {/* Ville */}
-                  <div>
-                    <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                      {t("partenaires.f_city")}{" "}
-                      <span style={{ color: "hsl(var(--primary))" }}>*</span>
-                    </label>
-                    <div className="relative">
-                      <select
-                        value={ville}
-                        onChange={(e) => setVille(e.target.value)}
-                        className="w-full px-4 py-3.5 rounded-xl border border-border/60 bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium appearance-none"
-                      >
-                        <option value="">{t("partenaires.f_city_placeholder")}</option>
-                        {VILLES.map((v) => (
-                          <option key={v} value={v}>
-                            {v}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown
-                        size={16}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-                      />
-                    </div>
-                    {errors.ville && (
-                      <p className="text-xs text-destructive mt-1.5">{errors.ville}</p>
-                    )}
-                  </div>
-
-                  {/* Tel + Email grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                        {t("partenaires.f_phone")}{" "}
-                        <span style={{ color: "hsl(var(--primary))" }}>*</span>
-                      </label>
-                      <input
-                        type="tel"
-                        value={telephone}
-                        onChange={(e) => setTelephone(e.target.value)}
-                        placeholder={t("partenaires.f_phone_placeholder")}
-                        className="w-full px-4 py-3.5 rounded-xl border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
-                      />
-                      {errors.telephone && (
-                        <p className="text-xs text-destructive mt-1.5">{errors.telephone}</p>
-                      )}
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold tracking-wider uppercase text-foreground/60 mb-2">
-                        {t("partenaires.f_email")}{" "}
-                        <span style={{ color: "hsl(var(--primary))" }}>*</span>
-                      </label>
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder={t("partenaires.f_email_placeholder")}
-                        className="w-full px-4 py-3.5 rounded-xl border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm font-medium"
-                      />
-                      {errors.email && (
-                        <p className="text-xs text-destructive mt-1.5">{errors.email}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {submitError && (
-                    <p className="text-sm text-destructive bg-destructive/5 px-4 py-3 rounded-xl">
-                      {submitError}
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-4 rounded-xl font-bold text-base text-white flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 mt-2"
-                    style={{
-                      background: "hsl(var(--primary))",
-                      boxShadow: "0 4px 20px rgba(139,26,46,0.25)",
-                    }}
-                  >
-                    {loading ? (
-                      <Loader2 size={18} className="animate-spin" />
-                    ) : (
-                      <ArrowRight size={18} />
-                    )}
-                    {loading ? t("partenaires.submitting") : t("partenaires.submit")}
-                  </button>
-
-                  <p className="text-center text-xs text-muted-foreground/60 pt-1">
-                    {t("partenaires.disclaimer")}
-                  </p>
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </div>
         </div>
       </section>
 
@@ -550,8 +324,8 @@ export default function PartenairesPage() {
             {t("partenaires.closing_title_line2")}
           </h2>
           <p className="text-white/50 text-lg mb-10">{t("partenaires.closing_subtitle")}</p>
-          <button
-            onClick={scrollToForm}
+          <Link
+            href={AGENCY_CONTACT_URL}
             className="inline-flex items-center gap-2 px-9 py-4 rounded-2xl font-bold text-base text-white hover:-translate-y-1 transition-all duration-300"
             style={{
               background: "hsl(var(--primary))",
@@ -560,7 +334,7 @@ export default function PartenairesPage() {
           >
             <ArrowRight size={18} />
             {t("partenaires.hero_cta")}
-          </button>
+          </Link>
         </FadeIn>
       </section>
 

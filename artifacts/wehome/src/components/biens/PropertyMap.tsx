@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { importLibrary, setOptions } from "@googlemaps/js-api-loader";
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import { MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { Property } from "@/lib/data";
 
 // Configure Maps API key once at module load
@@ -103,18 +104,28 @@ function makeClusterSvg(count: number): string {
 
 // ── InfoWindow HTML ───────────────────────────────────────────────────────────
 
-function makeInfoHtml(p: Property): string {
+interface InfoLabels {
+  perMonth: string;
+  bedsShort: string;
+  viewListing: string;
+  /** BCP 47 tag used to group the digits of the price */
+  locale: string;
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function makeInfoHtml(p: Property, l: InfoLabels): string {
   const imgSrc = p.photoUrl ?? (p.photos && p.photos[0]) ?? "";
   const imgHtml = imgSrc
     ? `<img src="${imgSrc}" alt="" style="width:100%;height:140px;object-fit:cover;display:block;" />`
     : `<div style="width:100%;height:80px;background:#f0ebe6;display:flex;align-items:center;justify-content:center;font-size:28px;">🏠</div>`;
 
   const priceStr = p.isRental
-    ? `${p.price.toLocaleString("fr-FR")} MAD/mois`
-    : `${p.price.toLocaleString("fr-FR")} MAD`;
+    ? `${p.price.toLocaleString(l.locale)} MAD${l.perMonth}`
+    : `${p.price.toLocaleString(l.locale)} MAD`;
 
   const specs: string[] = [];
-  if (p.beds) specs.push(`${p.beds} ch.`);
+  if (p.beds) specs.push(`${p.beds} ${l.bedsShort}`);
   if (p.surface) specs.push(`${p.surface} m²`);
 
   return `
@@ -122,13 +133,13 @@ function makeInfoHtml(p: Property): string {
     ${imgHtml}
     <div style="padding:12px 14px 14px;">
       <p style="margin:0 0 3px;font-size:13px;font-weight:700;color:#1a1208;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-        ${p.title}
+        ${esc(p.title)}
       </p>
-      <p style="margin:0 0 6px;font-size:11px;color:#8c7b70;">📍 ${p.location}</p>
+      <p style="margin:0 0 6px;font-size:11px;color:#8c7b70;">📍 ${esc(p.location)}</p>
       ${specs.length ? `<p style="margin:0 0 8px;font-size:11px;color:#6b5c52;">${specs.join(" &nbsp;·&nbsp; ")}</p>` : ""}
       <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#5C1428;">${priceStr}</p>
       <a href="/bien/${p.id}" style="display:block;text-align:center;padding:8px 12px;background:#5C1428;color:#fff;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.02em;">
-        Voir le bien →
+        ${esc(l.viewListing)}
       </a>
     </div>
   </div>`;
@@ -145,6 +156,14 @@ interface PropertyMapProps {
 type TaggedMarker = google.maps.Marker & { _propId?: string };
 
 export function PropertyMap({ properties, className = "" }: PropertyMapProps) {
+  const { t, i18n } = useTranslation();
+  const infoLabelsRef = useRef<InfoLabels>({ perMonth: "/mois", bedsShort: "ch.", viewListing: "Voir le bien →", locale: "fr-FR" });
+  infoLabelsRef.current = {
+    perMonth: t("map.per_month"),
+    bedsShort: t("map.beds_short"),
+    viewListing: t("map.view_listing"),
+    locale: i18n.language?.startsWith("zh") ? "zh-CN" : i18n.language?.startsWith("en") ? "en-GB" : "fr-FR",
+  };
   const mapDivRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef<TaggedMarker[]>([]);
@@ -253,7 +272,7 @@ export function PropertyMap({ properties, className = "" }: PropertyMapProps) {
         marker.setIcon(makeMarkerIcon(prop.price, prop.isRental, true));
         activeIdRef.current = prop.id;
 
-        iw.setContent(makeInfoHtml(prop));
+        iw.setContent(makeInfoHtml(prop, infoLabelsRef.current));
         iw.open({ map, anchor: marker });
       });
 
@@ -308,10 +327,8 @@ export function PropertyMap({ properties, className = "" }: PropertyMapProps) {
       <div className={`flex items-center justify-center bg-sand/30 rounded-2xl ${className}`}>
         <div className="text-center p-8">
           <MapPin size={32} className="text-muted-foreground mx-auto mb-3" />
-          <p className="text-sm font-medium text-foreground mb-1">Impossible de charger la carte</p>
-          <p className="text-xs text-muted-foreground">
-            Vérifiez la clé Google Maps dans le fichier .env
-          </p>
+          <p className="text-sm font-medium text-foreground mb-1">{t("map.load_error")}</p>
+          <p className="text-xs text-muted-foreground">{t("map.load_error_hint")}</p>
         </div>
       </div>
     );
@@ -327,7 +344,7 @@ export function PropertyMap({ properties, className = "" }: PropertyMapProps) {
         <div className="absolute inset-0 flex items-center justify-center bg-sand/40 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-3">
             <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-muted-foreground font-medium">Chargement de la carte…</p>
+            <p className="text-sm text-muted-foreground font-medium">{t("map.loading")}</p>
           </div>
         </div>
       )}
@@ -336,7 +353,7 @@ export function PropertyMap({ properties, className = "" }: PropertyMapProps) {
       {isReady && mappable.length > 0 && (
         <div className="absolute top-3 left-3 pointer-events-none z-10">
           <div className="bg-white/90 backdrop-blur-sm border border-border/60 rounded-full px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
-            {mappable.length} {mappable.length === 1 ? "bien" : "biens"} sur la carte
+            {t("map.count", { count: mappable.length })}
           </div>
         </div>
       )}
@@ -346,9 +363,9 @@ export function PropertyMap({ properties, className = "" }: PropertyMapProps) {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="bg-white/90 backdrop-blur-sm border border-border rounded-2xl px-6 py-4 text-center shadow-md max-w-xs">
             <MapPin size={28} className="text-muted-foreground mx-auto mb-2" />
-            <p className="text-sm font-semibold text-foreground mb-1">Coordonnées GPS manquantes</p>
+            <p className="text-sm font-semibold text-foreground mb-1">{t("map.no_gps_title")}</p>
             <p className="text-xs text-muted-foreground">
-              Les biens filtrés n'ont pas encore de position GPS renseignée.
+              {t("map.no_gps_body")}
             </p>
           </div>
         </div>

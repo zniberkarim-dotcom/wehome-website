@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Search, Home, Network, ArrowRight } from "lucide-react";
+import { AGENCY_CONTACT_URL } from "@/lib/pro";
 
 const STEPS = [
   {
@@ -17,7 +18,7 @@ const STEPS = [
     audience: "how.step2_audience",
     title: "how.step2_title",
     body: "how.step2_body",
-    cta: { label: "how.step2_cta", href: "/estimer" },
+    cta: { label: "how.step2_cta", href: "/estimer", external: false },
     number: "02",
   },
   {
@@ -25,10 +26,35 @@ const STEPS = [
     audience: "how.step3_audience",
     title: "how.step3_title",
     body: "how.step3_body",
-    cta: { label: "how.step3_cta", href: "/partenaires" },
+    cta: { label: "how.step3_cta", href: AGENCY_CONTACT_URL, external: false },
     number: "03",
   },
 ];
+
+/** An internal link, or (external) a plain link to another site: the agents' sign-up lives in the CRM. */
+function CtaLink({
+  href,
+  external,
+  className,
+  style,
+  children,
+}: {
+  href: string;
+  external?: boolean;
+  className: string;
+  style: React.CSSProperties;
+  children: React.ReactNode;
+}) {
+  return external ? (
+    <a href={href} className={className} style={style}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className} style={style}>
+      {children}
+    </Link>
+  );
+}
 
 export function HowItWorks() {
   const { t } = useTranslation();
@@ -102,8 +128,9 @@ export function HowItWorks() {
               <p className="text-muted-foreground text-sm leading-[1.8] flex-grow">{t(body)}</p>
 
               {cta && (
-                <Link
+                <CtaLink
                   href={cta.href}
+                  external={cta.external}
                   className="relative inline-flex items-center gap-1.5 mt-6 py-1 text-sm font-semibold group/link after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:scale-x-100"
                   style={{ color: "hsl(var(--primary))" }}
                 >
@@ -112,7 +139,7 @@ export function HowItWorks() {
                     size={14}
                     className="group-hover/link:translate-x-1 transition-transform"
                   />
-                </Link>
+                </CtaLink>
               )}
             </motion.div>
           ))}

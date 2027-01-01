@@ -15,7 +15,9 @@
     "logged_in_as": "Connecté en tant que",
     "logout": "Déconnexion",
     "open_menu": "Ouvrir le menu",
-    "language": "Langue"
+    "language": "Langue",
+    "agent_role": "Agent WeHome",
+    "favorites_count": "Favoris ({{count}})"
   },
   "geo": {
     "ph_any": "Ville ou quartier",
@@ -726,11 +728,11 @@
     "founders_body": "-{{discount}}% tant que votre abonnement reste actif, pour les {{limit}} premiers membres. En échange : {{min}} annonces actives minimum et vos retours pendant {{months}} mois."
   },
   "partenaires": {
-    "hero_badge": "Bientôt disponible",
+    "hero_badge": "Inscription ouverte",
     "hero_title_line1": "Un réseau",
-    "hero_title_line2": "immobilier partagé, en construction.",
-    "hero_subtitle": "WeHome invite des agences à rejoindre une plateforme commune — des listings partagés, des standards communs, plus de visibilité. Le réseau se construit maintenant.",
-    "hero_cta": "Rejoindre la liste d'attente",
+    "hero_title_line2": "immobilier partagé, ouvert aux agences.",
+    "hero_subtitle": "WeHome invite les agences à rejoindre sa plateforme : plus de visibilité sur wehome.ma et des standards communs. Le partage de biens entre agences est en construction. L'inscription est ouverte.",
+    "hero_cta": "Inscrire mon agence",
     "what_overline": "Ce que vous obtenez",
     "what_title_line1": "Rejoindre WeHome,",
     "what_title_line2": "c'est rejoindre un standard.",
@@ -740,43 +742,25 @@
     "what2_body": "Vous gardez votre nom, votre logo, vos contacts. WeHome amplifie votre reach, pas votre identité. Votre marque reste la vôtre.",
     "what3_title": "Standards partagés",
     "what3_body": "Des standards communs : des biens photographiés, des informations complètes. Un réseau qui protège la qualité — et donc la confiance des acheteurs dans toutes les agences membres.",
-    "waitlist_overline": "Liste d'attente",
-    "waitlist_title": "Réservez votre place.",
-    "waitlist_subtitle": "Les premières agences partenaires bénéficieront de conditions préférentielles et d'un accès prioritaire au lancement.",
-    "f_name": "Nom et prénom",
-    "f_name_placeholder": "Sara Alaoui",
-    "f_agency": "Nom de l'agence",
-    "f_agency_placeholder": "Immo Premium Casablanca",
-    "f_city": "Ville",
-    "f_city_placeholder": "Sélectionner une ville...",
-    "f_phone": "Téléphone",
-    "f_phone_placeholder": "+212 6XX XXX XXX",
-    "f_email": "Email professionnel",
-    "f_email_placeholder": "contact@monagence.ma",
-    "err_name": "Entrez votre nom",
-    "err_agency": "Entrez le nom de votre agence",
-    "err_city": "Sélectionnez votre ville",
-    "err_phone": "Entrez votre téléphone",
-    "err_email": "Entrez un email valide",
-    "err_generic": "Une erreur est survenue. Veuillez réessayer ou nous contacter directement.",
-    "submitting": "Envoi en cours...",
-    "submit": "Rejoindre la liste d'attente",
-    "disclaimer": "Aucun engagement. Conditions préférentielles réservées aux premiers inscrits.",
-    "success_title": "Merci {{name}}. Vous êtes sur la liste.",
-    "success_body": "Nous vous contacterons en priorité lors du lancement du réseau WeHome. Bienvenue dans l'aventure.",
-    "back_home": "Retour à l'accueil",
     "faq_title": "Questions fréquentes",
     "faq_1_q": "Est-ce que je garde mes commissions ?",
-    "faq_1_a": "Oui. WeHome ne prend pas de commission sur vos transactions. Le modèle partenaire est basé sur un abonnement mensuel — les détails seront communiqués aux membres de la liste en priorité.",
+    "faq_1_a": "Oui. WeHome ne prend pas de commission sur vos transactions. Les conditions d'abonnement sont présentées sur l'espace professionnel.",
     "faq_2_q": "Est-ce que mes concurrents voient mes listings ?",
-    "faq_2_a": "Vos listings sont visibles aux acheteurs sur la plateforme. Les autres agences voient les biens disponibles mais pas vos contacts clients. C'est exactement le modèle MLS — la transparence au service du marché, pas de la concurrence.",
+    "faq_2_a": "Vos listings sont visibles des acheteurs sur wehome.ma. Le partage de biens entre agences n'est pas encore ouvert : quand il le sera, les autres agences verront les biens disponibles, jamais vos contacts clients. C'est le principe du MLS — la transparence au service du marché, pas de la concurrence.",
     "faq_3_q": "Dans quelles villes le réseau sera-t-il disponible ?",
-    "faq_3_a": "Le lancement commence à Casablanca. D'autres villes suivront selon la demande des partenaires.",
-    "faq_4_q": "Quand le réseau sera-t-il lancé ?",
-    "faq_4_a": "Nous ciblons un lancement réseau dans les 12 prochains mois. Les agences sur liste d'attente seront les premières informées et bénéficieront de conditions préférentielles.",
+    "faq_3_a": "Le réseau démarre à Casablanca. D'autres villes suivront selon la demande des partenaires.",
+    "faq_4_q": "Quand puis-je rejoindre le réseau ?",
+    "faq_4_a": "Dès maintenant. Les agences nous écrivent avec le formulaire « Inscrire mon agence » et l'équipe WeHome ouvre leur compte ; les agents indépendants s'inscrivent directement sur l'espace professionnel. Le partage de biens entre agences n'est pas encore disponible.",
     "closing_title_line1": "Le marché immobilier marocain",
     "closing_title_line2": "a besoin d'un standard commun.",
-    "closing_subtitle": "Construisons-le ensemble."
+    "closing_subtitle": "Construisons-le ensemble.",
+    "signup_overline": "Inscription",
+    "signup_title": "Inscrivez votre agence.",
+    "signup_subtitle": "Écrivez-nous : l'équipe WeHome vous répond, ouvre le compte de votre agence et vous accompagne dans vos premiers pas.",
+    "signup_cta": "Inscrire mon agence",
+    "signup_note": "Chaque demande est examinée par l'équipe WeHome avant l'activation du compte.",
+    "signup_indep": "Vous êtes agent indépendant ?",
+    "signup_indep_cta": "Inscrivez-vous directement sur l'espace pro"
   },
   "legal": {
     "overline": "Informations légales",
@@ -814,7 +798,7 @@
     "sell_property": "Vendre votre bien",
     "estimate_property": "Estimer mon bien",
     "financing_calc": "Calculateur de financement",
-    "find_agent": "Trouver un agent",
+    "become_agent": "Devenir agent WeHome",
     "contact": "Contact",
     "about": "À Propos",
     "join_network": "Rejoindre le réseau",
@@ -920,9 +904,9 @@
     "step3_title": "Vous êtes une agence ?",
     "step1_body": "Parcourez nos biens avec leurs photos, leur prix et leur quartier. Un agent WeHome vous répond et organise la visite.",
     "step2_body": "Estimation gratuite à partir des prix du marché dans votre quartier et de l'avis d'un agent. Votre bien est présenté sur wehome.ma. Accompagnement jusqu'à la signature.",
-    "step3_body": "WeHome construit un réseau immobilier partagé au Maroc. Rejoignez la liste d'attente des agences partenaires et soyez parmi les premiers.",
+    "step3_body": "WeHome construit un réseau immobilier partagé au Maroc : le partage de biens entre agences n'est pas encore ouvert. Les agences peuvent déjà demander leur inscription.",
     "step2_cta": "Estimer mon bien →",
-    "step3_cta": "Rejoindre le réseau →",
+    "step3_cta": "Inscrire mon agence →",
     "overline": "Comment WeHome fonctionne",
     "title_part1": "Une plateforme.",
     "title_part2": "Trois façons d'en bénéficier."
@@ -1284,7 +1268,8 @@
     "subject_3": "Vendre / publier mon bien",
     "subject_4": "Devenir agent partenaire",
     "subject_5": "Presse / partenariat",
-    "subject_6": "Autre"
+    "subject_6": "Inscrire mon agence",
+    "subject_7": "Autre"
   },
   "meta": {
     "home": {
@@ -1347,5 +1332,17 @@
       "title": "Politique relative aux cookies | WeHome",
       "description": "Les cookies et traceurs utilisés sur wehome.ma."
     }
+  },
+  "map": {
+    "load_error": "Impossible de charger la carte",
+    "load_error_hint": "Réessayez dans un instant ou consultez la liste des biens.",
+    "loading": "Chargement de la carte…",
+    "count_one": "{{count}} bien sur la carte",
+    "count_other": "{{count}} biens sur la carte",
+    "no_gps_title": "Position des biens manquante",
+    "no_gps_body": "Les biens affichés n'ont pas encore de position sur la carte.",
+    "per_month": "/mois",
+    "beds_short": "ch.",
+    "view_listing": "Voir le bien →"
   }
 }

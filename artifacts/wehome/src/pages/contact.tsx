@@ -18,14 +18,12 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { recordBuyerAlertConsent, recordFinancingConsent, submitLead, submitSearchNeed } from "@/lib/data";
 import { LeadFormNotice } from "@/components/forms/LeadFormNotice";
+import { useConsentTexts } from "@/lib/consentTexts";
 import {
   FINANCING_SOURCES,
-  LEAD_TRANSPARENCY_WEHOME_ONLY,
   shouldRecordFinancing,
 } from "@/lib/leadTransparency";
 import {
-  BUYER_ALERT_CONFIRM_NOTE,
-  BUYER_ALERT_LABEL,
   BUYER_ALERT_SOURCES,
   shouldRecordConsent,
 } from "@/lib/buyerAlertConsent";
@@ -45,6 +43,7 @@ const SUBJECTS = [
   "Vendre / publier mon bien",
   "Devenir agent partenaire",
   "Presse / partenariat",
+  "Inscrire mon agence",
   "Autre",
 ] as const;
 
@@ -56,6 +55,7 @@ function toNum(v: string): number | null {
 
 export default function ContactPage() {
   const { t } = useTranslation();
+  const consent = useConsentTexts();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -115,9 +115,9 @@ export default function ContactPage() {
           message: fullMessage,
         });
         if (shouldRecordConsent(alertsOptIn, email))
-          await recordBuyerAlertConsent(email, BUYER_ALERT_SOURCES.search);
+          await recordBuyerAlertConsent(email, BUYER_ALERT_SOURCES.search, consent.lang);
         if (shouldRecordFinancing(financingOptIn, phone))
-          await recordFinancingConsent(phone, FINANCING_SOURCES.search);
+          await recordFinancingConsent(phone, FINANCING_SOURCES.search, consent.lang);
       } else {
         await submitLead({
           name: name.trim(),
@@ -346,9 +346,9 @@ export default function ContactPage() {
                           className="mt-0 h-6 w-6 shrink-0 accent-primary"
                         />
                         <span>
-                          {BUYER_ALERT_LABEL}
+                          {consent.text.alert_label}
                           <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {BUYER_ALERT_CONFIRM_NOTE}
+                            {consent.text.alert_confirm}
                           </span>
                         </span>
                       </label>
@@ -366,7 +366,7 @@ export default function ContactPage() {
                   </Field>
 
                   <LeadFormNotice
-                    text={LEAD_TRANSPARENCY_WEHOME_ONLY}
+                    variant="wehome"
                     financing={financingOptIn}
                     onFinancing={searchKind ? setFinancingOptIn : undefined}
                   />
