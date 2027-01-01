@@ -6,6 +6,7 @@ import { setPageMeta } from "@/lib/pageMeta";
 /** Address -> key of its title and description (meta.<key>.title / .description in the translation files). The server writes the French ones. */
 export const META_KEYS: Record<string, string> = {
   "/": "home",
+  "/terrains": "terrains",
   "/estimer": "estimer",
   "/publier": "publier",
   "/vendre": "publier",

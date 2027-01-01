@@ -24,6 +24,7 @@ export interface Listing {
   priceKind?: "sale" | "rental";
   surface: number | null;
   surfaceConstruite?: number | null;
+  surfaceTerrain?: number | null;
   chambres: number | null;
   sallesDeBains: number | null;
   title: string | null;
@@ -138,11 +139,21 @@ export function listingHead(p: Listing, shareImage?: string): ListingHead {
   const where = [clean(p.neighborhood), clean(p.city)].filter(Boolean).join(", ");
   const rent = p.transaction === "Location";
   const price = priceLabel(p);
-  const surface = (p.surfaceConstruite ?? 0) > 0 ? p.surfaceConstruite! : (p.surface ?? 0);
+  // A plot is described by its land surface and never by rooms (ADR-047).
+  const plot = /^\s*terrain\b/i.test(clean(p.type));
+  const surface = plot
+    ? (p.surfaceTerrain ?? 0) > 0
+      ? p.surfaceTerrain!
+      : (p.surface ?? 0) > 0
+        ? p.surface!
+        : (p.surfaceConstruite ?? 0)
+    : (p.surfaceConstruite ?? 0) > 0
+      ? p.surfaceConstruite!
+      : (p.surface ?? 0);
   const facts = [
     price,
     surface > 0 ? `${surface} m²` : "",
-    p.chambres && p.chambres > 0 ? `${p.chambres} chambre${p.chambres > 1 ? "s" : ""}` : "",
+    !plot && p.chambres && p.chambres > 0 ? `${p.chambres} chambre${p.chambres > 1 ? "s" : ""}` : "",
   ].filter(Boolean);
   const lead = `${name}${where && !name.includes(clean(p.neighborhood)) ? ` — ${where}` : ""}`;
   const title = `${lead}${price ? ` — ${price}` : ""} | WeHome`;
@@ -171,8 +182,8 @@ export function listingHead(p: Listing, shareImage?: string): ListingHead {
       "@type": "Accommodation",
       name: clean(p.type) || "Bien",
       ...(surface > 0 ? { floorSize: { "@type": "QuantitativeValue", value: surface, unitCode: "MTK" } } : {}),
-      ...(p.chambres && p.chambres > 0 ? { numberOfBedrooms: p.chambres } : {}),
-      ...(p.sallesDeBains && p.sallesDeBains > 0 ? { numberOfBathroomsTotal: p.sallesDeBains } : {}),
+      ...(!plot && p.chambres && p.chambres > 0 ? { numberOfBedrooms: p.chambres } : {}),
+      ...(!plot && p.sallesDeBains && p.sallesDeBains > 0 ? { numberOfBathroomsTotal: p.sallesDeBains } : {}),
       address: {
         "@type": "PostalAddress",
         ...(clean(p.neighborhood) ? { streetAddress: clean(p.neighborhood) } : {}),
@@ -264,6 +275,7 @@ const ALL_STATIC_PAGES = [
   "/biens",
   "/acheter",
   "/louer",
+  "/terrains",
   "/estimer",
   "/publier",
   "/financement",

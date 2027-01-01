@@ -36,6 +36,8 @@ export const API_BASE = (
  * place the two meet. It is deliberately NOT a third definition of a listing:
  * nothing here invents a field, and every property is one the API sends.
  */
+import type { LandFacts } from "./land";
+
 export interface ApiProperty {
   /** Internal UUID. Already public in `/bien/:id` URLs and saved favourites. */
   id: string | null;
@@ -70,6 +72,8 @@ export interface ApiProperty {
   longitude: number | null;
   createdAt: string | null;
   agent: { id: string | null; name: string | null } | null;
+  /** Land facts, for Terrain / Terrain industriel only; null for anything else (and absent before the CRM serves them). */
+  land?: LandFacts | null;
 }
 
 export interface ApiListResponse {

@@ -58,6 +58,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
   const navLinks: { name: string; href: string; external?: boolean }[] = [
     { name: t("nav.buy"), href: "/acheter" },
     { name: t("nav.rent"), href: "/louer" },
+    { name: t("nav.terrains"), href: "/terrains" },
     { name: t("nav.sell"), href: "/publier" },
     { name: t("nav.estimate"), href: "/estimer" },
     { name: t("nav.financing"), href: "/financement" },

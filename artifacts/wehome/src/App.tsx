@@ -15,6 +15,7 @@ import { SERVICES_PRO_ENABLED } from "@/lib/features";
 // Every page except the home page is fetched when the visitor goes there, so the first load carries the shell and the page being asked for.
 const NetworkPage = lazy(() => import("@/pages/network"));
 const BiensPage = lazy(() => import("@/pages/biens"));
+const TerrainsPage = lazy(() => import("@/pages/terrains"));
 const BienPage = lazy(() => import("@/pages/bien"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const DashboardIndexPage = lazy(() => import("@/pages/dashboard/index"));
@@ -120,6 +121,7 @@ function Router() {
       {/* Public site */}
       <Route path="/" component={HomePage} />
       <Route path="/biens" component={BiensPage} />
+      <Route path="/terrains" component={TerrainsPage} />
       {/* Clean place URLs, ready for SEO pages: /acheter/casablanca/maarif, /louer/rabat */}
       <Route path="/acheter" component={BiensPage} />
       <Route path="/acheter/:ville" component={BiensPage} />

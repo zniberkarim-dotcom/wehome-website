@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { formatMAD } from "@/lib/utils";
 import { useState, useCallback } from "react";
 import type { Property } from "@/lib/data";
+import { isLandType, isLandLegal, isLandUse, pricePerM2 } from "@/lib/land";
 import { getPropertyImageUrls } from "@/lib/data";
 import { useSwipe } from "@/hooks/useSwipe";
 import { FavoriteButton } from "@/components/favoris/FavoriteButton";
@@ -33,7 +34,9 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
   const showSalons = property.salons !== undefined && property.salons > 0;
   // Fallback: show total rooms as "Pièces" when individual room counts are absent
   const showRooms = !showBeds && !showSalons && property.rooms !== undefined && property.rooms > 0;
-  const isTerrain = ["Terrain", "Bâtiment industriel", "Commerce", "Ferme"].includes(property.type);
+  const isLand = isLandType(property.type);
+  const isTerrain = isLand || ["Bâtiment industriel", "Commerce", "Ferme"].includes(property.type);
+  const perM2 = isLand ? pricePerM2(property.price, property.surface) : null;
   const hasPrice = property.price > 0;
 
   // Key facts read as one dash-separated line rather than a 4-up grid. Order matches the
@@ -219,6 +222,9 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
           {hasPrice && property.priceLabel && (
             <p className="text-xs text-muted-foreground">{property.priceLabel}</p>
           )}
+          {perM2 !== null && (
+            <p className="text-xs text-muted-foreground">{t("land.per_m2", { value: perM2.toLocaleString("fr-FR") })}</p>
+          )}
           <p className="font-semibold text-foreground/90 line-clamp-1">{property.title}</p>
           <div className="flex items-start gap-1.5 mt-2 text-muted-foreground">
             <MapPin size={16} className="shrink-0 mt-0.5" />
@@ -237,6 +243,12 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
             <span className="font-semibold text-foreground">
               {property.surfaceLabel || `${property.surface.toLocaleString("fr-FR")} m²`}
             </span>
+            {isLand && isLandUse(property.land?.use) && (
+              <span className="ml-3 text-muted-foreground">{t(`land.use.${property.land?.use}`)}</span>
+            )}
+            {isLand && isLandLegal(property.land?.legalStatus) && (
+              <span className="ml-3 text-muted-foreground">· {t(`land.legal.${property.land?.legalStatus}`)}</span>
+            )}
           </div>
         ) : (
           <div className="flex flex-wrap items-baseline gap-y-1 py-4 border-y border-border/60 mt-auto text-sm">
