@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { casablancaInstant, proposeSlots, MAX_SLOTS } from "./visitSlots";
+import { isFixedHoliday } from "./moroccoHolidays";
 
 describe("visit slots", () => {
   it("proposes 7 days of slots, never a Sunday, none closer than 3 hours", () => {
@@ -28,5 +29,27 @@ describe("Morocco on UTC+0 since 20 September 2026", () => {
   });
   it("before the switch it is still UTC+1 outside Ramadan", () => {
     expect(casablancaInstant("2026-07-01", "10:00").toISOString()).toBe("2026-07-01T09:00:00.000Z");
+  });
+});
+
+describe("fixed Moroccan public holidays", () => {
+  it("offers no slot on a fixed holiday (1 Jan, 11 Jan, 14 Jan, 1 May, 30 Jul, 14/20/21 Aug, 6 Nov, 18 Nov)", () => {
+    const holidays = ["2027-01-01", "2027-01-11", "2027-01-14", "2027-05-01", "2027-07-30", "2027-08-14", "2027-08-20", "2027-08-21", "2027-11-06", "2027-11-18"];
+    for (const h of holidays) {
+      expect(isFixedHoliday(h), h).toBe(true);
+      const start = new Date(Date.parse(`${h}T00:00:00Z`) - 3 * 86_400_000);
+      const offered = proposeSlots(start, 10).map((d) => d.day);
+      expect(offered, h).not.toContain(h);
+    }
+  });
+  it("a normal working day is still offered", () => {
+    expect(isFixedHoliday("2027-01-12")).toBe(false);
+    const days = proposeSlots(new Date("2027-01-08T08:00:00Z"), 7).map((d) => d.day);
+    expect(days).toContain("2027-01-12");
+    expect(days).not.toContain("2027-01-11");
+    expect(days).not.toContain("2027-01-14");
+  });
+  it("does not pretend to know the religious holidays (they move every year)", () => {
+    expect(isFixedHoliday("2027-03-10")).toBe(false);
   });
 });

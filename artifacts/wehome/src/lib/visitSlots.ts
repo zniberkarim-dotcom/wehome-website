@@ -3,6 +3,8 @@
  * The visitor picks up to three; the CRM agent then plans or confirms one.
  * Times are Casablanca wall-clock times, sent as exact instants (the database re-checks hours and notice).
  */
+import { isFixedHoliday } from "./moroccoHolidays";
+
 export const SLOT_TIMES = ["10:00", "14:00", "17:00"] as const;
 export const MAX_SLOTS = 3;
 const TZ = "Africa/Casablanca";
@@ -56,7 +58,7 @@ const dayKey = (d: Date) =>
     day: "2-digit",
   }).format(d);
 
-/** The next `days` days (Sundays skipped), each with the slots that are still at least 3 h away. */
+/** The next `days` days (Sundays and the fixed public holidays skipped), each with the slots that are still at least 3 h away. */
 export function proposeSlots(now: Date = new Date(), days = 7): SlotDay[] {
   const out: SlotDay[] = [];
   const earliest = now.getTime() + 3 * 3_600_000;
@@ -67,7 +69,7 @@ export function proposeSlots(now: Date = new Date(), days = 7): SlotDay[] {
       timeZone: zoneAt(casablancaInstant(day, "12:00")),
       weekday: "short",
     }).format(casablancaInstant(day, "12:00"));
-    if (dow === "Sun") continue;
+    if (dow === "Sun" || isFixedHoliday(day)) continue;
     const slots = SLOT_TIMES.map((time) => ({ time, at: casablancaInstant(day, time) }))
       .filter((s) => s.at.getTime() >= earliest)
       .map((s) => ({ iso: s.at.toISOString(), time: s.time }));

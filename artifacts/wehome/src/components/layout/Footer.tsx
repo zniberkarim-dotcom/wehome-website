@@ -82,7 +82,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/agents" className="inline-block py-1 hover:text-primary transition-colors">
-                  {t("footer.find_agent")}
+                  {t("footer.become_agent")}
                 </Link>
               </li>
               <li>

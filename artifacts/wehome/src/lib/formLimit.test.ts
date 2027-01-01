@@ -26,7 +26,6 @@ describe("form limit message", () => {
       "contact",
       "estimer",
       "network",
-      "partenaires",
       "financement",
       "weoffice",
       "services-pro",
