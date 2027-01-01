@@ -1,5 +1,5 @@
 /**
- * Land plots on the website (ADR-047 of the CRM). "Terrain" and "Terrain industriel" are their own family: no rooms, bathrooms,
+ * Land plots on the website (ADR-049 of the CRM). "Terrain" and "Terrain industriel" are their own family: no rooms, bathrooms,
  * floor or furnishing; a use, a legal status and the facts a buyer asks for first. Pure.
  *
  * The API serves a surface in m² and a TOTAL price. Hectares and a price per m² are a convenience of the forms:
@@ -87,11 +87,21 @@ export function pricePerM2(totalMad: number | null | undefined, surfaceM2: numbe
 }
 
 export const MIN_SURFACE_M2 = 50;
+/** Under this total (MAD), or under MIN_PRICE_PER_M2_GATE MAD/m², land for sale that is not agricultural counts as missing its price (the CRM's gate). */
+export const MIN_TOTAL_PRICE_GATE = 50_000;
+export const MIN_PRICE_PER_M2_GATE = 50;
 export const MIN_PRICE_PER_M2_CITY = 100;
 
-export type LandWarningCode = "surface_small" | "price_per_m2_low";
+export type LandWarningCode = "surface_small" | "price_missing" | "price_per_m2_low";
 
-/** What looks wrong in what was typed. Never blocks. Farmland is not judged on its price per m². */
+/** The codes that the CRM's publication gate refuses on: the team cannot publish the plot until the seller's figure is corrected. */
+export const LAND_MISSING_CODES: LandWarningCode[] = ["surface_small", "price_missing"];
+
+/**
+ * What looks wrong in what was typed. The same two rules as the CRM's publication gate (ADR-049): a surface under 50 m² (check the unit: m² or hectares)
+ * and, for land for sale that is not agricultural (no use yet = not agricultural), a total under 50 000 MAD or under 50 MAD/m² ("looks like a price per m²")
+ * count as MISSING. Farmland keeps the warning only (under 100 MAD/m² in a city). Nothing here blocks the form: the plot is sent, the team corrects it.
+ */
 export function landWarnings(input: {
   surfaceM2: number | null;
   totalMad: number | null;
@@ -99,10 +109,15 @@ export function landWarnings(input: {
   use?: string | null;
 }): LandWarningCode[] {
   const out: LandWarningCode[] = [];
-  if (input.surfaceM2 !== null && input.surfaceM2 < MIN_SURFACE_M2) out.push("surface_small");
+  if (input.surfaceM2 !== null && input.surfaceM2 > 0 && input.surfaceM2 < MIN_SURFACE_M2) out.push("surface_small");
   const per = pricePerM2(input.totalMad, input.surfaceM2);
-  if (per !== null && per < MIN_PRICE_PER_M2_CITY && String(input.city ?? "").trim() !== "" && input.use !== "agricole")
-    out.push("price_per_m2_low");
+  const missingPrice =
+    input.use !== "agricole" &&
+    input.totalMad !== null &&
+    input.totalMad > 0 &&
+    (input.totalMad < MIN_TOTAL_PRICE_GATE || (per !== null && per < MIN_PRICE_PER_M2_GATE));
+  if (missingPrice) out.push("price_missing");
+  else if (per !== null && per < MIN_PRICE_PER_M2_CITY && String(input.city ?? "").trim() !== "") out.push("price_per_m2_low");
   return out;
 }
 

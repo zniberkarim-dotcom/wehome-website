@@ -974,6 +974,7 @@
       "empty": "Aucun terrain ne correspond à votre recherche.",
       "empty_hint": "Élargissez les filtres ou laissez-nous votre recherche : nous vous prévenons dès qu'un terrain correspond.",
       "none": "Aucun terrain n'est publié pour le moment.",
+      "publish": "Publier mon terrain",
       "reset": "Réinitialiser les filtres",
       "filters": "Filtres",
       "error": "Impossible de charger les terrains pour le moment."
@@ -1009,7 +1010,9 @@
       "total_shown": "Prix total : {{total}} MAD",
       "per_m2_shown": "soit {{value}} MAD/m²",
       "surface_shown": "= {{m2}} m²",
-      "warn_surface_small": "Surface inférieure à 50 m² : vérifiez l'unité (m² ou hectares).",
+      "warn_surface_small": "Surface inférieure à 50 m² : vérifiez l'unité : m² ou hectares.",
+      "warn_price_missing": "Ce prix ressemble à un prix au m² (moins de 50 000 MAD au total, ou moins de 50 MAD/m²) : saisissez le prix complet.",
+      "missing_prefix": "À corriger avant publication :",
       "warn_price_low": "Moins de 100 MAD le m² dans une ville : le prix saisi est peut-être un prix au m², ou la surface est en hectares.",
       "use": "Usage du terrain",
       "legal": "Statut juridique",

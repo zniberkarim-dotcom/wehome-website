@@ -1040,6 +1040,7 @@
       "empty": "没有符合条件的土地。",
       "empty_hint": "请放宽筛选条件，或留下您的需求：一有合适的土地我们会通知您。",
       "none": "目前没有已发布的土地。",
+      "publish": "发布我的土地",
       "reset": "重置筛选",
       "filters": "筛选",
       "error": "暂时无法加载土地信息。"
@@ -1075,7 +1076,9 @@
       "total_shown": "总价：{{total}} MAD",
       "per_m2_shown": "即 {{value}} MAD/m²",
       "surface_shown": "= {{m2}} m²",
-      "warn_surface_small": "面积小于 50 m²：请检查单位（平方米或公顷）。",
+      "warn_surface_small": "面积小于 50 m²：请检查单位：平方米或公顷。",
+      "warn_price_missing": "这个价格像是每平方米价格（总价低于 50,000 MAD，或低于 50 MAD/m²）：请填写完整总价。",
+      "missing_prefix": "发布前需更正：",
       "warn_price_low": "城市中每平方米低于 100 MAD：您填写的可能是每平方米价格，或面积的单位是公顷。",
       "use": "土地用途",
       "legal": "法律状态",

@@ -84,8 +84,32 @@ describe("the land page is wired everywhere a public page must be", () => {
     expect(lists.length).toBeGreaterThanOrEqual(3);
     for (const l of lists.filter((x) => x.includes("biens"))) expect(l, l).toMatch(/\bterrains\b/);
   });
-  it("is in the menu and the routes", () => {
-    expect(read("../components/layout/Navbar.tsx")).toMatch(/href: "\/terrains"/);
+  it("is in the menu (when a plot is online) and the routes", () => {
+    expect(read("../lib/navLinks.ts")).toMatch(/href: "\/terrains"/);
+    expect(read("../components/layout/Navbar.tsx")).toMatch(/buildNavLinks\(t, hasLand\)/);
     expect(read("../App.tsx")).toMatch(/path="\/terrains"/);
+  });
+});
+
+import { buildNavLinks } from "./navLinks";
+
+describe("the menu and the empty land page", () => {
+  const nav = (hasLand: boolean) => buildNavLinks((k) => k, hasLand).map((l) => l.href);
+  it("shows the Terrains link only when at least one plot is online", () => {
+    expect(nav(true)).toContain("/terrains");
+    expect(nav(false)).not.toContain("/terrains");
+    expect(nav(false)).toEqual(["/acheter", "/louer", "/publier", "/estimer", "/financement", "/agents"]);
+  });
+  it("keeps the page itself reachable (route and crawler rewrites stay)", () => {
+    const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+    expect(read("../App.tsx")).toMatch(/path="\/terrains"/);
+    expect(read("../../vercel.json")).toMatch(/\bterrains\b/);
+  });
+  it("an empty /terrains offers Publier mon terrain next to the alert button, and /publier opens on a plot", () => {
+    const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+    const page = read("../pages/terrains.tsx");
+    expect(page).toMatch(/all\.length === 0[\s\S]*href="\/publier\?type=Terrain"[\s\S]*land\.page\.publish/);
+    expect(page.indexOf("biens.notify_me")).toBeLessThan(page.indexOf("land.page.publish"));
+    expect(read("../pages/publier.tsx")).toMatch(/get\("type"\)/);
   });
 });

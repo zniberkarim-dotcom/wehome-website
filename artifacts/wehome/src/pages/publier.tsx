@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { useFieldControl } from "@/components/forms/fieldId";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Home as HomeIcon,
@@ -33,6 +33,7 @@ import { PROPERTY_TYPES, submitParticulierProperty, type ParticulierSubmission }
 import {
   EMPTY_LAND_INPUT,
   LAND_LEGAL_KEYS,
+  LAND_MISSING_CODES,
   LAND_USE_KEYS,
   buildLandSubmission,
   isLandType,
@@ -76,7 +77,9 @@ const whatsappVendre = `https://wa.me/212653535156?text=${encodeURIComponent(
 export default function PublierPage() {
   const { t } = useTranslation();
   // ── Form state ─────────────────────────────────────────────────────────────
-  const [type, setType] = useState<string>("Appartement");
+  // /publier?type=Terrain opens the form on a plot (the "Publier mon terrain" button of an empty /terrains).
+  const askedType = new URLSearchParams(useSearch()).get("type") ?? "";
+  const [type, setType] = useState<string>(isLandType(askedType) && PROPERTY_TYPES.includes(askedType) ? askedType : "Appartement");
   const [transaction, setTransaction] = useState<"Vente" | "Location">("Vente");
   // City and quartier come from the places reference; text it does not know is kept and flagged for review.
   const [villeV, setVilleV] = useState<PlaceValue>(EMPTY_PLACE);
@@ -91,7 +94,7 @@ export default function PublierPage() {
   const [meuble, setMeuble] = useState(false);
   const [description, setDescription] = useState("");
   const [features, setFeatures] = useState<string[]>([]);
-  // A plot (Terrain, Terrain industriel) has its own fields: no rooms, bathrooms or furnishing (ADR-047).
+  // A plot (Terrain, Terrain industriel) has its own fields: no rooms, bathrooms or furnishing (ADR-049).
   const [land, setLand] = useState<LandFormInput>(EMPTY_LAND_INPUT);
   const isLand = isLandType(type);
 
@@ -750,12 +753,23 @@ function LandPublishFields({ value, onChange, city }: { value: LandFormInput; on
           {t("land.form.total_shown", { total: nf(total) })}{per !== null ? ` · ${t("land.form.per_m2_shown", { value: nf(per) })}` : ""}
         </p>
       )}
-      {warnings.map((w) => (
-        <p key={w} role="status" className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          <AlertCircle size={16} className="mt-0.5 shrink-0" />
-          {w === "surface_small" ? t("land.form.warn_surface_small") : t("land.form.warn_price_low")}
-        </p>
-      ))}
+      {warnings.map((w) => {
+        const missing = LAND_MISSING_CODES.includes(w);
+        return (
+          <p
+            key={w}
+            role="status"
+            data-severity={missing ? "missing" : "warning"}
+            className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-sm ${missing ? "border-red-300 bg-red-50 text-red-900" : "border-amber-300 bg-amber-50 text-amber-900"}`}
+          >
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            <span>
+              {missing && <strong>{t("land.form.missing_prefix")} </strong>}
+              {w === "surface_small" ? t("land.form.warn_surface_small") : w === "price_missing" ? t("land.form.warn_price_missing") : t("land.form.warn_price_low")}
+            </span>
+          </p>
+        );
+      })}
 
       <div className="grid sm:grid-cols-2 gap-4">
         <Field label={t("land.form.use")} required>

@@ -30,11 +30,26 @@ describe("land plots", () => {
     expect(pricePerM2(2_500_000, 500)).toBe(5000);
     expect(pricePerM2(null, 500)).toBeNull();
   });
-  it("warns, never blocks: under 50 m², under 100 MAD/m² in a city (not for farmland)", () => {
+  it("counts as missing (the CRM gate): a surface under 50 m²; for land that is not agricultural a total under 50 000 MAD or under 50 MAD/m²", () => {
     expect(landWarnings({ surfaceM2: 30, totalMad: 900_000, city: "Casablanca" })).toEqual(["surface_small"]);
-    expect(landWarnings({ surfaceM2: 1034, totalMad: 18_000, city: "Casablanca" })).toEqual(["price_per_m2_low"]);
-    expect(landWarnings({ surfaceM2: 1034, totalMad: 18_000, city: "" })).toEqual([]);
-    expect(landWarnings({ surfaceM2: 50_000, totalMad: 400_000, city: "Meknès", use: "agricole" })).toEqual([]);
+    expect(landWarnings({ surfaceM2: 49, totalMad: 5_000_000 })).toEqual(["surface_small"]);
+    expect(landWarnings({ surfaceM2: 50, totalMad: 5_000_000 })).toEqual([]);
+    expect(landWarnings({ surfaceM2: 2000, totalMad: 49_999, city: "Rabat" })).toEqual(["price_missing"]);
+    expect(landWarnings({ surfaceM2: 30_000, totalMad: 1_000_000, city: "Rabat" })).toEqual(["price_missing"]);
+    // no city, no use yet: judged as not agricultural
+    expect(landWarnings({ surfaceM2: 1034, totalMad: 18_000, city: "" })).toEqual(["price_missing"]);
+    expect(landWarnings({ surfaceM2: 1034, totalMad: 18_000, city: "Casablanca", use: "villa" })).toEqual(["price_missing"]);
+  });
+  it("the owner's three rows: TER-0003 (18 000 MAD, 1 034 m²), TER-0018 (7 m²), TER-0029 (35 002 MAD, 5 500 m²)", () => {
+    expect(landWarnings({ surfaceM2: 1034, totalMad: 18_000, city: "Casablanca" })).toContain("price_missing");
+    expect(landWarnings({ surfaceM2: 7, totalMad: 3500, city: "Casablanca" })).toEqual(["surface_small", "price_missing"]);
+    expect(landWarnings({ surfaceM2: 5500, totalMad: 35_002, city: "Casablanca" })).toContain("price_missing");
+  });
+  it("between 50 and 100 MAD/m² in a city: a warning only; farmland keeps the warning only", () => {
+    expect(landWarnings({ surfaceM2: 1000, totalMad: 99_000, city: "Rabat" })).toEqual(["price_per_m2_low"]);
+    expect(landWarnings({ surfaceM2: 1000, totalMad: 100_000, city: "Rabat" })).toEqual([]);
+    expect(landWarnings({ surfaceM2: 50_000, totalMad: 400_000, city: "Meknès", use: "agricole" })).toEqual(["price_per_m2_low"]);
+    expect(landWarnings({ surfaceM2: 30_000, totalMad: 40_000, city: "Meknès", use: "agricole" })).toEqual(["price_per_m2_low"]);
     expect(landWarnings({ surfaceM2: 500, totalMad: 2_500_000, city: "Rabat" })).toEqual([]);
   });
   it("writes the height as R+n", () => {

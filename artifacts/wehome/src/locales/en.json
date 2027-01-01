@@ -974,6 +974,7 @@
       "empty": "No plot matches your search.",
       "empty_hint": "Widen the filters or leave us your search: we will tell you as soon as a plot matches.",
       "none": "No plot is published at the moment.",
+      "publish": "List my land",
       "reset": "Reset filters",
       "filters": "Filters",
       "error": "The plots could not be loaded right now."
@@ -1009,7 +1010,9 @@
       "total_shown": "Total price: {{total}} MAD",
       "per_m2_shown": "that is {{value}} MAD/m²",
       "surface_shown": "= {{m2}} m²",
-      "warn_surface_small": "Area under 50 m²: check the unit (m² or hectares).",
+      "warn_surface_small": "Area under 50 m²: check the unit: m² or hectares.",
+      "warn_price_missing": "This price looks like a price per m² (under 50,000 MAD in total, or under 50 MAD/m²): enter the full price.",
+      "missing_prefix": "To fix before publication:",
       "warn_price_low": "Under 100 MAD per m² in a city: the price may be a price per m², or the area may be in hectares.",
       "use": "Use of the land",
       "legal": "Legal status",

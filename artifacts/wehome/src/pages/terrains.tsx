@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Bell, Search } from "lucide-react";
+import { Bell, Search, Upload } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyCard } from "@/components/home/PropertyCard";
@@ -205,13 +205,25 @@ export default function TerrainsPage() {
                 {active > 0 ? t("land.page.empty") : t("land.page.none")}
               </h2>
               <p className="text-muted-foreground max-w-sm mx-auto">{t("land.page.empty_hint")}</p>
-              <Link
-                href="/contact?sujet=acheter"
-                className="mt-6 inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-[6px] bg-primary text-primary-foreground text-sm font-bold hover:bg-primary-hover transition-colors"
-              >
-                <Bell size={16} />
-                {t("biens.notify_me")}
-              </Link>
+              <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link
+                  href="/contact?sujet=acheter"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-[6px] bg-primary text-primary-foreground text-sm font-bold hover:bg-primary-hover transition-colors"
+                >
+                  <Bell size={16} />
+                  {t("biens.notify_me")}
+                </Link>
+                {/* Nothing online at all: the visitor may be the one who has a plot to list. */}
+                {all.length === 0 && (
+                  <Link
+                    href="/publier?type=Terrain"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-[6px] border border-primary text-primary text-sm font-bold hover:bg-primary/5 transition-colors"
+                  >
+                    <Upload size={16} />
+                    {t("land.page.publish")}
+                  </Link>
+                )}
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
