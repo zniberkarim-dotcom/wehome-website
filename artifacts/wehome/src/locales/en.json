@@ -15,7 +15,9 @@
     "logged_in_as": "Logged in as",
     "logout": "Sign out",
     "open_menu": "Open menu",
-    "language": "Language"
+    "language": "Language",
+    "agent_role": "WeHome agent",
+    "favorites_count": "Favorites ({{count}})"
   },
   "geo": {
     "ph_any": "City or neighborhood",
@@ -1327,5 +1329,17 @@
       "title": "Cookie policy | WeHome",
       "description": "The cookies and trackers used on wehome.ma."
     }
+  },
+  "map": {
+    "load_error": "The map could not be loaded",
+    "load_error_hint": "Try again in a moment or browse the list of properties.",
+    "loading": "Loading the map…",
+    "count_one": "{{count}} property on the map",
+    "count_other": "{{count}} properties on the map",
+    "no_gps_title": "Property locations missing",
+    "no_gps_body": "The properties shown do not have a map position yet.",
+    "per_month": "/month",
+    "beds_short": "bd.",
+    "view_listing": "View the property →"
   }
 }

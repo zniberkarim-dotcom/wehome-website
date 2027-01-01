@@ -15,7 +15,9 @@
     "logged_in_as": "Connecté en tant que",
     "logout": "Déconnexion",
     "open_menu": "Ouvrir le menu",
-    "language": "Langue"
+    "language": "Langue",
+    "agent_role": "Agent WeHome",
+    "favorites_count": "Favoris ({{count}})"
   },
   "geo": {
     "ph_any": "Ville ou quartier",
@@ -1327,5 +1329,17 @@
       "title": "Politique relative aux cookies | WeHome",
       "description": "Les cookies et traceurs utilisés sur wehome.ma."
     }
+  },
+  "map": {
+    "load_error": "Impossible de charger la carte",
+    "load_error_hint": "Réessayez dans un instant ou consultez la liste des biens.",
+    "loading": "Chargement de la carte…",
+    "count_one": "{{count}} bien sur la carte",
+    "count_other": "{{count}} biens sur la carte",
+    "no_gps_title": "Position des biens manquante",
+    "no_gps_body": "Les biens affichés n'ont pas encore de position sur la carte.",
+    "per_month": "/mois",
+    "beds_short": "ch.",
+    "view_listing": "Voir le bien →"
   }
 }

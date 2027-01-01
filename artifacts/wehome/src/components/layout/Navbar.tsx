@@ -130,7 +130,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
               {/* Favoris (with count badge) */}
               <Link
                 href="/favoris"
-                aria-label={`Favoris (${favoritesCount})`}
+                aria-label={t("nav.favorites_count", { count: favoritesCount })}
                 className={cn(
                   "relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5",
                   solid
@@ -388,7 +388,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
                           <p className="font-semibold text-foreground">
                             {agent.prenom} {agent.nom}
                           </p>
-                          <p className="text-xs text-muted-foreground">Agent WeHome</p>
+                          <p className="text-xs text-muted-foreground">{t("nav.agent_role")}</p>
                         </div>
                       </div>
                       <Link

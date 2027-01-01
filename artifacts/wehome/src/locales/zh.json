@@ -15,7 +15,9 @@
     "logged_in_as": "登录为",
     "logout": "退出登录",
     "open_menu": "打开菜单",
-    "language": "语言"
+    "language": "语言",
+    "agent_role": "WeHome 经纪人",
+    "favorites_count": "收藏（{{count}}）"
   },
   "hero": {
     "badge": "摩洛哥房地产平台",
@@ -1327,5 +1329,17 @@
       "title": "Cookie 政策 | WeHome",
       "description": "wehome.ma 使用的 Cookie 和追踪器。"
     }
+  },
+  "map": {
+    "load_error": "无法加载地图",
+    "load_error_hint": "请稍后重试，或查看房源列表。",
+    "loading": "正在加载地图…",
+    "count_other": "地图上有 {{count}} 套房源",
+    "no_gps_title": "缺少房源位置",
+    "no_gps_body": "所显示的房源尚未提供地图位置。",
+    "per_month": "/月",
+    "beds_short": "室",
+    "view_listing": "查看房源 →",
+    "count_one": "地图上有 {{count}} 套房源"
   }
 }
