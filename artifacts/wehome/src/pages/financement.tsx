@@ -423,7 +423,10 @@ export default function FinancementPage() {
                 )}
               </button>
               <p className="text-[11px] text-muted-foreground text-center mt-1.5">
-                {t("financement.lead_cta_hint", "Gratuit · Nous vous recontactons rapidement · Sans engagement")}
+                {t(
+                  "financement.lead_cta_hint",
+                  "Gratuit · Nous vous recontactons rapidement · Sans engagement"
+                )}
               </p>
             </motion.div>
 
@@ -458,7 +461,10 @@ export default function FinancementPage() {
                 {t("financement.lead_cta_capacity", "Valider ma capacité avec un expert bancaire")}
               </button>
               <p className="text-[11px] text-muted-foreground text-center mt-1.5">
-                {t("financement.lead_cta_hint", "Gratuit · Nous vous recontactons rapidement · Sans engagement")}
+                {t(
+                  "financement.lead_cta_hint",
+                  "Gratuit · Nous vous recontactons rapidement · Sans engagement"
+                )}
               </p>
             </motion.div>
           </div>
@@ -596,6 +602,16 @@ function FinancementLeadModal({
     return undefined;
   }, [open]);
 
+  // Escape closes the pop-up
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   // Reset form on close
   useEffect(() => {
     if (!open) {
@@ -664,8 +680,8 @@ function FinancementLeadModal({
         isFormLimitError(err)
           ? formLimitMessage()
           : err instanceof Error
-          ? `${fallback("financement.modal_err_prefix", "Erreur :")} ${err.message}`
-          : fallback("financement.modal_err_generic", "Une erreur est survenue. Réessayez.")
+            ? `${fallback("financement.modal_err_prefix", "Erreur :")} ${err.message}`
+            : fallback("financement.modal_err_generic", "Une erreur est survenue. Réessayez.")
       );
     } finally {
       setSubmitting(false);
@@ -680,7 +696,7 @@ function FinancementLeadModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -688,14 +704,19 @@ function FinancementLeadModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-sm border border-border/40 overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="financement-modal-title"
+            data-modal="financement"
+            className="relative flex w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2rem)] flex-col bg-white rounded-3xl shadow-sm border border-border/40 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground/60 hover:text-foreground transition-colors z-10"
+              data-modal-close
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 rounded-full bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground/60 hover:text-foreground transition-colors z-10"
               aria-label={fallback("financement.modal_close", "Fermer")}
             >
               <X size={16} />
@@ -703,7 +724,10 @@ function FinancementLeadModal({
 
             {success ? (
               /* ── Success ── */
-              <div className="p-8 md:p-10 text-center">
+              <div
+                data-modal-scroll
+                className="min-h-0 overflow-y-auto overscroll-contain p-8 md:p-10 text-center"
+              >
                 <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center text-primary mb-5">
                   <CheckCircle2 size={32} />
                 </div>
@@ -727,145 +751,159 @@ function FinancementLeadModal({
             ) : (
               /* ── Form ── */
               <>
-                <div className="p-6 md:p-8 border-b border-border/40">
-                  <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-3">
+                <div className="shrink-0 border-b border-border/40 p-4 pr-14 sm:p-6 sm:pr-16 md:p-8 md:pr-16">
+                  <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-2 sm:mb-3">
                     <Sparkles size={11} />
                     {contextLabel}
                   </div>
-                  <h2 className="text-xl md:text-2xl font-display font-bold text-foreground leading-tight">
+                  <h2
+                    id="financement-modal-title"
+                    className="text-lg sm:text-xl md:text-2xl font-display font-bold text-foreground leading-tight"
+                  >
                     {fallback(
                       "financement.modal_title",
                       "Être contacté par un partenaire bancaire"
                     )}
                   </h2>
-                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                    {fallback(
-                      "financement.modal_subtitle",
-                      "Laissez vos coordonnées pour l'étude de votre dossier. Nous vous recontactons rapidement."
-                    )}
-                  </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-4">
-                  <ModalField
-                    label={fallback("financement.modal_name", "Nom complet")}
-                    required
-                    icon={<UserIcon size={14} />}
+                <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+                  {/* The fields scroll here; the title above and the send button below never leave the screen. */}
+                  <div
+                    data-modal-scroll
+                    className="min-h-0 flex-1 overflow-y-auto overscroll-contain space-y-4 p-4 sm:p-6 md:p-8"
                   >
-                    <ModalInput
-                      value={nom}
-                      onChange={setNom}
-                      placeholder={fallback("financement.modal_name_placeholder", "Prénom Nom")}
-                    />
-                  </ModalField>
-
-                  <div className="grid sm:grid-cols-2 gap-3">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {fallback(
+                        "financement.modal_subtitle",
+                        "Laissez vos coordonnées pour l'étude de votre dossier. Nous vous recontactons rapidement."
+                      )}
+                    </p>
                     <ModalField
-                      label={fallback("financement.modal_phone", "Téléphone")}
+                      label={fallback("financement.modal_name", "Nom complet")}
                       required
-                      icon={<Phone size={14} />}
+                      icon={<UserIcon size={14} />}
                     >
                       <ModalInput
-                        type="tel"
-                        value={telephone}
-                        onChange={setTelephone}
-                        placeholder="+212 6 XX XX XX XX"
+                        value={nom}
+                        onChange={setNom}
+                        placeholder={fallback("financement.modal_name_placeholder", "Prénom Nom")}
                       />
                     </ModalField>
+
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <ModalField
+                        label={fallback("financement.modal_phone", "Téléphone")}
+                        required
+                        icon={<Phone size={14} />}
+                      >
+                        <ModalInput
+                          type="tel"
+                          value={telephone}
+                          onChange={setTelephone}
+                          placeholder="+212 6 XX XX XX XX"
+                        />
+                      </ModalField>
+                      <ModalField
+                        label={fallback("financement.modal_email", "Email")}
+                        required
+                        icon={<Mail size={14} />}
+                      >
+                        <ModalInput
+                          type="email"
+                          value={email}
+                          onChange={setEmail}
+                          placeholder="vous@email.ma"
+                        />
+                      </ModalField>
+                    </div>
+
                     <ModalField
-                      label={fallback("financement.modal_email", "Email")}
+                      label={fallback("financement.modal_profile_label", "Profil professionnel")}
                       required
-                      icon={<Mail size={14} />}
+                      icon={<Briefcase size={14} />}
+                    >
+                      <select
+                        value={profile}
+                        onChange={(e) => setProfile(e.target.value)}
+                        className="w-full px-3 py-3 rounded-xl bg-muted/40 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-medium transition-all appearance-none"
+                      >
+                        <option value="">
+                          {fallback("financement.modal_profile_placeholder", "Choisir...")}
+                        </option>
+                        {PROFILE_OPTIONS.map((p) => (
+                          <option key={p.value} value={p.value}>
+                            {fallback(p.labelKey, p.fallback)}
+                          </option>
+                        ))}
+                      </select>
+                    </ModalField>
+
+                    <ModalField
+                      label={fallback("financement.modal_budget", "Budget visé (MAD) — optionnel")}
                     >
                       <ModalInput
-                        type="email"
-                        value={email}
-                        onChange={setEmail}
-                        placeholder="vous@email.ma"
+                        type="number"
+                        inputMode="numeric"
+                        value={budget}
+                        onChange={setBudget}
+                        placeholder={fallback(
+                          "financement.modal_budget_placeholder",
+                          "Ex: 1 500 000"
+                        )}
+                      />
+                    </ModalField>
+
+                    <ModalField
+                      label={fallback("financement.modal_message", "Message — optionnel")}
+                    >
+                      <textarea
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder={fallback(
+                          "financement.modal_message_placeholder",
+                          "Détails utiles : type de bien, délai, situation particulière..."
+                        )}
+                        rows={3}
+                        className="w-full px-3 py-3 rounded-xl bg-muted/40 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all resize-none"
                       />
                     </ModalField>
                   </div>
 
-                  <ModalField
-                    label={fallback("financement.modal_profile_label", "Profil professionnel")}
-                    required
-                    icon={<Briefcase size={14} />}
-                  >
-                    <select
-                      value={profile}
-                      onChange={(e) => setProfile(e.target.value)}
-                      className="w-full px-3 py-3 rounded-xl bg-muted/40 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-medium transition-all appearance-none"
+                  {/* Sticky footer: the send button (and its consent line) stay reachable whatever the height of the window. */}
+                  <div className="shrink-0 border-t border-border/40 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 md:px-8 space-y-2">
+                    {submitError && (
+                      <div className="rounded-xl bg-destructive/5 border border-destructive/30 p-3 flex items-start gap-2 text-xs text-destructive">
+                        <AlertCircle size={14} className="shrink-0 mt-0.5" />
+                        {submitError}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="w-full py-3 sm:py-3.5 rounded-xl font-bold text-base text-white flex items-center justify-center gap-2 bg-primary shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
                     >
-                      <option value="">
-                        {fallback("financement.modal_profile_placeholder", "Choisir...")}
-                      </option>
-                      {PROFILE_OPTIONS.map((p) => (
-                        <option key={p.value} value={p.value}>
-                          {fallback(p.labelKey, p.fallback)}
-                        </option>
-                      ))}
-                    </select>
-                  </ModalField>
-
-                  <ModalField
-                    label={fallback("financement.modal_budget", "Budget visé (MAD) — optionnel")}
-                  >
-                    <ModalInput
-                      type="number"
-                      inputMode="numeric"
-                      value={budget}
-                      onChange={setBudget}
-                      placeholder={fallback(
-                        "financement.modal_budget_placeholder",
-                        "Ex: 1 500 000"
+                      {submitting ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin" />
+                          {fallback("financement.modal_submitting", "Envoi...")}
+                        </>
+                      ) : (
+                        <>
+                          {fallback("financement.modal_submit", "Être recontacté rapidement")}
+                          <ArrowRight size={18} />
+                        </>
                       )}
-                    />
-                  </ModalField>
+                    </button>
 
-                  <ModalField label={fallback("financement.modal_message", "Message — optionnel")}>
-                    <textarea
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder={fallback(
-                        "financement.modal_message_placeholder",
-                        "Détails utiles : type de bien, délai, situation particulière..."
+                    <p className="text-[10px] text-muted-foreground text-center leading-relaxed">
+                      {fallback(
+                        "financement.modal_consent",
+                        "En validant, vous acceptez d'être recontacté par WeHome et nos partenaires bancaires. Données confidentielles, jamais revendues."
                       )}
-                      rows={3}
-                      className="w-full px-3 py-3 rounded-xl bg-muted/40 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all resize-none"
-                    />
-                  </ModalField>
-
-                  {submitError && (
-                    <div className="rounded-xl bg-destructive/5 border border-destructive/30 p-3 flex items-start gap-2 text-xs text-destructive">
-                      <AlertCircle size={14} className="shrink-0 mt-0.5" />
-                      {submitError}
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full py-3.5 rounded-xl font-bold text-base text-white flex items-center justify-center gap-2 bg-primary shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
-                  >
-                    {submitting ? (
-                      <>
-                        <Loader2 size={18} className="animate-spin" />
-                        {fallback("financement.modal_submitting", "Envoi...")}
-                      </>
-                    ) : (
-                      <>
-                        {fallback("financement.modal_submit", "Être recontacté rapidement")}
-                        <ArrowRight size={18} />
-                      </>
-                    )}
-                  </button>
-
-                  <p className="text-[10px] text-muted-foreground text-center leading-relaxed">
-                    {fallback(
-                      "financement.modal_consent",
-                      "En validant, vous acceptez d'être recontacté par WeHome et nos partenaires bancaires. Données confidentielles, jamais revendues."
-                    )}
-                  </p>
+                    </p>
+                  </div>
                 </form>
               </>
             )}
