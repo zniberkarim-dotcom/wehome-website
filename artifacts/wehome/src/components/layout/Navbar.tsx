@@ -290,6 +290,7 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
             )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={t("nav.open_menu")}
+            data-modal-toggle="mobile-menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -304,10 +305,14 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
+            data-modal="mobile-menu"
             className="absolute top-0 left-0 w-full h-[100dvh] bg-background border-b border-border/50 shadow-sm xl:hidden pt-20 flex flex-col"
           >
             {/* Only this part scrolls, so nothing passes under the logo. */}
-            <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-10 flex flex-col gap-4">
+            <div
+              data-modal-scroll
+              className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-10 flex flex-col gap-4"
+            >
               {navLinks.map((link) =>
                 link.external ? (
                   <a

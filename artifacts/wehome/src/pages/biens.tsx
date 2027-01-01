@@ -732,15 +732,20 @@ export default function BiensPage() {
                     )}
                   </button>
                 </SheetTrigger>
-                <SheetContent side="left" className="w-80 overflow-y-auto">
-                  <p className="font-display font-bold text-lg mb-6">{t("biens.filters_title")}</p>
-                  <FilterPanel
-                    params={params}
-                    onUpdate={(next) => {
-                      updateParams(next);
-                      setMobileOpen(false);
-                    }}
-                  />
+                {/* The title and the close button stay in place; only the filters scroll (the close button used to scroll away with them). */}
+                <SheetContent side="left" data-modal="filters" className="w-80 flex flex-col gap-0 overflow-hidden p-0">
+                  <p className="shrink-0 border-b border-border/40 px-6 py-4 pr-12 font-display font-bold text-lg">
+                    {t("biens.filters_title")}
+                  </p>
+                  <div data-modal-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+                    <FilterPanel
+                      params={params}
+                      onUpdate={(next) => {
+                        updateParams(next);
+                        setMobileOpen(false);
+                      }}
+                    />
+                  </div>
                 </SheetContent>
               </Sheet>
 
