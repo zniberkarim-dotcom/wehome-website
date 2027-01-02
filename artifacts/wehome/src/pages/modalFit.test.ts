@@ -75,7 +75,7 @@ describe("the mobile filters keep their close button in place", () => {
 
 describe("the other pop-ups keep their structure", () => {
   it("the visit request: limited height, the form scrolls inside, the send button in a footer that stays", () => {
-    const src = read("./bien.tsx");
+    const src = read("../components/biens/VisitDialog.tsx");
     expect(src).toContain("flex min-h-0 flex-1 flex-col");
     expect(src).toContain("Sticky footer: the button never leaves the screen");
     expect(read("../components/ui/dialog.tsx")).toContain("max-h-[calc(100dvh-1rem)]");
@@ -85,10 +85,10 @@ describe("the other pop-ups keep their structure", () => {
     expect(src).toContain('className="fixed inset-0 z-[100] bg-black flex flex-col"');
     expect(src).toContain("setFullscreen(false)");
   });
-  it("the phone menu is one screen high and only its links scroll", () => {
-    const nav = read("../components/layout/Navbar.tsx");
-    expect(nav).toContain("h-[100dvh]");
-    expect(nav).toContain("flex-1 min-h-0 overflow-y-auto");
+  it("the menu is one screen high and only its links scroll", () => {
+    const menu = read("../components/layout/SiteMenu.tsx");
+    expect(menu).toContain("fixed inset-0");
+    expect(menu).toMatch(/min-h-0 flex-1[^"]*overflow-y-auto/);
   });
 });
 

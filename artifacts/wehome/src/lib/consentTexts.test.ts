@@ -42,8 +42,9 @@ describe("consent and transparency texts in fr, en and zh", () => {
   });
   it("the language shown is the language stored: every consent call sends it", () => {
     const bien = read("../pages/bien.tsx");
+    const visit = read("../components/biens/VisitDialog.tsx");
     const contact = read("../pages/contact.tsx");
-    for (const src of [bien, contact]) {
+    for (const src of [bien, visit, contact]) {
       for (const m of src.match(/record(BuyerAlert|Financing)Consent\([^)]*\)/g) ?? []) expect(m).toContain("consent.lang");
     }
     const data = read("./data.ts");

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const bien = readFileSync("src/pages/bien.tsx", "utf8").replace(/\r\n/g, "\n");
+// The visit window lives in its own component (shared by the listing page and the one-home-at-a-time view).
+const bien = readFileSync("src/components/biens/VisitDialog.tsx", "utf8").replace(/\r\n/g, "\n");
 const dialog = readFileSync("src/components/ui/dialog.tsx", "utf8");
 
 describe("the visit-request modal keeps its button on screen", () => {

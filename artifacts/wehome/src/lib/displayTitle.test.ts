@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { displayTitle } from "./displayTitle";
+import { displayTitle, placeCaption } from "./displayTitle";
 
 describe("displayTitle", () => {
   it("keeps a real title", () =>
@@ -16,5 +16,19 @@ describe("displayTitle", () => {
     );
     expect(displayTitle({})).toBe("Bien");
     expect(displayTitle({ type: "Studio" })).toBe("Studio");
+  });
+});
+
+describe("placeCaption", () => {
+  it("drops the short name of the city at the end of the quartier", () => {
+    expect(placeCaption("Marina Casa", "Casablanca")).toBe("Marina");
+    expect(placeCaption("Bd Anfa Casablanca", "Casablanca")).toBe("Bd Anfa");
+  });
+  it("leaves everything else as it is", () => {
+    expect(placeCaption("Ain Diab", "Casablanca")).toBe("Ain Diab");
+    expect(placeCaption("Casa", "Casablanca")).toBe("Casa");
+    expect(placeCaption("Marina Casa", "Rabat")).toBe("Marina Casa");
+    expect(placeCaption(null, "Casablanca")).toBe("");
+    expect(placeCaption("  Bouskoura   VV ", "Casablanca")).toBe("Bouskoura VV");
   });
 });

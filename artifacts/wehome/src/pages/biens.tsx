@@ -19,6 +19,8 @@ import { setPageMeta } from "@/lib/pageMeta";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { OneHome } from "@/components/biens/OneHome";
+import { indexFromParam } from "@/lib/homeFacts";
 // The map (and the Google Maps loader behind it) is only fetched when the visitor opens the map view.
 const PropertyMap = lazy(() =>
   import("@/components/biens/PropertyMap").then((m) => ({ default: m.PropertyMap }))
@@ -662,13 +664,20 @@ export default function BiensPage() {
   const headingKind = params.transaction === "Location" ? "rent" : params.transaction === "Vente" ? "sale" : "all";
   const headingPlace = placeNow?.label ?? params.city;
 
+  // One home at a time (?vue=un): every result is fetched, and moving between them (?n=) must not fetch again.
+  const single = params.vue === "un" && viewMode === "list";
+  const searchKey = (() => {
+    const q = new URLSearchParams(search);
+    q.delete("n");
+    return q.toString();
+  })();
   const {
     data: result,
     isLoading: resultsLoading,
     isError,
   } = useQuery({
-    queryKey: ["properties", search, params.transaction, params.place],
-    queryFn: () => fetchProperties(params),
+    queryKey: ["properties", searchKey, params.transaction, params.place],
+    queryFn: () => fetchProperties(params, { all: single }),
     enabled: !redirecting,
   });
 
@@ -694,6 +703,9 @@ export default function BiensPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const listHref = buildSearchUrl({ ...params, vue: undefined, n: undefined });
+  const oneIndex = indexFromParam(params.n, properties.length);
+
   const activeFilterCount = [
     params.transaction,
     params.types?.length,
@@ -708,6 +720,42 @@ export default function BiensPage() {
     params.features?.length,
     params.agent_id,
   ].filter(Boolean).length;
+
+  // The results one home at a time: no filters, no list, no footer. The list is one link away ("Voir la liste").
+  if (single) {
+    return (
+      <div className="flex min-h-screen flex-col bg-[#FBF9F5]">
+        <Navbar theme="light" />
+        <main className="flex-grow">
+          <h1 className="sr-only">{heading}</h1>
+          {isLoading ? (
+            <p className="px-5 pt-32 text-[15px] text-[#57534e] sm:px-8 md:px-12">{t("one.loading")}</p>
+          ) : isError ? (
+            <p className="px-5 pt-32 text-[15px] text-[#57534e] sm:px-8 md:px-12">{t("one.error")}</p>
+          ) : properties.length === 0 ? (
+            <div className="mx-auto max-w-[720px] px-5 pb-16 pt-32 sm:px-8 md:pt-48">
+              <p className="font-display text-[36px] font-semibold leading-[1.1] text-[#1c1917] md:text-[60px]">{t("one.nothing")}</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#44403c]">{t("one.nothing_help")}</p>
+              <Link
+                href={notifyMeUrl(params.transaction, params.place ?? params.places?.[0])}
+                className="mt-8 inline-flex h-14 items-center gap-2 rounded-[6px] bg-[#5C1428] px-8 text-[16px] font-semibold text-white transition-colors hover:bg-[#4a1020]"
+              >
+                <Bell size={18} aria-hidden />
+                {t("biens.notify_me")}
+              </Link>
+            </div>
+          ) : (
+            <OneHome
+              homes={properties}
+              index={oneIndex}
+              onIndex={(i) => navigate(buildSearchUrl({ ...params, n: i + 1 }), { replace: true })}
+              listHref={listHref}
+            />
+          )}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

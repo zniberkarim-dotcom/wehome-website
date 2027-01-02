@@ -18,7 +18,12 @@
     "open_menu": "Ouvrir le menu",
     "language": "Langue",
     "agent_role": "Agent WeHome",
-    "favorites_count": "Favoris ({{count}})"
+    "favorites_count": "Favoris ({{count}})",
+    "menu": "Menu",
+    "close": "Fermer",
+    "finance_short": "Financer",
+    "offices": "Bureaux",
+    "the_agents": "Les agents"
   },
   "geo": {
     "ph_any": "Ville ou quartier",
@@ -29,55 +34,6 @@
     "none": "Aucun lieu trouvé",
     "unavailable": "Recherche indisponible. Saisissez le lieu à la main.",
     "pick_city_first": "Choisissez d'abord la ville."
-  },
-  "hero": {
-    "badge": "La plateforme immobilière du Maroc",
-    "title_line1": "L'immobilier marocain,",
-    "title_line2": "enfin transparent.",
-    "subtitle": "WeHome présente des biens suivis par ses agents — avec la donnée de marché, l'expertise locale, et l'accompagnement que vous méritez vraiment.",
-    "tab_buy": "Acheter",
-    "tab_rent": "Louer",
-    "tab_sell": "Vendre",
-    "city_placeholder": "Ville, quartier ou adresse",
-    "type_placeholder": "Type de bien",
-    "search": "Rechercher",
-    "advanced_filters": "Filtres avancés",
-    "reset": "Réinitialiser",
-    "surface_min": "Surface minimum (m²)",
-    "surface_min_placeholder": "Ex: 100",
-    "bedrooms_min": "Chambres minimum",
-    "bedrooms_any": "Tous",
-    "furnished": "Meublé",
-    "furnished_only": "Meublé uniquement",
-    "features": "Équipements",
-    "popular_cities": "Villes populaires",
-    "custom_budget": "Budget personnalisé (MAD)",
-    "per_month": "· par mois",
-    "budget_min_placeholder": "Min — ex: 5000",
-    "budget_max_placeholder": "Max — ex: 15000",
-    "custom_budget_active": "Budget personnalisé activé · la fourchette est ignorée",
-    "surface_max": "Surface max (m²)",
-    "surface_max_placeholder": "ex: 200",
-    "bathrooms_min": "Salles de bain min",
-    "bathrooms_any": "Tout",
-    "salons_min": "Salons min",
-    "salons_any": "Tout",
-    "vendre_badge": "Gratuit · 100 % en ligne",
-    "vendre_title": "Publiez votre bien gratuitement",
-    "vendre_sub": "Décrivez votre bien, ajoutez vos photos, c'est tout. Notre équipe vérifie votre annonce avant de la publier. Nous vous recontactons rapidement.",
-    "vendre_pill_expert": "Validation expert",
-    "vendre_pill_24h": "Nous vous recontactons rapidement",
-    "vendre_pill_free": "100 % gratuit",
-    "vendre_cta": "Publier mon annonce",
-    "alt": "Villa de luxe avec piscine"
-  },
-  "price_ranges": {
-    "any": "Tout prix",
-    "under_500k": "Moins de 500 000 MAD",
-    "500k_1m": "500 000 - 1M MAD",
-    "1m_3m": "1M - 3M MAD",
-    "3m_5m": "3M - 5M MAD",
-    "over_5m": "Plus de 5M MAD"
   },
   "features": {
     "parking": "Parking",
@@ -815,7 +771,10 @@
     "copyright": "© {{year}} WeHome — La plateforme immobilière du Maroc. Tous droits réservés.",
     "instagram_label": "WeHome sur Instagram",
     "services_pro": "Services Pro pour particuliers",
-    "weoffice": "WeOffice — Bureaux & entreprises"
+    "weoffice": "WeOffice — Bureaux & entreprises",
+    "agencies": "Agences",
+    "write_us": "Nous écrire",
+    "cities_label": "Villes"
   },
   "before_after": {
     "badge": "Technologie WeHome",
@@ -835,94 +794,6 @@
     "caption_exterior": "Ciel gris, jardin terne → ciel bleu, végétation luxuriante, piscine cristalline.",
     "alt_after": "Après — rendu WeHome",
     "alt_before": "Avant — photo brute"
-  },
-  "ecosystem": {
-    "badge": "Notre écosystème",
-    "title_part1": "Trois pôles,",
-    "title_part2": "un seul écosystème.",
-    "subtitle": "Résidentiel, professionnel et aménagement. Chaque pôle a son expertise, ses outils, son équipe — pour que chaque projet soit traité comme il le mérite.",
-    "wehome_badge": "Résidentiel",
-    "wehome_title": "WeHome",
-    "wehome_tagline": "Achat, location, vente — pour particuliers et familles.",
-    "wehome_b1": "Biens premium sélectionnés",
-    "wehome_b2": "Accompagnement personnalisé",
-    "wehome_b3": "Estimation gratuite en ligne",
-    "wehome_cta": "Voir les biens",
-    "weoffice_badge": "Entreprises",
-    "weoffice_title": "WeOffice",
-    "weoffice_tagline": "Bureaux, plateaux et locaux pro pour les entreprises ambitieuses.",
-    "weoffice_b1": "Adresses prestige Casa / Rabat / Tanger",
-    "weoffice_b2": "Off-market exclusif",
-    "weoffice_b3": "Brief pro, nous vous recontactons rapidement",
-    "weoffice_cta_internal": "Briefer WeOffice",
-    "wedesign_badge": "Aménagement",
-    "wedesign_title": "WeDesign",
-    "wedesign_tagline": "Aménagement, design d'intérieur et valorisation des espaces.",
-    "wedesign_b1": "Conception sur-mesure",
-    "wedesign_b2": "Home staging réel + virtuel",
-    "wedesign_b3": "Valorisation avant vente / location"
-  },
-  "stats": {
-    "clients_value": "Un agent",
-    "clients_label": "pour chaque bien",
-    "estimate_value": "Estimation gratuite",
-    "estimate_label": "par un agent"
-  },
-  "services": {
-    "overline": "La plateforme",
-    "item1_title": "Intelligence de marché",
-    "item2_title": "Un agent dédié",
-    "item3_title": "Visibilité sur wehome.ma",
-    "item1_desc": "Nous transformons les prix demandés des annonces marocaines en repères utiles — prix médian au m², tendances par quartier. L'information que vous méritez.",
-    "item2_desc": "Chaque bien est suivi par un agent WeHome : il répond aux questions, organise les visites et accompagne l'acheteur jusqu'à la décision.",
-    "item3_desc": "Votre bien est présenté sur wehome.ma avec ses photos, son prix et son quartier, et proposé aux acheteurs qui nous ont confié leur recherche.",
-    "title_part1": "Ce que WeHome apporte",
-    "title_part2": "que personne d'autre n'offre.",
-    "subtitle": "Entre les plateformes qui abandonnent les acheteurs et les agences qui manquent de données — WeHome construit le standard que le marché attendait."
-  },
-  "why": {
-    "card1_title": "Prix du marché et avis d'un agent",
-    "card2_title": "Un agent pour chaque bien",
-    "card3_title": "Accompagnement de bout en bout",
-    "card4_title": "Le réseau se construit",
-    "card1_body": "À partir des prix du marché dans votre quartier et de l'avis d'un agent.",
-    "card2_body": "Chaque bien est présenté par un agent WeHome, qui répond à vos questions et organise les visites.",
-    "card3_body": "De l'estimation à la remise des clés — un agent dédié vous suit à chaque étape, où que vous soyez au Maroc.",
-    "card4_body": "Nous ouvrons notre plateforme aux agences partenaires qui partagent nos standards. Rejoignez l'aventure dès le départ.",
-    "card4_cta": "Rejoindre le réseau",
-    "overline": "Notre différence",
-    "title_part1": "Pourquoi WeHome",
-    "title_part2": "est différent",
-    "sub_part1": "WeHome n'est pas une plateforme d'annonces.",
-    "sub_part2": "C'est l'infrastructure de confiance du marché immobilier marocain."
-  },
-  "how": {
-    "step1_audience": "Pour les acheteurs",
-    "step2_audience": "Pour les vendeurs",
-    "step3_audience": "Pour les professionnels",
-    "step1_title": "Cherchez en confiance",
-    "step2_title": "Vendez au bon prix",
-    "step3_title": "Vous êtes une agence ?",
-    "step1_body": "Parcourez nos biens avec leurs photos, leur prix et leur quartier. Un agent WeHome vous répond et organise la visite.",
-    "step2_body": "Estimation gratuite à partir des prix du marché dans votre quartier et de l'avis d'un agent. Votre bien est présenté sur wehome.ma. Accompagnement jusqu'à la signature.",
-    "step3_body": "WeHome construit un réseau immobilier partagé au Maroc : le partage de biens entre agences n'est pas encore ouvert. Les agences peuvent déjà demander leur inscription.",
-    "step2_cta": "Estimer mon bien →",
-    "step3_cta": "Inscrire mon agence →",
-    "overline": "Comment WeHome fonctionne",
-    "title_part1": "Une plateforme.",
-    "title_part2": "Trois façons d'en bénéficier."
-  },
-  "cta_band": {
-    "title": "Prêt à passer à l'action ?",
-    "subtitle": "Que vous cherchiez votre futur chez-vous ou que vous souhaitiez vendre votre bien au prix du marché, un agent WeHome vous accompagne.",
-    "cta_sell": "Vendre mon bien",
-    "cta_buy": "Trouver un bien"
-  },
-  "featured": {
-    "title": "Biens en vedette",
-    "subtitle": "Découvrez notre sélection de biens immobiliers premium, commercialisés avec notre approche data-driven unique.",
-    "empty": "Aucun bien disponible pour le moment.",
-    "see_all": "Voir toutes les annonces"
   },
   "land": {
     "use": {
@@ -1101,15 +972,6 @@
     "a_louer": "À louer",
     "slots_legend": "Vos créneaux (jusqu'à {{max}}) *",
     "envoyer": "Envoyer"
-  },
-  "pepite": {
-    "section_title": "La Pépite du Mois",
-    "photo_badge": "Pépite du Mois",
-    "exclusive": "Annonce Exclusive",
-    "price_on_request": "Prix sur demande",
-    "finished_ribbon": "Sélection du mois",
-    "finished_cta": "Découvrir la Pépite",
-    "alt": "La Pépite du Mois"
   },
   "pwa": {
     "install": "Installer l'application",
@@ -1384,7 +1246,7 @@
     "subject_6": "Inscrire mon agence",
     "subject_7": "Autre"
   },
-  "meta": {
+  "meta": {
     "terrains": {
       "title": "Terrains à vendre au Maroc : titrés, en réquisition, melkia | WeHome",
       "description": "Terrains à vendre au Maroc : usage, statut juridique, surface, prix total et prix au m². Chaque annonce est vérifiée par l'équipe WeHome."
@@ -1461,5 +1323,65 @@
     "per_month": "/mois",
     "beds_short": "ch.",
     "view_listing": "Voir le bien →"
+  },
+  "home": {
+    "h1": "Immobilier au Maroc : acheter, louer, vendre",
+    "placeholder": "Où voulez-vous vivre ?",
+    "submit": "Voir les résultats",
+    "hint_lead": "Écrivez comme vous parlez :",
+    "hint_example": "villa à Bouskoura, 4 chambres, moins de 17 millions",
+    "on_photo": "Sur la photo :",
+    "for_sale": "à vendre",
+    "for_rent": "à louer",
+    "understood": "Compris",
+    "remove": "Retirer : {{item}}",
+    "not_understood": "Mots non compris : {{words}}",
+    "choice_pick": "Choisir {{place}} à {{city}}",
+    "choice_mark": " ?",
+    "nothing_understood": "Rien de compris pour l’instant : indiquez un lieu, un type de bien ou un budget.",
+    "chip": {
+      "sale": "à vendre",
+      "rent": "à louer",
+      "sale_inferred": "à vendre (d’après le budget)",
+      "rent_inferred": "à louer (d’après le budget)",
+      "bedrooms_one": "{{count}} chambre",
+      "bedrooms_other": "{{count}} chambres",
+      "bedrooms_range": "{{min}} à {{max}} chambres",
+      "bedrooms_open": "{{min}} chambres et plus",
+      "bedrooms_upto": "jusqu’à {{max}} chambres",
+      "surface_min": "{{n}} m² et plus",
+      "surface_max": "{{n}} m² au plus",
+      "budget_max": "jusqu’à {{amount}} MAD",
+      "budget_min": "à partir de {{amount}} MAD",
+      "budget_range": "de {{min}} à {{max}} MAD",
+      "furnished": "meublé",
+      "feature_piscine": "piscine",
+      "feature_jardin": "jardin",
+      "feature_terrasse": "terrasse",
+      "feature_sea_view": "vue mer"
+    },
+    "three_title": "Trois lieux à regarder, sans se presser.",
+    "price_on_request": "Prix sur demande"
+  },
+  "one": {
+    "visit": "Visiter",
+    "previous": "Précédent",
+    "next": "Le suivant",
+    "count": "{{n}} sur {{total}}",
+    "see_list": "Voir la liste",
+    "nothing": "Rien ne correspond aujourd’hui.",
+    "nothing_help": "Dites-nous ce que vous cherchez : un conseiller vous écrit dès qu’un bien correspond.",
+    "loading": "Chargement…",
+    "error": "Les biens ne se chargent pas. Réessayez dans un instant.",
+    "photo_of": "Photo {{n}} de {{total}}",
+    "bedrooms_one": "{{count}} chambre",
+    "bedrooms_other": "{{count}} chambres",
+    "bathrooms_one": "{{count}} salle de bains",
+    "bathrooms_other": "{{count}} salles de bains",
+    "furnished": "Meublé",
+    "floor": "Étage {{floor}}",
+    "reference": "Réf. {{ref}}",
+    "price_question": "Ce prix est-il juste ?",
+    "price_fact": "Ce bien : {{own}} MAD/m². Médiane du quartier {{quartier}} : {{median}} MAD/m², sur {{count}} annonces, au {{date}}."
   }
 }

@@ -19,3 +19,25 @@ export function displayTitle(p: {
     .join(", ");
   return where ? `${type} à ${where}` : type;
 }
+
+const fold = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+
+/**
+ * The quartier as a caption: "Marina Casa" in Casablanca reads "Marina". The short name of the city, or the city itself, at the end of the
+ * quartier is dropped when something else remains; anything else is left as it is. Display only.
+ */
+export function placeCaption(neighborhood: string | null | undefined, city: string | null | undefined): string {
+  const n = clean(neighborhood);
+  const c = clean(city);
+  if (!n) return "";
+  const words = n.split(" ");
+  if (words.length < 2) return n;
+  const last = fold(words[words.length - 1]);
+  const isCity = c !== "" && last === fold(c);
+  const isShortCasa = last === "casa" && fold(c) === "casablanca";
+  return isCity || isShortCasa ? words.slice(0, -1).join(" ") : n;
+}

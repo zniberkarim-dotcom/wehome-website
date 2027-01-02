@@ -6,9 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Link } from "wouter";
 import { AGENCY_CONTACT_URL, CRM_SIGNUP_URL } from "@/lib/pro";
-import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
-
-const PARTENAIRES_HERO = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80";
+import { HeroBackdrop } from "@/components/layout/HeroBackdrop";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -79,15 +77,8 @@ export default function PartenairesPage() {
       ══════════════════════════════════════════════════════════ */}
       {
         <section className="relative min-h-[80vh] flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img
-              src={unsplashUrl(PARTENAIRES_HERO, 960, 65)}
-              srcSet={unsplashSrcSet(PARTENAIRES_HERO, [640, 960, 1440, 1920], 65)}
-              sizes="100vw"
-              alt="Bureau professionnel"
-              className="w-full h-full object-cover object-center"
-              loading="eager"
-            />
+          <div className="absolute inset-0 z-0 bg-foreground">
+            <HeroBackdrop priority />
             <div
               className="absolute inset-0"
               style={{

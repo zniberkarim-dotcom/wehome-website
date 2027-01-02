@@ -31,15 +31,17 @@ describe("lead transparency and the financing box (CRM ADR-043)", () => {
   });
   it("every box starts unticked and is recorded only after the form went through", () => {
     const bien = read("../pages/bien.tsx");
+    const visit = read("../components/biens/VisitDialog.tsx");
     const contact = read("../pages/contact.tsx");
-    expect(bien).toMatch(/const \[rdvFinancing, setRdvFinancing\] = useState\(false\)/);
+    expect(visit).toMatch(/const \[rdvFinancing, setRdvFinancing\] = useState\(false\)/);
     expect(bien).toMatch(/const \[formFinancing, setFormFinancing\] = useState\(false\)/);
     expect(contact).toMatch(/const \[financingOptIn, setFinancingOptIn\] = useState\(false\)/);
-    expect(bien.indexOf("await requestVisit(")).toBeLessThan(bien.indexOf("recordFinancingConsent(rdvPhone"));
+    expect(visit.indexOf("await requestVisit(")).toBeLessThan(visit.indexOf("recordFinancingConsent(rdvPhone"));
     expect(bien.indexOf("await submitLead(")).toBeLessThan(bien.indexOf("recordFinancingConsent(formPhone"));
     expect(contact.indexOf("await submitSearchNeed(")).toBeLessThan(contact.indexOf("recordFinancingConsent(phone"));
   });
   it("both listing forms say who receives the details", () => {
-    expect((read("../pages/bien.tsx").match(/<LeadFormNotice/g) ?? []).length).toBe(2);
+    const count = (p: string) => (read(p).match(/<LeadFormNotice/g) ?? []).length;
+    expect(count("../pages/bien.tsx") + count("../components/biens/VisitDialog.tsx")).toBe(2);
   });
 });

@@ -18,7 +18,12 @@
     "open_menu": "Open menu",
     "language": "Language",
     "agent_role": "WeHome agent",
-    "favorites_count": "Favorites ({{count}})"
+    "favorites_count": "Favorites ({{count}})",
+    "menu": "Menu",
+    "close": "Close",
+    "finance_short": "Finance",
+    "offices": "Offices",
+    "the_agents": "The agents"
   },
   "geo": {
     "ph_any": "City or neighborhood",
@@ -29,55 +34,6 @@
     "none": "No place found",
     "unavailable": "Search unavailable. Type the place by hand.",
     "pick_city_first": "Pick the city first."
-  },
-  "hero": {
-    "badge": "Morocco's real estate platform",
-    "title_line1": "Moroccan real estate,",
-    "title_line2": "finally transparent.",
-    "subtitle": "WeHome presents properties followed by its agents — with market data, local expertise, and the support you truly deserve.",
-    "tab_buy": "Buy",
-    "tab_rent": "Rent",
-    "tab_sell": "Sell",
-    "city_placeholder": "City, neighborhood or address",
-    "type_placeholder": "Property type",
-    "search": "Search",
-    "advanced_filters": "Advanced filters",
-    "reset": "Reset",
-    "surface_min": "Minimum surface (m²)",
-    "surface_min_placeholder": "Ex: 100",
-    "bedrooms_min": "Minimum bedrooms",
-    "bedrooms_any": "Any",
-    "furnished": "Furnished",
-    "furnished_only": "Furnished only",
-    "features": "Features",
-    "popular_cities": "Popular cities",
-    "custom_budget": "Custom budget (MAD)",
-    "per_month": "· per month",
-    "budget_min_placeholder": "Min — e.g. 5000",
-    "budget_max_placeholder": "Max — e.g. 15000",
-    "custom_budget_active": "Custom budget on · the preset range is ignored",
-    "surface_max": "Max area (m²)",
-    "surface_max_placeholder": "e.g. 200",
-    "bathrooms_min": "Min bathrooms",
-    "bathrooms_any": "Any",
-    "salons_min": "Min living rooms",
-    "salons_any": "Any",
-    "vendre_badge": "Free · 100% online",
-    "vendre_title": "List your property for free",
-    "vendre_sub": "Describe your property, add your photos, that's it. Our team checks your listing before publishing it. We will get back to you quickly.",
-    "vendre_pill_expert": "Expert review",
-    "vendre_pill_24h": "We get back to you quickly",
-    "vendre_pill_free": "100% free",
-    "vendre_cta": "List my property",
-    "alt": "Luxury villa with a swimming pool"
-  },
-  "price_ranges": {
-    "any": "Any price",
-    "under_500k": "Under 500 000 MAD",
-    "500k_1m": "500 000 - 1M MAD",
-    "1m_3m": "1M - 3M MAD",
-    "3m_5m": "3M - 5M MAD",
-    "over_5m": "Over 5M MAD"
   },
   "features": {
     "parking": "Parking",
@@ -815,7 +771,10 @@
     "copyright": "© {{year}} WeHome — Morocco's real estate platform. All rights reserved.",
     "instagram_label": "WeHome on Instagram",
     "services_pro": "Pro Services for individuals",
-    "weoffice": "WeOffice — Offices & businesses"
+    "weoffice": "WeOffice — Offices & businesses",
+    "agencies": "Agencies",
+    "write_us": "Write to us",
+    "cities_label": "Cities"
   },
   "before_after": {
     "badge": "WeHome technology",
@@ -835,94 +794,6 @@
     "caption_exterior": "Grey sky, dull garden → blue sky, lush vegetation, crystal-clear pool.",
     "alt_after": "After — WeHome result",
     "alt_before": "Before — raw photo"
-  },
-  "ecosystem": {
-    "badge": "Our ecosystem",
-    "title_part1": "Three divisions,",
-    "title_part2": "one ecosystem.",
-    "subtitle": "Residential, commercial and interiors. Each division has its own expertise, tools and team — so every project gets the treatment it deserves.",
-    "wehome_badge": "Residential",
-    "wehome_title": "WeHome",
-    "wehome_tagline": "Buying, renting, selling — for individuals and families.",
-    "wehome_b1": "Selected premium properties",
-    "wehome_b2": "Personalized support",
-    "wehome_b3": "Free online valuation",
-    "wehome_cta": "See the properties",
-    "weoffice_badge": "Businesses",
-    "weoffice_title": "WeOffice",
-    "weoffice_tagline": "Offices, floor plates and business premises for ambitious companies.",
-    "weoffice_b1": "Prestige addresses in Casablanca / Rabat / Tangier",
-    "weoffice_b2": "Exclusive off-market",
-    "weoffice_b3": "Professional brief, we get back to you quickly",
-    "weoffice_cta_internal": "Brief WeOffice",
-    "wedesign_badge": "Interior design",
-    "wedesign_title": "WeDesign",
-    "wedesign_tagline": "Space planning, interior design and enhancement of spaces.",
-    "wedesign_b1": "Tailor-made design",
-    "wedesign_b2": "Real + virtual home staging",
-    "wedesign_b3": "Enhancement before sale / rental"
-  },
-  "stats": {
-    "clients_value": "One agent",
-    "clients_label": "for every property",
-    "estimate_value": "Free valuation",
-    "estimate_label": "by an agent"
-  },
-  "services": {
-    "overline": "The platform",
-    "item1_title": "Market intelligence",
-    "item2_title": "A dedicated agent",
-    "item3_title": "Visibility on wehome.ma",
-    "item1_desc": "We turn the asking prices of Moroccan listings into useful benchmarks — median price per m², neighbourhood trends. The information you deserve.",
-    "item2_desc": "Every property is followed by a WeHome agent: they answer questions, arrange visits and support the buyer through to the decision.",
-    "item3_desc": "Your property is presented on wehome.ma with its photos, price and neighbourhood, and offered to the buyers who have told us what they are looking for.",
-    "title_part1": "What WeHome brings",
-    "title_part2": "that no one else offers.",
-    "subtitle": "Between platforms that abandon buyers and agencies short on data — WeHome is building the standard the market has been waiting for."
-  },
-  "why": {
-    "card1_title": "Market prices and an agent's opinion",
-    "card2_title": "One agent for every property",
-    "card3_title": "Support from start to finish",
-    "card4_title": "The network is being built",
-    "card1_body": "Based on market prices in your neighbourhood and an agent's opinion.",
-    "card2_body": "Every property is presented by a WeHome agent, who answers your questions and arranges the visits.",
-    "card3_body": "From valuation to handing over the keys — a dedicated agent stays with you at every step, anywhere in Morocco.",
-    "card4_body": "We are opening our platform to partner agencies that share our standards. Come build it with us from the start.",
-    "card4_cta": "Join the network",
-    "overline": "Our difference",
-    "title_part1": "Why WeHome",
-    "title_part2": "is different",
-    "sub_part1": "WeHome is not a listings platform.",
-    "sub_part2": "It is the trust infrastructure of Moroccan real estate."
-  },
-  "how": {
-    "step1_audience": "For buyers",
-    "step2_audience": "For sellers",
-    "step3_audience": "For professionals",
-    "step1_title": "Search with confidence",
-    "step2_title": "Sell at the right price",
-    "step3_title": "Are you an agency?",
-    "step1_body": "Browse our properties with their photos, price and neighbourhood. A WeHome agent answers you and arranges the visit.",
-    "step2_body": "A free valuation based on market prices in your neighbourhood and an agent's opinion. Your property is presented on wehome.ma. Support through to signature.",
-    "step3_body": "WeHome is building a shared real estate network in Morocco: sharing listings between agencies is not open yet. Agencies can already ask to register.",
-    "step2_cta": "Value my property →",
-    "step3_cta": "Register my agency →",
-    "overline": "How WeHome works",
-    "title_part1": "One platform.",
-    "title_part2": "Three ways to benefit."
-  },
-  "cta_band": {
-    "title": "Ready to make your move?",
-    "subtitle": "Whether you are looking for your next home or want to sell at the market price, a WeHome agent supports you.",
-    "cta_sell": "Sell my property",
-    "cta_buy": "Find a property"
-  },
-  "featured": {
-    "title": "Featured properties",
-    "subtitle": "Discover our selection of premium properties, marketed with our unique data-driven approach.",
-    "empty": "No properties available right now.",
-    "see_all": "See all listings"
   },
   "land": {
     "use": {
@@ -1101,15 +972,6 @@
     "a_louer": "For rent",
     "slots_legend": "Your time slots (up to {{max}}) *",
     "envoyer": "Send"
-  },
-  "pepite": {
-    "section_title": "Pick of the Month",
-    "photo_badge": "Pick of the Month",
-    "exclusive": "Exclusive listing",
-    "price_on_request": "Price on request",
-    "finished_ribbon": "This month's pick",
-    "finished_cta": "View the pick",
-    "alt": "Property of the Month"
   },
   "pwa": {
     "install": "Install the app",
@@ -1384,7 +1246,7 @@
     "subject_6": "Register my agency",
     "subject_7": "Other"
   },
-  "meta": {
+  "meta": {
     "terrains": {
       "title": "Land for sale in Morocco: titled, requisitioned, melkia | WeHome",
       "description": "Land for sale in Morocco: use, legal status, area, total price and price per m². Every listing is checked by the WeHome team."
@@ -1461,5 +1323,65 @@
     "per_month": "/month",
     "beds_short": "bd.",
     "view_listing": "View the property →"
+  },
+  "home": {
+    "h1": "Real estate in Morocco: buy, rent, sell",
+    "placeholder": "Where do you want to live?",
+    "submit": "See the results",
+    "hint_lead": "Write the way you talk:",
+    "hint_example": "villa in Bouskoura, 4 bedrooms, under 17 million",
+    "on_photo": "In the photo:",
+    "for_sale": "for sale",
+    "for_rent": "for rent",
+    "understood": "Understood",
+    "remove": "Remove: {{item}}",
+    "not_understood": "Words not understood: {{words}}",
+    "choice_pick": "Pick {{place}} in {{city}}",
+    "choice_mark": "?",
+    "nothing_understood": "Nothing understood yet: give a place, a type of home or a budget.",
+    "chip": {
+      "sale": "for sale",
+      "rent": "for rent",
+      "sale_inferred": "for sale (from the budget)",
+      "rent_inferred": "for rent (from the budget)",
+      "bedrooms_one": "{{count}} bedroom",
+      "bedrooms_other": "{{count}} bedrooms",
+      "bedrooms_range": "{{min}} to {{max}} bedrooms",
+      "bedrooms_open": "{{min}} bedrooms or more",
+      "bedrooms_upto": "up to {{max}} bedrooms",
+      "surface_min": "{{n}} m² or more",
+      "surface_max": "{{n}} m² at most",
+      "budget_max": "up to {{amount}} MAD",
+      "budget_min": "from {{amount}} MAD",
+      "budget_range": "{{min}} to {{max}} MAD",
+      "furnished": "furnished",
+      "feature_piscine": "pool",
+      "feature_jardin": "garden",
+      "feature_terrasse": "terrace",
+      "feature_sea_view": "sea view"
+    },
+    "three_title": "Three places to look at, without hurry.",
+    "price_on_request": "Price on request"
+  },
+  "one": {
+    "visit": "Visit",
+    "previous": "Previous",
+    "next": "The next one",
+    "count": "{{n}} of {{total}}",
+    "see_list": "See the list",
+    "nothing": "Nothing matches today.",
+    "nothing_help": "Tell us what you are looking for: an adviser writes to you as soon as a home matches.",
+    "loading": "Loading…",
+    "error": "The homes did not load. Try again in a moment.",
+    "photo_of": "Photo {{n}} of {{total}}",
+    "bedrooms_one": "{{count}} bedroom",
+    "bedrooms_other": "{{count}} bedrooms",
+    "bathrooms_one": "{{count}} bathroom",
+    "bathrooms_other": "{{count}} bathrooms",
+    "furnished": "Furnished",
+    "floor": "Floor {{floor}}",
+    "reference": "Ref. {{ref}}",
+    "price_question": "Is this price fair?",
+    "price_fact": "This home: {{own}} MAD/m². Median of the {{quartier}} area: {{median}} MAD/m², over {{count}} listings, as of {{date}}."
   }
 }

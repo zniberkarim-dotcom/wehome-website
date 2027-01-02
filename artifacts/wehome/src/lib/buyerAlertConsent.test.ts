@@ -29,7 +29,7 @@ describe("buyer alert consent", () => {
   });
   it("both forms start unticked and record the consent only after the form succeeded", () => {
     const contact = read("../pages/contact.tsx");
-    const bien = read("../pages/bien.tsx");
+    const bien = read("../components/biens/VisitDialog.tsx"); // the visit window
     expect(contact).toContain("useState(false)");
     expect(contact).toMatch(/const \[alertsOptIn, setAlertsOptIn\] = useState\(false\)/);
     expect(bien).toMatch(/const \[rdvAlertsOptIn, setRdvAlertsOptIn\] = useState\(false\)/);
