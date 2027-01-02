@@ -21,6 +21,8 @@ export function itemLabel(item: PlainItem, t: T, lang: string): string {
       return t(`types.${item.value}`);
     case "place":
       return item.place.label;
+    case "choice":
+      return item.phrase;
     case "bedrooms":
       if (item.open) return t("home.chip.bedrooms_open", { min: item.min });
       if (item.max !== item.min && item.min === 1) return t("home.chip.bedrooms_upto", { max: item.max });

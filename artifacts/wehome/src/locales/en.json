@@ -1336,6 +1336,8 @@
     "understood": "Understood",
     "remove": "Remove: {{item}}",
     "not_understood": "Words not understood: {{words}}",
+    "choice_pick": "Pick {{place}} in {{city}}",
+    "choice_mark": "?",
     "nothing_understood": "Nothing understood yet: give a place, a type of home or a budget.",
     "chip": {
       "sale": "for sale",

@@ -127,9 +127,9 @@ describe("budget", () => {
     const c = crit(`appartement ${text}`);
     expect({ prixMin: c.prixMin, prixMax: c.prixMax }).toEqual({ prixMin: undefined, prixMax: undefined, ...expected });
   });
-  it("a number with no unit is not money", () => {
-    expect(crit("appartement 2500").prixMax).toBeUndefined();
-    expect(unknownWords("appartement 2500")).toEqual(["2500"]);
+  it("a small number with no unit is not money (from 1 000 it is: see plainSearch.places.test.ts)", () => {
+    expect(crit("appartement 250").prixMax).toBeUndefined();
+    expect(unknownWords("appartement 250")).toEqual(["250"]);
   });
   it("a number after 'budget' is money", () => expect(crit("budget 6000").prixMax).toBe(6000));
   it("surface and bedrooms are not read as money", () => {

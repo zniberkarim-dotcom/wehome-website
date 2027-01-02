@@ -20,6 +20,8 @@ export type PlainItem =
   | { id: string; kind: "transaction"; value: "Vente" | "Location"; inferred?: boolean; span?: Span }
   | { id: string; kind: "type"; value: string; span: Span }
   | { id: string; kind: "place"; place: Place; span: Span }
+  /** A name that exists in several cities and that nothing settles: one tap each. Until then the search covers all of them. */
+  | { id: string; kind: "choice"; phrase: string; options: Place[]; span: Span }
   | { id: string; kind: "bedrooms"; min: number; max: number; open: boolean; span: Span }
   | { id: string; kind: "surface"; min?: number; max?: number; span: Span }
   | { id: string; kind: "budget"; min?: number; max?: number; span: Span }
@@ -190,9 +192,40 @@ function bestPlace(cands: { place: Place; exact: boolean }[]): Place {
   return [...cands].sort(
     (a, b) =>
       Number(b.exact) - Number(a.exact) ||
+      (a.exact || b.exact ? 0 : Number(b.place.type === "quartier") - Number(a.place.type === "quartier")) ||
       b.place.listings - a.place.listings ||
       Number(b.place.type === "quartier") - Number(a.place.type === "quartier")
   )[0].place;
+}
+
+type Cand = { place: Place; exact: boolean };
+
+/** The candidates that count for a spelling: the exact names if there are any; else the aliases, the quartiers before the cities. */
+function topTier(found: Cand[]): Cand[] {
+  const exact = found.filter((c) => c.exact);
+  if (exact.length > 0) return exact;
+  const quartiers = found.filter((c) => c.place.type === "quartier");
+  return quartiers.length > 0 ? quartiers : found;
+}
+
+const cityOf = (p: Place) => (p.type === "city" ? p.slug : (p.city?.slug ?? ""));
+
+/** The quartier of each city with the most listings. */
+function bestPerCity(cands: Place[]): Place[] {
+  const by = new Map<string, Place>();
+  for (const p of cands) {
+    const cur = by.get(cityOf(p));
+    if (!cur || p.listings > cur.listings) by.set(cityOf(p), p);
+  }
+  return [...by.values()].sort((a, b) => b.listings - a.listings || a.label.localeCompare(b.label));
+}
+
+/** Quartiers with homes online whose name or alias contains these words ("marina" → Casablanca Marina). */
+function withHomesContaining(phrase: string, places: Place[]): Place[] {
+  const needle = ` ${phrase} `;
+  return places.filter(
+    (p) => p.type === "quartier" && p.listings > 0 && [normalizePlace(p.name), ...p.aliases].some((n) => ` ${n} `.includes(needle))
+  );
 }
 
 export interface PlainOptions {
@@ -272,10 +305,11 @@ export function parsePlainSearch(text: string, places: Place[] = [], opts: Plain
     if (!free(s, e)) continue;
     const unitB = m[4];
     const unitA = m[2] ?? unitB;
-    if (!unitB && !unitA) continue; // "de 3 à 5" alone is not money
     const lo = amountValue(m[1], unitA);
     const hi = amountValue(m[3], unitB);
     if (lo === null || hi === null || hi < lo) continue;
+    // "de 3 à 5" alone is not money; "entre 5000 et 8000" is, two years are not
+    if (!unitB && !unitA && (lo < 1000 || (lo >= 2020 && hi <= 2040))) continue;
     take(s, e);
     items.push({ id: `budget:${s}`, kind: "budget", min: lo, max: hi, span: [s, e] });
   }
@@ -286,11 +320,17 @@ export function parsePlainSearch(text: string, places: Place[] = [], opts: Plain
     if (!free(s, e)) continue;
     const unit = m[4];
     const word = m[2];
-    // A number with no unit is money only after "budget", "prix" or "loyer"; "4" alone is not.
-    if (!unit && !word) continue;
     const v = amountValue(m[3], unit);
     if (v === null) continue;
     const cmp = m[1] ?? "";
+    // A number with no unit is money when it is 1 000 or more ("max 50000", "Anfa 6000"), or after "budget", "prix" or "loyer"; "4" alone is not.
+    // A year (2020 to 2040) is not, unless a budget or a "max"/"min" word stands before it; a phone number or a zip code with a leading 0 is not.
+    if (!unit && !word) {
+      const digits = m[3].replace(/\D/g, "");
+      const numStart = e - m[0].length + m[0].indexOf(m[3]);
+      if (!cmp && /^\d{4}$/.test(digits) && v >= 2020 && v <= 2040) continue;
+      if (v < 1000 || v > 500_000_000 || (/^0\d/.test(m[3]) && !unit) || /[a-z0-9]/.test(norm[numStart - 1] ?? "")) continue;
+    }
     const isMin = cmp !== "" && !new RegExp(`^${MAX_WORDS}$`).test(cmp);
     take(s, e);
     items.push({ id: `budget:${s}`, kind: "budget", ...(isMin ? { min: v } : { max: v }), span: [s, e] });
@@ -341,10 +381,13 @@ export function parsePlainSearch(text: string, places: Place[] = [], opts: Plain
     if (!items.some((i) => i.kind === "furnished")) items.push({ id: "furnished", kind: "furnished", span: [s, e] });
   }
 
-  // 6. Places: the longest spelling of the reference first, over the words still free
+  // 6. Places: the longest spelling of the reference first, over the words still free.
+  // A name that exists in several cities (Agdal, Marina, Hay Riad) waits until the cities of the sentence are known, then: the city the sentence names,
+  // else the only city with homes online under that name, else a short choice (the search covers all of them meanwhile).
   if (places.length > 0) {
     const idx = placeIndex(places);
     const words = tokens(norm);
+    const pending: { s: number; e: number; phrase: string; tier: Cand[] }[] = [];
     for (let n = Math.min(5, words.length); n >= 1; n--) {
       for (let i = 0; i + n <= words.length; i++) {
         const slice = words.slice(i, i + n);
@@ -356,13 +399,49 @@ export function parsePlainSearch(text: string, places: Place[] = [], opts: Plain
         if (!found) continue;
         // a one-letter or stop word is never a place by itself
         if (n === 1 && (phrase.length < 3 || STOP.has(phrase))) continue;
-        const place = bestPlace(found);
+        const tier = topTier(found);
+        const quartierCities = new Set(tier.filter((c) => c.place.type === "quartier").map((c) => cityOf(c.place)));
+        if (quartierCities.size > 1) {
+          take(s, e);
+          pending.push({ s, e, phrase, tier });
+          continue;
+        }
+        const place = bestPlace(tier);
         if (items.some((it) => it.kind === "place" && placeKey(it.place) === placeKey(place))) {
           take(s, e);
           continue;
         }
         take(s, e);
         items.push({ id: `place:${placeKey(place)}`, kind: "place", place, span: [s, e] });
+      }
+    }
+    for (const { s, e, phrase, tier } of pending) {
+      const exactQuartiers = tier.filter((c) => c.place.type === "quartier").map((c) => c.place);
+      const options = bestPerCity(exactQuartiers);
+      // the same name in a city may also be spelt as a longer name there, and that one may be the one with homes ("Marina" → Casablanca Marina)
+      const pool = [...exactQuartiers, ...withHomesContaining(phrase, places)];
+      // a. the sentence names a city that has this place: that one, and the city is not a second place
+      const named = items.filter((it): it is Extract<PlainItem, { kind: "place" }> => it.kind === "place" && it.place.type === "city");
+      const inNamed = bestPerCity(pool).find((o) => named.some((c) => c.place.slug === cityOf(o)));
+      // b. else the only city where homes are online under this name or one of its aliases
+      const online = bestPerCity(pool.filter((p) => p.listings > 0));
+      const chosen = inNamed ?? (online.length === 1 ? online[0] : undefined);
+      if (chosen) {
+        let span: Span = [s, e];
+        const cityItem = named.find((c) => c.place.slug === cityOf(chosen));
+        if (cityItem && inNamed) {
+          const [cs, ce] = cityItem.span;
+          const gap = cs >= e ? norm.slice(e, cs) : norm.slice(ce, s);
+          // the city's words join the place's words when only connectors lie between them, so removing the place removes both
+          if (tokens(gap).every((w) => STOP.has(w.text)) && !/[,;]/.test(gap)) span = [Math.min(s, cs), Math.max(e, ce)];
+          items.splice(items.indexOf(cityItem), 1);
+        }
+        if (!items.some((it) => it.kind === "place" && placeKey(it.place) === placeKey(chosen))) {
+          items.push({ id: `place:${placeKey(chosen)}`, kind: "place", place: chosen, span });
+        }
+      } else {
+        // c. do not guess
+        items.push({ id: `choice:${phrase}`, kind: "choice", phrase: textOf(s, e), options, span: [s, e] });
       }
     }
   }
@@ -424,9 +503,12 @@ export function criteriaOf(result: PlainResult): PlainCriteria {
   const c: PlainCriteria = { transaction: result.transaction, types: [], placeKeys: [], cityNames: [], features: [] };
   for (const i of result.items) {
     if (i.kind === "type") c.types.push(i.value);
-    else if (i.kind === "place") {
-      c.placeKeys.push(placeKey(i.place));
-      c.cityNames.push(i.place.type === "city" ? i.place.name : (i.place.city?.name ?? i.place.name));
+    else if (i.kind === "place" || i.kind === "choice") {
+      // a choice nobody made covers all its places
+      for (const p of i.kind === "place" ? [i.place] : i.options) {
+        c.placeKeys.push(placeKey(p));
+        c.cityNames.push(p.type === "city" ? p.name : (p.city?.name ?? p.name));
+      }
     } else if (i.kind === "bedrooms") {
       const out = new Set(c.chambres ?? []);
       const top = i.open ? 5 : Math.min(i.max, 5);
@@ -496,4 +578,56 @@ export function resultsAddress(c: PlainCriteria, buildUrl: (p: FilterParams) => 
     return q ? `/terrains?${q}` : "/terrains";
   }
   return buildUrl(toFilterParams(c, { vue: "un" }));
+}
+
+// ── Asking the reference for the words the parser did not place ─────────────────────────────────────────────────────
+
+/** Adjacent unknown words, as they were typed: "Hay Riad", "Haut Agdal", "Dar Bouazza", in groups of 3 then 2. Numbers and words already understood are not among them. */
+export function unknownGroups(text: string, unknown: PlainUnknown[]): string[] {
+  const words = unknown.filter((u) => !/\d/.test(u.text) && u.text.length >= 2).sort((a, b) => a.span[0] - b.span[0]);
+  const runs: PlainUnknown[][] = [];
+  for (const w of words) {
+    const run = runs[runs.length - 1];
+    if (run && /^[\s'’-]+$/.test(text.slice(run[run.length - 1].span[1], w.span[0]))) run.push(w);
+    else runs.push([w]);
+  }
+  const out: string[] = [];
+  for (const size of [3, 2]) {
+    for (const run of runs) {
+      for (let i = 0; i + size <= run.length; i++) out.push(text.slice(run[i].span[0], run[i + size - 1].span[1]));
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** What the reference returned for a group or a word, merged after the places already known. */
+export function mergePlaces(base: Place[], extra: Place[]): Place[] {
+  const seen = new Set(base.map((p) => `${p.type}:${placeKey(p)}`));
+  return [...base, ...extra.filter((p) => !seen.has(`${p.type}:${placeKey(p)}`))];
+}
+
+/**
+ * Read the words, then ask the reference (`lookup`) for what was not placed: the groups of 2 and 3 words first ("Hay Riad"), then the single words
+ * that are still not understood. So a place without homes today ("Rabat") is still understood, and nothing understood or numeric is sent.
+ */
+export async function understandWith(
+  text: string,
+  base: Place[],
+  dismissed: string[],
+  lookup: (q: string) => Promise<Place[]>
+): Promise<PlainResult> {
+  const safe = (q: string) => lookup(q).catch(() => [] as Place[]);
+  let places = base;
+  let result = parsePlainSearch(text, places, { dismissed });
+  const groups = unknownGroups(text, result.unknown).slice(0, 6);
+  if (groups.length > 0) {
+    places = mergePlaces(places, (await Promise.all(groups.map(safe))).flat());
+    result = parsePlainSearch(text, places, { dismissed });
+  }
+  const words = [...new Set(result.unknown.map((u) => u.text).filter((w) => w.length >= 3 && !/\d/.test(w)))].slice(0, 4);
+  if (words.length > 0) {
+    places = mergePlaces(places, (await Promise.all(words.map(safe))).flat());
+    result = parsePlainSearch(text, places, { dismissed });
+  }
+  return result;
 }

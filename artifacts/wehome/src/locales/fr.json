@@ -1336,6 +1336,8 @@
     "understood": "Compris",
     "remove": "Retirer : {{item}}",
     "not_understood": "Mots non compris : {{words}}",
+    "choice_pick": "Choisir {{place}} à {{city}}",
+    "choice_mark": " ?",
     "nothing_understood": "Rien de compris pour l’instant : indiquez un lieu, un type de bien ou un budget.",
     "chip": {
       "sale": "à vendre",

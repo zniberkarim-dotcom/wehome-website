@@ -1,0 +1,892 @@
+{
+ "cities": [
+  {
+   "type": "city",
+   "slug": "casablanca",
+   "name": "Casablanca",
+   "name_ar": "الدار البيضاء",
+   "city": null,
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Casablanca",
+   "validated": true,
+   "listings": 28,
+   "matched_on": null,
+   "aliases": [
+    "anfa",
+    "الدار البيضاء",
+    "dar el beida",
+    "dar el baida",
+    "casablanca ville",
+    "casa",
+    "dar beida",
+    "dar al bayda",
+    "kazablanka",
+    "casablanca"
+   ]
+  },
+  {
+   "type": "city",
+   "slug": "tetouan",
+   "name": "Tétouan",
+   "name_ar": "تطوان",
+   "city": null,
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceima",
+   "label": "Tétouan",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "tetuan",
+    "tetouan ville",
+    "تطوان",
+    "titouan",
+    "tetouan"
+   ]
+  }
+ ],
+ "quartiers": [
+  {
+   "type": "quartier",
+   "slug": "ain-diab-corniche",
+   "name": "Ain Diab / Corniche",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Ain Diab / Corniche, Casablanca",
+   "validated": true,
+   "listings": 3,
+   "matched_on": null,
+   "aliases": [
+    "ain diab extension",
+    "ain diab corniche",
+    "ain diab bayview",
+    "ain diab ext biarritz",
+    "ain diab vue sur mer",
+    "anfa heaven ain diab",
+    "ain diab",
+    "ain diab anfa heaven",
+    "ain diab les jardins de la corniche"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "bouskoura",
+   "name": "Bouskoura",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Bouskoura, Casablanca",
+   "validated": true,
+   "listings": 3,
+   "matched_on": null,
+   "aliases": [
+    "bouskoura",
+    "rive gauche bouskoura",
+    "bouskoura ville verte",
+    "bouskoura victoria",
+    "bouskoura vv a cote joyau bouskoura",
+    "cgi bouskoura",
+    "bouskoura bo village",
+    "bouskoura vv",
+    "bouskoura california eden",
+    "bouskoura lilas park"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "dar-bouazza",
+   "name": "Dar Bouazza",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Dar Bouazza, Casablanca",
+   "validated": true,
+   "listings": 3,
+   "matched_on": null,
+   "aliases": [
+    "dar bouazza"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "ferme-bretonne",
+   "name": "Ferme Bretonne",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Ferme Bretonne, Casablanca",
+   "validated": true,
+   "listings": 3,
+   "matched_on": null,
+   "aliases": [
+    "ferme bretonne"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "anfa-anfa-superieur",
+   "name": "Anfa / Anfa Supérieur",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Anfa / Anfa Supérieur, Casablanca",
+   "validated": true,
+   "listings": 2,
+   "matched_on": null,
+   "aliases": [
+    "anfa anfa superieur",
+    "anfa superieur",
+    "anfa"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "californie",
+   "name": "Californie",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Californie, Casablanca",
+   "validated": true,
+   "listings": 2,
+   "matched_on": null,
+   "aliases": [
+    "calif panoramique",
+    "californie",
+    "calif next to cas",
+    "calif",
+    "california pres amoud",
+    "californie next to cas",
+    "california"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "casablanca-marina",
+   "name": "Casablanca Marina",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Casablanca Marina, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "casablanca marina",
+    "marina casa"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "cfc-casa-finance-city",
+   "name": "CFC / Casa Finance City",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "CFC / Casa Finance City, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "casablanca finance city",
+    "cfc casa finance city",
+    "casa finance city",
+    "cfc"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "cil",
+   "name": "CIL",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "CIL, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "cil 3min de cfc",
+    "cil",
+    "cil hay salam"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "gauthier",
+   "name": "Gauthier",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Gauthier, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "gauthier"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "oasis",
+   "name": "Oasis",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Oasis, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "oasis"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "racine",
+   "name": "Racine",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Racine, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "racine mokri",
+    "racine les iris",
+    "racine abou al mahassine",
+    "racine extension",
+    "racine",
+    "racine michel ange"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "roches-noires",
+   "name": "Roches Noires",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Roches Noires, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "roches noires"
+   ]
+  },
+  {
+   "type": "quartier",
+   "slug": "route-d-azemmour",
+   "name": "Route d'Azemmour",
+   "name_ar": null,
+   "city": {
+    "slug": "casablanca",
+    "name": "Casablanca"
+   },
+   "province": "Casablanca",
+   "region": "Casablanca-Settat",
+   "label": "Route d'Azemmour, Casablanca",
+   "validated": true,
+   "listings": 1,
+   "matched_on": null,
+   "aliases": [
+    "route d azemmour"
+   ]
+  }
+ ],
+ "answers": {
+  "marina": [
+   {
+    "type": "quartier",
+    "slug": "casablanca-marina",
+    "name": "Casablanca Marina",
+    "name_ar": null,
+    "city": {
+     "slug": "casablanca",
+     "name": "Casablanca"
+    },
+    "province": "Casablanca",
+    "region": "Casablanca-Settat",
+    "label": "Casablanca Marina, Casablanca",
+    "validated": true,
+    "listings": 1,
+    "matched_on": "marina casa",
+    "aliases": [
+     "casablanca marina",
+     "marina casa"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "marina",
+    "name": "Marina",
+    "name_ar": null,
+    "city": {
+     "slug": "agadir",
+     "name": "Agadir"
+    },
+    "province": "Agadir-Ida-Ou-Tanane",
+    "region": "Souss-Massa",
+    "label": "Marina, Agadir",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "marina"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "marina",
+    "name": "Marina",
+    "name_ar": null,
+    "city": {
+     "slug": "casablanca",
+     "name": "Casablanca"
+    },
+    "province": "Casablanca",
+    "region": "Casablanca-Settat",
+    "label": "Marina, Casablanca",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "marina"
+    ]
+   }
+  ],
+  "marina agadir": [],
+  "agadir": [
+   {
+    "type": "city",
+    "slug": "agadir",
+    "name": "Agadir",
+    "name_ar": "أكادير",
+    "city": null,
+    "province": "Agadir-Ida-Ou-Tanane",
+    "region": "Souss-Massa",
+    "label": "Agadir",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "agadir",
+     "أكادير",
+     "aghadir",
+     "agadir ville"
+    ]
+   },
+   {
+    "type": "city",
+    "slug": "agadir-melloul",
+    "name": "Agadir Melloul",
+    "name_ar": "أكادير ملول",
+    "city": null,
+    "province": "Taroudannt",
+    "region": "Souss-Massa",
+    "label": "Agadir Melloul",
+    "validated": true,
+    "listings": 0,
+    "matched_on": "agadirmelloul",
+    "aliases": [
+     "أكادير ملول",
+     "agadirmelloul",
+     "agadir melloul"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "hay-mohammadi",
+    "name": "Hay Mohammadi",
+    "name_ar": null,
+    "city": {
+     "slug": "agadir",
+     "name": "Agadir"
+    },
+    "province": "Agadir-Ida-Ou-Tanane",
+    "region": "Souss-Massa",
+    "label": "Hay Mohammadi, Agadir",
+    "validated": true,
+    "listings": 0,
+    "matched_on": "hay mohammadi agadir",
+    "aliases": [
+     "hay mohammadi",
+     "hay mohammadi agadir"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "hay-salam",
+    "name": "Hay Salam",
+    "name_ar": null,
+    "city": {
+     "slug": "agadir",
+     "name": "Agadir"
+    },
+    "province": "Agadir-Ida-Ou-Tanane",
+    "region": "Souss-Massa",
+    "label": "Hay Salam, Agadir",
+    "validated": true,
+    "listings": 0,
+    "matched_on": "hay salam agadir",
+    "aliases": [
+     "hay salam agadir",
+     "hay salam"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "agadir-ida-ou-tanane",
+    "name": "Agadir-Ida -Ou-Tanane",
+    "name_ar": null,
+    "city": {
+     "slug": "agadir",
+     "name": "Agadir"
+    },
+    "province": "Agadir-Ida-Ou-Tanane",
+    "region": "Souss-Massa",
+    "label": "Agadir-Ida -Ou-Tanane, Agadir",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "agadir ida ou tanane"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "route-d-agadir-essaouira",
+    "name": "Route d'Agadir - Essaouira",
+    "name_ar": null,
+    "city": {
+     "slug": "marrakech",
+     "name": "Marrakech"
+    },
+    "province": "Marrakech",
+    "region": "Marrakech-Safi",
+    "label": "Route d'Agadir - Essaouira, Marrakech",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "route d agadir essaouira"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "zone-industrielle-agadir",
+    "name": "Zone Industrielle Agadir",
+    "name_ar": null,
+    "city": {
+     "slug": "agadir",
+     "name": "Agadir"
+    },
+    "province": "Agadir-Ida-Ou-Tanane",
+    "region": "Souss-Massa",
+    "label": "Zone Industrielle Agadir, Agadir",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "zone industrielle agadir"
+    ]
+   }
+  ],
+  "agdal": [
+   {
+    "type": "quartier",
+    "slug": "agdal",
+    "name": "Agdal",
+    "name_ar": null,
+    "city": {
+     "slug": "marrakech",
+     "name": "Marrakech"
+    },
+    "province": "Marrakech",
+    "region": "Marrakech-Safi",
+    "label": "Agdal, Marrakech",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "agdal",
+     "agdal marrakech"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "agdal",
+    "name": "Agdal",
+    "name_ar": null,
+    "city": {
+     "slug": "rabat",
+     "name": "Rabat"
+    },
+    "province": "Rabat",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Agdal, Rabat",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "agdal"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "haut-agdal",
+    "name": "Haut Agdal",
+    "name_ar": null,
+    "city": {
+     "slug": "rabat",
+     "name": "Rabat"
+    },
+    "province": "Rabat",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Haut Agdal, Rabat",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "haut agdal"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "andalous",
+    "name": "Andalous",
+    "name_ar": null,
+    "city": {
+     "slug": "oujda",
+     "name": "Oujda"
+    },
+    "province": "Oujda-Angad",
+    "region": "Oriental",
+    "label": "Andalous, Oujda",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "andalous"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "agdal",
+    "name": "Agdal",
+    "name_ar": null,
+    "city": {
+     "slug": "fes",
+     "name": "Fès"
+    },
+    "province": "Fès",
+    "region": "Fès-Meknès",
+    "label": "Agdal, Fès",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "agdal"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "agdal",
+    "name": "Agdal",
+    "name_ar": null,
+    "city": {
+     "slug": "oujda",
+     "name": "Oujda"
+    },
+    "province": "Oujda-Angad",
+    "region": "Oriental",
+    "label": "Agdal, Oujda",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "agdal"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "andalouss",
+    "name": "Andalouss",
+    "name_ar": null,
+    "city": {
+     "slug": "sale",
+     "name": "Salé"
+    },
+    "province": "Salé",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Andalouss, Salé",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "andalouss"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "andalousse",
+    "name": "Andalousse",
+    "name_ar": null,
+    "city": {
+     "slug": "temara",
+     "name": "Témara"
+    },
+    "province": "Skhirate-Témara",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Andalousse, Témara",
+    "validated": false,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "andalousse"
+    ]
+   }
+  ],
+  "agdal rabat": [],
+  "rabat": [
+   {
+    "type": "city",
+    "slug": "rabat",
+    "name": "Rabat",
+    "name_ar": "الرباط",
+    "city": null,
+    "province": "Rabat",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Rabat",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "rabat",
+     "ribat",
+     "الرباط",
+     "rabat ville"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "medina",
+    "name": "Médina",
+    "name_ar": null,
+    "city": {
+     "slug": "rabat",
+     "name": "Rabat"
+    },
+    "province": "Rabat",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Médina, Rabat",
+    "validated": true,
+    "listings": 0,
+    "matched_on": "medina de rabat",
+    "aliases": [
+     "medina",
+     "medina de rabat"
+    ]
+   },
+   {
+    "type": "city",
+    "slug": "ribate-el-kheir",
+    "name": "Ribate El Kheir",
+    "name_ar": "رباط الخير",
+    "city": null,
+    "province": "Sefrou",
+    "region": "Fès-Meknès",
+    "label": "Ribate El Kheir",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "رباط الخير",
+     "ribate el kheir",
+     "ribateelkheir"
+    ]
+   }
+  ],
+  "hay riad": [
+   {
+    "type": "quartier",
+    "slug": "hay-riad",
+    "name": "Hay Riad",
+    "name_ar": null,
+    "city": {
+     "slug": "el-jadida",
+     "name": "El Jadida"
+    },
+    "province": "El Jadida",
+    "region": "Casablanca-Settat",
+    "label": "Hay Riad, El Jadida",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "hay riad"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "hay-riad",
+    "name": "Hay Riad",
+    "name_ar": null,
+    "city": {
+     "slug": "rabat",
+     "name": "Rabat"
+    },
+    "province": "Rabat",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Hay Riad, Rabat",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "hay ryad",
+     "hay riad",
+     "riyad"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "saada",
+    "name": "Saada",
+    "name_ar": null,
+    "city": {
+     "slug": "marrakech",
+     "name": "Marrakech"
+    },
+    "province": "Marrakech",
+    "region": "Marrakech-Safi",
+    "label": "Saada, Marrakech",
+    "validated": true,
+    "listings": 0,
+    "matched_on": "hay saada",
+    "aliases": [
+     "hay saada",
+     "hay saada 1",
+     "saada"
+    ]
+   }
+  ],
+  "maarif": [
+   {
+    "type": "quartier",
+    "slug": "maarif",
+    "name": "Maarif",
+    "name_ar": null,
+    "city": {
+     "slug": "casablanca",
+     "name": "Casablanca"
+    },
+    "province": "Casablanca",
+    "region": "Casablanca-Settat",
+    "label": "Maarif, Casablanca",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "maarif",
+     "maarif ferme bretonne"
+    ]
+   },
+   {
+    "type": "quartier",
+    "slug": "maarif-extension",
+    "name": "Maârif Extension",
+    "name_ar": null,
+    "city": {
+     "slug": "casablanca",
+     "name": "Casablanca"
+    },
+    "province": "Casablanca",
+    "region": "Casablanca-Settat",
+    "label": "Maârif Extension, Casablanca",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "maarif extension"
+    ]
+   }
+  ],
+  "haut agdal": [
+   {
+    "type": "quartier",
+    "slug": "haut-agdal",
+    "name": "Haut Agdal",
+    "name_ar": null,
+    "city": {
+     "slug": "rabat",
+     "name": "Rabat"
+    },
+    "province": "Rabat",
+    "region": "Rabat-Salé-Kénitra",
+    "label": "Haut Agdal, Rabat",
+    "validated": true,
+    "listings": 0,
+    "matched_on": null,
+    "aliases": [
+     "haut agdal"
+    ]
+   }
+  ]
+ }
+}

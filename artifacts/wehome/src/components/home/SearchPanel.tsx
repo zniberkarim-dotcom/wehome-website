@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, X } from "lucide-react";
 import { buildSearchUrl } from "@/lib/data";
-import { fetchPlaces, placeKey, type Place } from "@/lib/geo";
-import { criteriaOf, isEmptySearch, parsePlainSearch, removeSpan, resultsAddress, type PlainItem, type PlainResult } from "@/lib/plainSearch";
+import { fetchPlaces, type Place } from "@/lib/geo";
+import { criteriaOf, isEmptySearch, parsePlainSearch, removeSpan, resultsAddress, understandWith, type PlainItem, type PlainResult } from "@/lib/plainSearch";
 import { itemLabel } from "@/lib/plainSearchLabels";
 import { cn } from "@/lib/utils";
 
@@ -22,19 +22,9 @@ function useBaseDictionary(): Place[] {
   return data ?? [];
 }
 
-function mergePlaces(base: Place[], extra: Place[]): Place[] {
-  const seen = new Set(base.map((p) => `${p.type}:${placeKey(p)}`));
-  return [...base, ...extra.filter((p) => !seen.has(`${p.type}:${placeKey(p)}`))];
-}
-
-/** Words the parser could not place are asked of the reference, one by one, so a place without listings today ("Rabat") is still understood. */
-async function understand(text: string, base: Place[], dismissed: string[]): Promise<PlainResult> {
-  let result = parsePlainSearch(text, base, { dismissed });
-  const words = [...new Set(result.unknown.map((u) => u.text).filter((w) => w.length >= 3))].slice(0, 4);
-  if (words.length === 0) return result;
-  const found = await Promise.all(words.map((w) => fetchPlaces({ q: w, limit: 6 }).catch(() => [] as Place[])));
-  result = parsePlainSearch(text, mergePlaces(base, found.flat()), { dismissed });
-  return result;
+/** Words the parser could not place are asked of the reference: groups of 2 and 3 words first ("Hay Riad"), then single words, so a place without listings today ("Rabat") is still understood. */
+function understand(text: string, base: Place[], dismissed: string[]): Promise<PlainResult> {
+  return understandWith(text, base, dismissed, (q) => fetchPlaces({ q, limit: 8 }));
 }
 
 /**
@@ -79,6 +69,13 @@ export function SearchPanel({ photoLine }: { photoLine?: React.ReactNode }) {
   const remove = (item: PlainItem) => {
     if ("span" in item && item.span) setText((cur) => removeSpan(cur, item.span as [number, number]));
     else setDismissed((d) => [...d, item.id]);
+    inputRef.current?.focus();
+  };
+
+  /** One tap on a city: the name and the city are written in the field, the sentence then names its city. */
+  const pick = (item: Extract<PlainItem, { kind: "choice" }>, place: Place) => {
+    const city = place.city?.name ?? place.name;
+    setText((cur) => (cur.slice(item.span[0], item.span[1]) === item.phrase ? `${cur.slice(0, item.span[0])}${item.phrase} ${city}${cur.slice(item.span[1])}` : cur));
     inputRef.current?.focus();
   };
 
@@ -133,7 +130,7 @@ export function SearchPanel({ photoLine }: { photoLine?: React.ReactNode }) {
           <div className="flex flex-col gap-1.5">
             {result.items.length > 0 ? (
               <ul className="flex flex-wrap gap-1.5" aria-label={t("home.understood")}>
-                {result.items.map((item) => {
+                {result.items.filter((item) => item.kind !== "choice").map((item) => {
                   const label = itemLabel(item, t, lang);
                   return (
                     <li key={item.id} className="inline-flex items-center rounded-full border border-[#d6d3d1] bg-white pl-3 text-[#1c1917]">
@@ -151,6 +148,25 @@ export function SearchPanel({ photoLine }: { photoLine?: React.ReactNode }) {
                 })}
               </ul>
             ) : null}
+            {result.items.map((item) =>
+              item.kind === "choice" ? (
+                <div key={item.id} role="group" aria-label={item.phrase} className="flex flex-wrap items-center gap-1.5">
+                  <span>{item.phrase} :</span>
+                  {item.options.map((place) => (
+                    <button
+                      key={place.city?.slug ?? place.slug}
+                      type="button"
+                      onClick={() => pick(item, place)}
+                      aria-label={t("home.choice_pick", { place: item.phrase, city: place.city?.name ?? place.name })}
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#5C1428] bg-white px-4 text-[#5C1428] hover:bg-[#5C1428] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5C1428]"
+                    >
+                      {place.city?.name ?? place.name}
+                    </button>
+                  ))}
+                  <span aria-hidden>{t("home.choice_mark")}</span>
+                </div>
+              ) : null
+            )}
             {result.unknown.length > 0 ? (
               <p>{t("home.not_understood", { words: result.unknown.map((u) => u.text).join(", ") })}</p>
             ) : null}

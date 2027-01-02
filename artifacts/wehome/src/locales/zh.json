@@ -1336,6 +1336,8 @@
     "understood": "已理解",
     "remove": "移除：{{item}}",
     "not_understood": "未理解的词：{{words}}",
+    "choice_pick": "选择{{city}}的{{place}}",
+    "choice_mark": "？",
     "nothing_understood": "暂未理解：请说明地点、房产类型或预算。",
     "chip": {
       "sale": "出售",
