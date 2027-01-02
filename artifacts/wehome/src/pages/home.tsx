@@ -1,61 +1,27 @@
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { QuietFooter } from "@/components/layout/QuietFooter";
 import { Hero } from "@/components/home/Hero";
-import { StatsBar } from "@/components/home/StatsBar";
+import { ThreeHomes } from "@/components/home/ThreeHomes";
 import { lazySection } from "@/components/LazySection";
 import { SERVICES_PRO_ENABLED } from "@/lib/features";
 
-// Everything under the first screen is fetched when the visitor gets close to it, not with the page.
-const FeaturedProperties = lazySection(
-  () => import("@/components/home/FeaturedProperties").then((m) => ({ default: m.FeaturedProperties })),
-  720
-);
-const HowItWorks = lazySection(
-  () => import("@/components/home/HowItWorks").then((m) => ({ default: m.HowItWorks })),
-  600
-);
-const Services = lazySection(
-  () => import("@/components/home/Services").then((m) => ({ default: m.Services })),
-  600
-);
+// Hidden while SERVICES_PRO_ENABLED is false (src/lib/features.ts): fetched only when it is on and the visitor gets close to it.
 const BeforeAfter = lazySection(
   () => import("@/components/home/BeforeAfter").then((m) => ({ default: m.BeforeAfter })),
   640
 );
-const Ecosystem = lazySection(
-  () => import("@/components/home/Ecosystem").then((m) => ({ default: m.Ecosystem })),
-  700
-);
-const PepiteDuMois = lazySection(
-  () => import("@/components/home/PepiteDuMois").then((m) => ({ default: m.PepiteDuMois })),
-  600
-);
-const WhyChooseUs = lazySection(
-  () => import("@/components/home/WhyChooseUs").then((m) => ({ default: m.WhyChooseUs })),
-  640
-);
-const CtaSection = lazySection(
-  () => import("@/components/home/CtaSection").then((m) => ({ default: m.CtaSection })),
-  420
-);
 
+/** The home page: one window, one question. The first screen, three homes, a quiet footer. */
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#FBF9F5]">
       <Navbar theme="dark" />
       <main className="flex-grow">
         <Hero />
-        <StatsBar />
-        <FeaturedProperties />
-        <HowItWorks />
-        <Services />
+        <ThreeHomes />
         {SERVICES_PRO_ENABLED && <BeforeAfter />}
-        <Ecosystem />
-        <PepiteDuMois />
-        <WhyChooseUs />
-        <CtaSection />
       </main>
-      <Footer />
+      <QuietFooter />
     </div>
   );
 }

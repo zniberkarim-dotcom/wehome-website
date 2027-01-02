@@ -58,19 +58,30 @@
     </noscript>
     <!-- The Chinese font is added by the app only when Chinese is chosen (src/lib/i18n.ts). -->
     <script>
-      // The home page opens on a big photo: ask for it now, before the app has started, at the size this screen will use.
+      // The home page opens on the photo of one of our homes (src/lib/heroPhotos.ts, first of the list): ask for it now, before the app has started,
+      // at the size this screen will use. A tall screen gets the whole photo, a wide one a band of it. Keep the file names in step with heroPhotos.ts.
       if (location.pathname === "/") {
-        var base = "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9";
-        var set = function (w) {
-          return base + "?w=" + w + "&q=65&auto=format&fit=crop " + w + "w";
+        var slug = "weh-casa-loc-apt-0013";
+        var add = function (shape, widths, media) {
+          var l = document.createElement("link");
+          l.rel = "preload";
+          l.as = "image";
+          l.type = "image/webp";
+          l.media = media;
+          l.setAttribute(
+            "imagesrcset",
+            widths
+              .map(function (w) {
+                return "/images/home/" + slug + "-" + shape + "-" + w + ".webp " + w + "w";
+              })
+              .join(", ")
+          );
+          l.setAttribute("imagesizes", "100vw");
+          l.setAttribute("fetchpriority", "high");
+          document.head.appendChild(l);
         };
-        var l = document.createElement("link");
-        l.rel = "preload";
-        l.as = "image";
-        l.setAttribute("imagesrcset", [640, 960, 1440, 1920].map(set).join(", "));
-        l.setAttribute("imagesizes", "100vw");
-        l.setAttribute("fetchpriority", "high");
-        document.head.appendChild(l);
+        add("p", [640, 960, 1280, 1792], "(max-width: 767px)");
+        add("l", [960, 1440, 1792], "(min-width: 768px)");
       }
     </script>
   </head>

@@ -10,11 +10,11 @@ const read = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
 describe("/partenaires: sign-up is open", () => {
   it("leads AGENCIES to the contact form (the CRM sign-up only offers the independent plans) and has no waiting list form any more", () => {
     const page = read("./partenaires.tsx");
-    const home = read("../components/home/HowItWorks.tsx");
+    const footer = read("../components/layout/QuietFooter.tsx");
     expect(AGENCY_CONTACT_URL).toBe("/contact?sujet=agence");
     expect(page.match(/href=\{AGENCY_CONTACT_URL\}/g)).toHaveLength(3); // hero, sign-up section, closing
-    expect(home).toContain("AGENCY_CONTACT_URL");
-    expect(home).not.toContain("CRM_SIGNUP_URL");
+    expect(footer).toContain("/partenaires"); // the home page leads agencies to that page, which holds the contact form link
+    expect(footer).not.toContain("CRM_SIGNUP_URL");
     expect(page).not.toContain("submitPartenairesWaitlist");
     expect(page).not.toMatch(/<form/);
   });
@@ -42,21 +42,14 @@ describe("/partenaires: sign-up is open", () => {
       expect(p.faq_2_a).toMatch(/pas encore|not open yet|尚未/);
       expect(p.faq_4_a).toMatch(/pas encore|not available yet|尚未/);
       expect(p.hero_subtitle).toMatch(/en construction|still being built|建设中/);
-      expect((loc.how as Record<string, string>).step3_body).toMatch(
-        /pas encore|not open yet|尚未/
-      );
       expect(JSON.stringify(loc.partenaires)).not.toMatch(
         /annonces partagées|shared listings —|共享房源——/
       );
     }
   });
-  it("no visible text says coming soon or waiting list, in fr, en or zh (page and home step 3)", () => {
+  it("no visible text says coming soon or waiting list, in fr, en or zh", () => {
     for (const loc of [fr, en, zh]) {
-      const text = JSON.stringify([
-        loc.partenaires,
-        (loc.how as Record<string, string>).step3_body,
-        (loc.how as Record<string, string>).step3_cta,
-      ]);
+      const text = JSON.stringify(loc.partenaires);
       expect(text).not.toMatch(
         /liste d'attente|waiting list|waitlist|Bientôt disponible|Coming soon|候补|即将推出|Conditions préférentielles/i
       );

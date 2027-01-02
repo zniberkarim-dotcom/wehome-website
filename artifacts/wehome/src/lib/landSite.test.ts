@@ -86,19 +86,22 @@ describe("the land page is wired everywhere a public page must be", () => {
   });
   it("is in the menu (when a plot is online) and the routes", () => {
     expect(read("../lib/navLinks.ts")).toMatch(/href: "\/terrains"/);
-    expect(read("../components/layout/Navbar.tsx")).toMatch(/buildNavLinks\(t, hasLand\)/);
+    expect(read("../components/layout/SiteMenu.tsx")).toMatch(/buildMenuLinks\(t, \{ hasLand/);
     expect(read("../App.tsx")).toMatch(/path="\/terrains"/);
   });
 });
 
-import { buildNavLinks } from "./navLinks";
+import { buildMenuLinks } from "./navLinks";
 
 describe("the menu and the empty land page", () => {
-  const nav = (hasLand: boolean) => buildNavLinks((k) => k, hasLand).map((l) => l.href);
+  const nav = (hasLand: boolean) => {
+    const m = buildMenuLinks((k) => k, { hasLand });
+    return [...m.main, ...m.small].map((l) => l.href);
+  };
   it("shows the Terrains link only when at least one plot is online", () => {
     expect(nav(true)).toContain("/terrains");
     expect(nav(false)).not.toContain("/terrains");
-    expect(nav(false)).toEqual(["/acheter", "/louer", "/publier", "/estimer", "/financement", "/agents"]);
+    expect(nav(false)).toEqual(["/acheter", "/louer", "/publier", "/estimer", "/favoris", "/financement", "/bureaux", "/agents", "/espace-agent"]);
   });
   it("keeps the page itself reachable (route and crawler rewrites stay)", () => {
     const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");

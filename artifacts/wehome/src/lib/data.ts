@@ -70,6 +70,11 @@ export interface FilterParams {
   city?: string; // free text: searches city + neighborhood (legacy links, text the reference does not know)
   /** A place of the reference, as in its clean URL: "casablanca" or "casablanca/maarif". */
   place?: string;
+  /** Several places (plain-words search): the listing must be in one of them. Never set together with `place`. */
+  places?: string[];
+  /** "un": the results open one home at a time (`n` is the 1-based rank of the one shown). Absent: the list. */
+  vue?: "un";
+  n?: number;
   search?: string; // free text
   prix_min?: number;
   prix_max?: number;
@@ -110,6 +115,20 @@ function parseStrList(s: string | null | undefined): string[] | undefined {
   return arr.length ? arr : undefined;
 }
 
+const PLACE_KEY = /^[a-z0-9-]+(\/[a-z0-9-]+)?$/;
+
+/** `lieu=casablanca/maarif` is one place; `lieu=casablanca/maarif,rabat` is several (each one a clean key, at most 5). */
+function parsePlaces(raw: string | null): { place?: string; places?: string[] } {
+  if (!raw) return {};
+  const keys = raw
+    .split(",")
+    .map((k) => k.trim().toLowerCase())
+    .filter((k) => PLACE_KEY.test(k))
+    .slice(0, 5);
+  if (keys.length === 0) return { place: raw };
+  return keys.length === 1 ? { place: keys[0] } : { places: keys };
+}
+
 /** Parse URLSearchParams string → FilterParams.
  *  Accepts both the new multi-select format (`types=Villa,Studio`) AND legacy
  *  single-value params (`type=Villa`, `chambres_min=2`) for backwards compat. */
@@ -136,7 +155,9 @@ export function parseFilterParams(search: string): FilterParams {
     transaction: transaction === "Vente" || transaction === "Location" ? transaction : undefined,
     types,
     city: p.get("ville") || undefined,
-    place: p.get("lieu") || undefined,
+    ...parsePlaces(p.get("lieu")),
+    vue: p.get("vue") === "un" ? "un" : undefined,
+    n: p.get("n") ? Math.max(1, Math.floor(Number(p.get("n"))) || 1) : undefined,
     search: p.get("q") || undefined,
     prix_min: p.get("prix_min") ? Number(p.get("prix_min")) : undefined,
     prix_max: p.get("prix_max") ? Number(p.get("prix_max")) : undefined,
@@ -163,11 +184,13 @@ export function buildSearchUrl(params: FilterParams): string {
   if (params.transaction) p.set("transaction", params.transaction);
   if (params.types?.length) p.set("types", params.types.join(","));
   if (params.city) p.set("ville", params.city);
-  const clean =
-    params.place && /^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(params.place) ? params.place : null;
+  const clean = params.place && PLACE_KEY.test(params.place) ? params.place : null;
+  const several = (params.places ?? []).filter((k) => PLACE_KEY.test(k)).slice(0, 5);
   // A place plus a transaction is a clean, shareable URL: /acheter/casablanca/maarif
   const base = clean && params.transaction ? placeUrl(clean, params.transaction) : null;
   if (clean && !base) p.set("lieu", clean);
+  if (!clean && several.length > 1) p.set("lieu", several.join(","));
+  else if (!clean && several.length === 1) p.set("lieu", several[0]);
   if (base) p.delete("transaction");
   if (params.search) p.set("q", params.search);
   if (params.prix_min) p.set("prix_min", String(params.prix_min));
@@ -183,6 +206,8 @@ export function buildSearchUrl(params: FilterParams): string {
   if (params.agent_id) p.set("agent", params.agent_id);
   if (params.sort && params.sort !== "recent") p.set("tri", params.sort);
   if (params.page && params.page > 1) p.set("page", String(params.page));
+  if (params.vue === "un") p.set("vue", "un");
+  if (params.vue === "un" && params.n && params.n > 1) p.set("n", String(params.n));
   const qs = p.toString();
   if (base) return qs ? `${base}?${qs}` : base;
   return qs ? `/biens?${qs}` : "/biens";
@@ -434,7 +459,8 @@ export function propertyInPlace(p: Pick<Property, "city" | "neighborhood">, plac
  * Client-side: price, surface, bedrooms, furnished (price is TEXT in DB).
  */
 export async function fetchProperties(
-  params?: FilterParams
+  params?: FilterParams,
+  opts: { all?: boolean } = {}
 ): Promise<{ data: Property[]; total: number }> {
   // ── TRANCHE 1 (ADR-015 Phase 2) ────────────────────────────────────────
   // The server-side gates — published, validated photos, active lifecycle —
@@ -444,10 +470,13 @@ export async function fetchProperties(
   // A reference place is matched below, client-side, against all its spellings ("Maarif" = "Maârif");
   // the API's own city filter is an accent-sensitive substring and would drop those listings.
   const place = params?.place ? await fetchPlaceByKey(params.place, params.transaction) : null;
+  const manyPlaces = params?.places?.length
+    ? (await Promise.all(params.places.map((k) => fetchPlaceByKey(k, params.transaction)))).filter((x): x is Place => x !== null)
+    : null;
   const dtos = await apiFetchProperties({
     transaction: params?.transaction,
     types: params?.types,
-    city: place || params?.place ? undefined : params?.city?.trim() || undefined,
+    city: place || params?.place || params?.places?.length ? undefined : params?.city?.trim() || undefined,
     agentId: params?.agent_id,
   });
 
@@ -456,6 +485,11 @@ export async function fetchProperties(
   // A place of the reference (city, or quartier of a city). An unknown key matches nothing.
   if (params?.place) {
     results = place ? results.filter((p) => propertyInPlace(p, place)) : [];
+  }
+
+  // Several places (plain-words search): in any of them. A key the reference does not know matches nothing; if none is known, nothing matches.
+  if (params?.places?.length) {
+    results = results.filter((p) => (manyPlaces ?? []).some((pl) => propertyInPlace(p, pl)));
   }
 
   // Client-side: free text search
@@ -536,6 +570,9 @@ export async function fetchProperties(
 
   const total = results.length;
 
+  // One home at a time shows them all, in the order of the list: no page.
+  if (opts.all) return { data: results, total };
+
   // Pagination
   const page = Math.max(1, params?.page ?? 1);
   const paged = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -553,19 +590,14 @@ export async function fetchProperty(id: string): Promise<Property | null> {
   return dto ? mapApiProperty(dto, 0) : null;
 }
 
-/** Fetch latest 3 published properties for the homepage.
- *
- *  Order:
- *    1. CRM-flagged `is_pepite = true` first (editorial choice)
- *    2. Then newest published
- *
- *  Filters: only active inventory (Disponible / Réservé / Sous compromis).
- *  Sold/Loué/Archivé never surface on the home page.
- */
+/** The homes the home page picks its three from: online, with a photo and a price, pépite first, then newest (the order is decided by the API).
+ *  Only active inventory (Disponible / Réservé / Sous compromis): sold, rented and archived homes never surface. The page takes the first three
+ *  that are not the home of its opening photo. */
 export async function fetchFeaturedProperties(): Promise<Property[]> {
-  // TRANCHE 1 — same ordering, decided by the API: pépite first, then newest.
-  const dtos = await apiFetchProperties({ pepiteFirst: true, limit: 3 });
-  return dtos.map((p, i) => mapApiProperty(p, i));
+  const dtos = await apiFetchProperties({ pepiteFirst: true, limit: 12 });
+  return dtos
+    .map((p, i) => mapApiProperty(p, i))
+    .filter((p) => (p.photos?.length ?? 0) > 0 && p.price > 0 && !isLandType(p.type));
 }
 
 /** Save a lead from the contact form */

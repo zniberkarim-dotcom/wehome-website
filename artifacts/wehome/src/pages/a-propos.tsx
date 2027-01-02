@@ -16,10 +16,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { unsplashSrcSet, unsplashUrl } from "@/lib/images";
+import { HeroBackdrop } from "@/components/layout/HeroBackdrop";
 
-const ABOUT_HERO = "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80";
-const ABOUT_CTA = "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80";
 
 // ─── Scroll-triggered fade-in ────────────────────────────────────────────────
 function FadeIn({
@@ -112,16 +110,9 @@ export default function AProposPage() {
         {/* Parallax background */}
         <motion.div
           style={{ y: heroParallax }}
-          className="absolute inset-0 scale-110 will-change-transform"
+          className="absolute inset-0 scale-110 bg-foreground will-change-transform"
         >
-          <img
-            src={unsplashUrl(ABOUT_HERO, 960, 65)}
-            srcSet={unsplashSrcSet(ABOUT_HERO, [640, 960, 1440, 1920], 65)}
-            sizes="100vw"
-            alt="Villa de luxe Casablanca"
-            className="w-full h-full object-cover object-center"
-            loading="eager"
-          />
+          <HeroBackdrop priority />
           <div
             className="absolute inset-0"
             style={{
@@ -512,16 +503,9 @@ export default function AProposPage() {
         {/* Parallax background */}
         <motion.div
           style={{ y: ctaParallax }}
-          className="absolute inset-0 scale-110 will-change-transform"
+          className="absolute inset-0 scale-110 bg-foreground will-change-transform"
         >
-          <img
-            src={unsplashUrl(ABOUT_CTA, 960, 65)}
-            srcSet={unsplashSrcSet(ABOUT_CTA, [640, 960, 1440, 1920], 65)}
-            sizes="100vw"
-            loading="lazy"
-            alt="Luxueuse propriété au crépuscule"
-            className="w-full h-full object-cover object-center"
-          />
+          <HeroBackdrop />
           <div
             className="absolute inset-0"
             style={{

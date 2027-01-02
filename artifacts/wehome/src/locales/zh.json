@@ -18,56 +18,12 @@
     "open_menu": "打开菜单",
     "language": "语言",
     "agent_role": "WeHome 经纪人",
-    "favorites_count": "收藏（{{count}}）"
-  },
-  "hero": {
-    "badge": "摩洛哥房地产平台",
-    "title_line1": "摩洛哥房地产,",
-    "title_line2": "终于透明。",
-    "subtitle": "WeHome 展示由其经纪人跟进的房源 — 提供市场数据、本地专业知识以及您应得的真正支持。",
-    "tab_buy": "购买",
-    "tab_rent": "租赁",
-    "tab_sell": "出售",
-    "city_placeholder": "城市、街区或地址",
-    "type_placeholder": "房产类型",
-    "search": "搜索",
-    "advanced_filters": "高级筛选",
-    "reset": "重置",
-    "surface_min": "最小面积 (平方米)",
-    "surface_min_placeholder": "例如: 100",
-    "bedrooms_min": "最少卧室",
-    "bedrooms_any": "全部",
-    "furnished": "带家具",
-    "furnished_only": "仅限带家具",
-    "features": "配套设施",
-    "vendre_title": "免费发布您的房产",
-    "popular_cities": "热门城市",
-    "custom_budget": "自定义预算（MAD）",
-    "per_month": "· 每月",
-    "budget_min_placeholder": "最低 — 例如 5000",
-    "budget_max_placeholder": "最高 — 例如 15000",
-    "custom_budget_active": "已启用自定义预算 · 预算区间将被忽略",
-    "surface_max": "最大面积（m²）",
-    "surface_max_placeholder": "例如 200",
-    "bathrooms_min": "最少卫生间数",
-    "bathrooms_any": "不限",
-    "salons_min": "最少客厅数",
-    "salons_any": "不限",
-    "vendre_badge": "免费 · 全程线上",
-    "vendre_sub": "描述您的房产，添加照片，就这么简单。我们的团队会在发布前审核您的房源，并尽快与您联系。",
-    "vendre_pill_expert": "专家审核",
-    "vendre_pill_24h": "我们会尽快联系您",
-    "vendre_pill_free": "100% 免费",
-    "vendre_cta": "发布我的房源",
-    "alt": "带泳池的豪华别墅"
-  },
-  "price_ranges": {
-    "any": "任何价格",
-    "under_500k": "低于 500 000 MAD",
-    "500k_1m": "500 000 - 1M MAD",
-    "1m_3m": "1M - 3M MAD",
-    "3m_5m": "3M - 5M MAD",
-    "over_5m": "超过 5M MAD"
+    "favorites_count": "收藏（{{count}}）",
+    "menu": "菜单",
+    "close": "关闭",
+    "finance_short": "融资",
+    "offices": "办公室",
+    "the_agents": "经纪人"
   },
   "features": {
     "parking": "停车位",
@@ -805,13 +761,10 @@
     "copyright": "© {{year}} WeHome — 摩洛哥房地产平台。版权所有。",
     "instagram_label": "WeHome 的 Instagram",
     "services_pro": "面向个人的专业服务",
-    "weoffice": "WeOffice — 办公室与企业"
-  },
-  "stats": {
-    "estimate_value": "免费估价",
-    "estimate_label": "由经纪人提供",
-    "clients_value": "专属经纪人",
-    "clients_label": "负责每套房源"
+    "weoffice": "WeOffice — 办公室与企业",
+    "agencies": "中介机构",
+    "write_us": "联系我们",
+    "cities_label": "城市"
   },
   "pwa": {
     "install": "安装应用",
@@ -869,56 +822,6 @@
     "slots_legend": "您的时间段（最多 {{max}} 个）*",
     "envoyer": "发送"
   },
-  "why": {
-    "card2_title": "每套房源都有专属经纪人",
-    "card2_body": "每套房源都由一位 WeHome 经纪人负责介绍，解答您的问题并安排看房。",
-    "card4_body": "我们向认同我们标准的合作中介开放平台。欢迎从一开始就加入。",
-    "card1_title": "市场价格与经纪人意见",
-    "card3_title": "全程陪伴",
-    "card4_title": "网络正在建设中",
-    "card1_body": "基于您所在街区的市场价格和经纪人的意见。",
-    "card3_body": "从估价到交钥匙 — 无论您身在摩洛哥何处，专属经纪人都会在每个环节陪伴您。",
-    "card4_cta": "加入网络",
-    "overline": "我们的不同",
-    "title_part1": "为什么 WeHome",
-    "title_part2": "与众不同",
-    "sub_part1": "WeHome 不只是一个房源平台。",
-    "sub_part2": "它是摩洛哥房地产市场的信任基础设施。"
-  },
-  "how": {
-    "step1_body": "浏览我们的房源，查看照片、价格和街区。WeHome 经纪人会回复您并安排看房。",
-    "step2_body": "根据您所在街区的市场价格和经纪人的意见免费估价。您的房产将展示在 wehome.ma 上。全程陪伴直至签约。",
-    "step3_body": "WeHome 正在摩洛哥建设一个共享的房地产网络：中介之间的房源共享尚未开放。中介现在即可申请注册。",
-    "step1_audience": "买家",
-    "step2_audience": "卖家",
-    "step3_audience": "专业人士",
-    "step1_title": "放心找房",
-    "step2_title": "以合理价格出售",
-    "step3_title": "您是中介机构吗？",
-    "step2_cta": "估算我的房产 →",
-    "step3_cta": "为我的中介公司注册 →",
-    "overline": "WeHome 如何运作",
-    "title_part1": "一个平台，",
-    "title_part2": "三种受益方式。"
-  },
-  "services": {
-    "item2_title": "专属经纪人",
-    "item2_desc": "每套房源都有一位 WeHome 经纪人跟进：解答问题、安排看房，并陪伴买家做出决定。",
-    "item3_title": "在 wehome.ma 上展示",
-    "item3_desc": "您的房产将在 wehome.ma 上展示照片、价格和街区，并推荐给已告知我们需求的买家。",
-    "item1_title": "市场洞察",
-    "item1_desc": "我们把摩洛哥房源的挂牌价转化为实用的参考 — 每平方米价格中位数、各街区趋势。这是您应得的信息。",
-    "overline": "平台",
-    "title_part1": "WeHome 带来的价值，",
-    "title_part2": "别处没有。",
-    "subtitle": "一边是丢下买家不管的平台，一边是缺少数据的中介 — WeHome 建立市场期待已久的标准。"
-  },
-  "cta_band": {
-    "subtitle": "无论您是寻找下一个家，还是想按市场价格出售房产，WeHome 经纪人都会为您提供支持。",
-    "title": "准备好行动了吗？",
-    "cta_sell": "出售我的房产",
-    "cta_buy": "寻找房产"
-  },
   "a11y": {
     "prev_photo": "上一张照片",
     "next_photo": "下一张照片",
@@ -957,38 +860,6 @@
     "caption_exterior": "灰暗天空、黯淡花园 → 蓝天、繁茂植被、清澈泳池。",
     "alt_after": "之后 — WeHome 效果",
     "alt_before": "之前 — 原始照片"
-  },
-  "ecosystem": {
-    "badge": "我们的生态",
-    "title_part1": "三大板块，",
-    "title_part2": "一个生态。",
-    "subtitle": "住宅、商业与空间设计。每个板块都有自己的专长、工具和团队 — 让每个项目都得到应有的对待。",
-    "wehome_badge": "住宅",
-    "wehome_title": "WeHome",
-    "wehome_tagline": "买房、租房、卖房 — 面向个人和家庭。",
-    "wehome_b1": "精选优质房产",
-    "wehome_b2": "个性化陪伴服务",
-    "wehome_b3": "免费在线估价",
-    "wehome_cta": "查看房产",
-    "weoffice_badge": "企业",
-    "weoffice_title": "WeOffice",
-    "weoffice_tagline": "为有雄心的企业提供办公室、整层空间和商业场所。",
-    "weoffice_b1": "卡萨布兰卡 / 拉巴特 / 丹吉尔的顶级地址",
-    "weoffice_b2": "独家非公开房源",
-    "weoffice_b3": "专业需求沟通，我们会尽快与您联系",
-    "weoffice_cta_internal": "向 WeOffice 提交需求",
-    "wedesign_badge": "空间设计",
-    "wedesign_title": "WeDesign",
-    "wedesign_tagline": "空间规划、室内设计与空间增值。",
-    "wedesign_b1": "量身定制设计",
-    "wedesign_b2": "实景 + 虚拟家居布置",
-    "wedesign_b3": "出售 / 出租前的空间增值"
-  },
-  "featured": {
-    "title": "精选房源",
-    "subtitle": "探索我们精选的优质房产，由独特的数据驱动方式推广。",
-    "empty": "暂无可用房源。",
-    "see_all": "查看全部房源"
   },
   "land": {
     "use": {
@@ -1115,15 +986,6 @@
     "Ferme": "农场",
     "Rez de jardin": "带花园底层",
     "Bâtiment industriel": "工业厂房"
-  },
-  "pepite": {
-    "section_title": "本月精选",
-    "photo_badge": "本月精选",
-    "exclusive": "独家房源",
-    "price_on_request": "价格面议",
-    "finished_ribbon": "本月之选",
-    "finished_cta": "查看本月精选",
-    "alt": "本月精选房产"
   },
   "svcpro": {
     "reserver_maintenant": "立即预订",
@@ -1384,7 +1246,7 @@
     "subject_6": "为我的中介公司注册",
     "subject_7": "其他"
   },
-  "meta": {
+  "meta": {
     "terrains": {
       "title": "摩洛哥待售土地：有产权证、征用中、Melkia | WeHome",
       "description": "摩洛哥待售土地：用途、法律状态、面积、总价和每平方米价格。每条房源均由 WeHome 团队核实。"
@@ -1461,5 +1323,63 @@
     "beds_short": "室",
     "view_listing": "查看房源 →",
     "count_one": "地图上有 {{count}} 套房源"
+  },
+  "home": {
+    "h1": "摩洛哥房地产：购买、租赁、出售",
+    "placeholder": "您想住在哪里？",
+    "submit": "查看结果",
+    "hint_lead": "像说话一样写下来：",
+    "hint_example": "villa in Bouskoura, 4 bedrooms, under 17 million",
+    "on_photo": "照片中：",
+    "for_sale": "出售",
+    "for_rent": "出租",
+    "understood": "已理解",
+    "remove": "移除：{{item}}",
+    "not_understood": "未理解的词：{{words}}",
+    "nothing_understood": "暂未理解：请说明地点、房产类型或预算。",
+    "chip": {
+      "sale": "出售",
+      "rent": "出租",
+      "sale_inferred": "出售（根据预算）",
+      "rent_inferred": "出租（根据预算）",
+      "bedrooms_one": "{{count}} 间卧室",
+      "bedrooms_other": "{{count}} 间卧室",
+      "bedrooms_range": "{{min}} 至 {{max}} 间卧室",
+      "bedrooms_open": "{{min}} 间及以上卧室",
+      "bedrooms_upto": "最多 {{max}} 间卧室",
+      "surface_min": "{{n}} m² 及以上",
+      "surface_max": "最多 {{n}} m²",
+      "budget_max": "最高 {{amount}} MAD",
+      "budget_min": "{{amount}} MAD 起",
+      "budget_range": "{{min}} 至 {{max}} MAD",
+      "furnished": "带家具",
+      "feature_piscine": "泳池",
+      "feature_jardin": "花园",
+      "feature_terrasse": "露台",
+      "feature_sea_view": "海景"
+    },
+    "three_title": "三处值得细看的地方，不必着急。",
+    "price_on_request": "价格面议"
+  },
+  "one": {
+    "visit": "预约参观",
+    "previous": "上一个",
+    "next": "下一个",
+    "count": "第 {{n}} 个，共 {{total}} 个",
+    "see_list": "查看列表",
+    "nothing": "今天没有符合的房源。",
+    "nothing_help": "告诉我们您的需求：一有符合的房源，顾问会联系您。",
+    "loading": "加载中…",
+    "error": "房源加载失败，请稍后再试。",
+    "photo_of": "第 {{n}} 张，共 {{total}} 张",
+    "bedrooms_one": "{{count}} 间卧室",
+    "bedrooms_other": "{{count}} 间卧室",
+    "bathrooms_one": "{{count}} 间浴室",
+    "bathrooms_other": "{{count}} 间浴室",
+    "furnished": "带家具",
+    "floor": "{{floor}} 层",
+    "reference": "编号 {{ref}}",
+    "price_question": "这个价格合理吗？",
+    "price_fact": "该房源：{{own}} MAD/m²。{{quartier}} 区域中位数：{{median}} MAD/m²，基于 {{count}} 条房源，截至 {{date}}。"
   }
 }
