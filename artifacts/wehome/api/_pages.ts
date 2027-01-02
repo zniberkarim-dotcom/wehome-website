@@ -18,6 +18,11 @@ const ALL_PAGES: Record<string, PageDef> = {
     description: "Tous les biens publiés sur WeHome : appartements, villas, bureaux et terrains à vendre ou à louer, avec photos, prix et contact d'un agent.",
     h1: "Biens immobiliers à vendre et à louer au Maroc",
   },
+  "/terrains": {
+    title: "Terrains à vendre au Maroc : titrés, en réquisition, melkia | WeHome",
+    description: "Terrains à vendre au Maroc : usage, statut juridique, surface, prix total et prix au m². Chaque annonce est vérifiée par l'équipe WeHome.",
+    h1: "Terrains à vendre au Maroc",
+  },
   "/acheter": {
     title: "Acheter un bien immobilier au Maroc | WeHome",
     description: "Appartements, villas et terrains à vendre au Maroc. Chaque annonce est vérifiée par l'équipe WeHome ; un agent vous répond.",

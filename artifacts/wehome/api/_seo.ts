@@ -24,6 +24,7 @@ export interface Listing {
   priceKind?: "sale" | "rental";
   surface: number | null;
   surfaceConstruite?: number | null;
+  surfaceTerrain?: number | null;
   chambres: number | null;
   sallesDeBains: number | null;
   title: string | null;
@@ -138,11 +139,21 @@ export function listingHead(p: Listing, shareImage?: string): ListingHead {
   const where = [clean(p.neighborhood), clean(p.city)].filter(Boolean).join(", ");
   const rent = p.transaction === "Location";
   const price = priceLabel(p);
-  const surface = (p.surfaceConstruite ?? 0) > 0 ? p.surfaceConstruite! : (p.surface ?? 0);
+  // A plot is described by its land surface and never by rooms (ADR-049).
+  const plot = /^\s*terrain\b/i.test(clean(p.type));
+  const surface = plot
+    ? (p.surfaceTerrain ?? 0) > 0
+      ? p.surfaceTerrain!
+      : (p.surface ?? 0) > 0
+        ? p.surface!
+        : (p.surfaceConstruite ?? 0)
+    : (p.surfaceConstruite ?? 0) > 0
+      ? p.surfaceConstruite!
+      : (p.surface ?? 0);
   const facts = [
     price,
     surface > 0 ? `${surface} m²` : "",
-    p.chambres && p.chambres > 0 ? `${p.chambres} chambre${p.chambres > 1 ? "s" : ""}` : "",
+    !plot && p.chambres && p.chambres > 0 ? `${p.chambres} chambre${p.chambres > 1 ? "s" : ""}` : "",
   ].filter(Boolean);
   const lead = `${name}${where && !name.includes(clean(p.neighborhood)) ? ` — ${where}` : ""}`;
   const title = `${lead}${price ? ` — ${price}` : ""} | WeHome`;
@@ -171,8 +182,8 @@ export function listingHead(p: Listing, shareImage?: string): ListingHead {
       "@type": "Accommodation",
       name: clean(p.type) || "Bien",
       ...(surface > 0 ? { floorSize: { "@type": "QuantitativeValue", value: surface, unitCode: "MTK" } } : {}),
-      ...(p.chambres && p.chambres > 0 ? { numberOfBedrooms: p.chambres } : {}),
-      ...(p.sallesDeBains && p.sallesDeBains > 0 ? { numberOfBathroomsTotal: p.sallesDeBains } : {}),
+      ...(!plot && p.chambres && p.chambres > 0 ? { numberOfBedrooms: p.chambres } : {}),
+      ...(!plot && p.sallesDeBains && p.sallesDeBains > 0 ? { numberOfBathroomsTotal: p.sallesDeBains } : {}),
       address: {
         "@type": "PostalAddress",
         ...(clean(p.neighborhood) ? { streetAddress: clean(p.neighborhood) } : {}),
@@ -264,6 +275,7 @@ const ALL_STATIC_PAGES = [
   "/biens",
   "/acheter",
   "/louer",
+  "/terrains",
   "/estimer",
   "/publier",
   "/financement",
@@ -297,9 +309,17 @@ export function slugifyCity(city: string): string {
 
 const day = (iso?: string | null) => (iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? iso.slice(0, 10) : undefined);
 
+/** Terrain, Terrain industriel… (same test as src/lib/land.ts: this folder cannot import from src/). */
+export const isPlotListing = (p: Pick<Listing, "type">) => /^\s*terrain\b/i.test(clean(p.type));
+
+/** The pages that only exist while there is something to show: /terrains is in the sitemap only when at least one plot is online (the page itself stays reachable). */
+export const LAND_PAGES = ["/terrains"];
+
 export function buildSitemap(listings: Listing[], today = new Date().toISOString().slice(0, 10), pages: string[] = STATIC_PAGES): string {
   const urls: { loc: string; lastmod?: string; priority: string }[] = [];
+  const anyPlot = listings.some(isPlotListing);
   for (const path of pages) {
+    if (LAND_PAGES.includes(path) && !anyPlot) continue;
     urls.push({ loc: `${SITE_URL}${path}`, lastmod: today, priority: path === "/" ? "1.0" : "0.6" });
   }
   // City pages only for cities that have something to show: an empty page is a dead end for Google too.

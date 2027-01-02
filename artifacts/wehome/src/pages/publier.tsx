@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
 import { useFieldControl } from "@/components/forms/fieldId";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Home as HomeIcon,
@@ -30,6 +30,21 @@ import { PlaceSearch } from "@/components/geo/PlaceSearch";
 import { EMPTY_PLACE, flagFreePlaces, type PlaceValue } from "@/lib/geo";
 import { SERVICES_PRO_ENABLED } from "@/lib/features";
 import { PROPERTY_TYPES, submitParticulierProperty, type ParticulierSubmission } from "@/lib/data";
+import {
+  EMPTY_LAND_INPUT,
+  LAND_LEGAL_KEYS,
+  LAND_MISSING_CODES,
+  LAND_USE_KEYS,
+  buildLandSubmission,
+  isLandType,
+  landFactsOf,
+  landWarnings,
+  pricePerM2,
+  priceToTotal,
+  surfaceToM2,
+  type LandFormInput,
+  type TriState,
+} from "@/lib/land";
 import {
   MAX_PHOTOS,
   PHOTO_TYPES,
@@ -62,7 +77,9 @@ const whatsappVendre = `https://wa.me/212653535156?text=${encodeURIComponent(
 export default function PublierPage() {
   const { t } = useTranslation();
   // ── Form state ─────────────────────────────────────────────────────────────
-  const [type, setType] = useState<string>("Appartement");
+  // /publier?type=Terrain opens the form on a plot (the "Publier mon terrain" button of an empty /terrains).
+  const askedType = new URLSearchParams(useSearch()).get("type") ?? "";
+  const [type, setType] = useState<string>(isLandType(askedType) && PROPERTY_TYPES.includes(askedType) ? askedType : "Appartement");
   const [transaction, setTransaction] = useState<"Vente" | "Location">("Vente");
   // City and quartier come from the places reference; text it does not know is kept and flagged for review.
   const [villeV, setVilleV] = useState<PlaceValue>(EMPTY_PLACE);
@@ -77,6 +94,9 @@ export default function PublierPage() {
   const [meuble, setMeuble] = useState(false);
   const [description, setDescription] = useState("");
   const [features, setFeatures] = useState<string[]>([]);
+  // A plot (Terrain, Terrain industriel) has its own fields: no rooms, bathrooms or furnishing (ADR-049).
+  const [land, setLand] = useState<LandFormInput>(EMPTY_LAND_INPUT);
+  const isLand = isLandType(type);
 
   // One slot (1 to 15) per photo; the preview is a local address.
   const [photos, setPhotos] = useState<{ slot: number; url: string; uploading?: boolean }[]>([]);
@@ -154,8 +174,17 @@ export default function PublierPage() {
 
   const isValid = (): string | null => {
     if (!ville.trim()) return t("publier.err_city");
-    if (!prix || Number(prix) <= 0) return t("publier.err_price");
-    if (!surface || Number(surface) <= 0) return t("publier.err_surface");
+    if (isLand) {
+      const r = buildLandSubmission(land);
+      if (!r.ok) {
+        if (r.problem === "surface") return land.mode === "per_m2" && land.surface.trim() === "" ? t("land.form.err_per_m2") : t("land.form.err_surface");
+        if (r.problem === "price") return t("publier.err_price");
+        return r.problem === "use" ? t("land.form.err_use") : t("land.form.err_legal");
+      }
+    } else {
+      if (!prix || Number(prix) <= 0) return t("publier.err_price");
+      if (!surface || Number(surface) <= 0) return t("publier.err_surface");
+    }
     if (!description.trim() || description.trim().length < 30) return t("publier.err_description");
     if (!vendeurPrenom.trim() || !vendeurNom.trim()) return t("publier.err_name");
     if (!/^\S+@\S+\.\S+$/.test(vendeurEmail)) return t("publier.err_email");
@@ -175,19 +204,25 @@ export default function PublierPage() {
     }
 
     setSubmitting(true);
+    const plot = isLand ? buildLandSubmission(land) : null;
     const payload: ParticulierSubmission = {
       type,
-      transaction,
+      transaction: isLand ? "Vente" : transaction,
       ville: ville.trim(),
       quartier: quartier.trim() || undefined,
-      prix: Number(prix),
-      surface: Number(surface),
-      chambres: chambres > 0 ? chambres : undefined,
-      salles_de_bains: sdb > 0 ? sdb : undefined,
-      salons: salons > 0 ? salons : undefined,
-      meuble: meuble || undefined,
+      // A plot: the surface is in m² and the price is the TOTAL, whatever unit and mode were typed.
+      prix: plot?.ok ? plot.fields.prix : Number(prix),
+      surface: plot?.ok ? plot.fields.surface : Number(surface),
+      ...(plot?.ok
+        ? landFactsOf(plot.fields)
+        : {
+            chambres: chambres > 0 ? chambres : undefined,
+            salles_de_bains: sdb > 0 ? sdb : undefined,
+            salons: salons > 0 ? salons : undefined,
+            meuble: meuble || undefined,
+          }),
       description: description.trim(),
-      features: features.length ? features : undefined,
+      features: !isLand && features.length ? features : undefined,
       photo_session: photoSession.current,
       photo_slots: photos.filter((p) => !!p.url).map((p) => p.slot),
       vendeur_nom: vendeurNom.trim(),
@@ -276,13 +311,16 @@ export default function PublierPage() {
                       {[
                         { label: t("publier.sell"), value: "Vente" as const },
                         { label: t("publier.rent_out"), value: "Location" as const },
-                      ].map((opt) => (
+                      ]
+                        // Land is published for sale only.
+                        .filter((opt) => !isLand || opt.value === "Vente")
+                        .map((opt) => (
                         <button
                           type="button"
                           key={opt.value}
                           onClick={() => setTransaction(opt.value)}
                           className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                            transaction === opt.value
+                            (isLand ? "Vente" : transaction) === opt.value
                               ? "bg-primary text-white"
                               : "bg-muted text-muted-foreground hover:bg-muted/80"
                           }`}
@@ -296,7 +334,10 @@ export default function PublierPage() {
                   <Field label={t("publier.type")} icon={<HomeIcon size={16} />}>
                     <select
                       value={type}
-                      onChange={(e) => setType(e.target.value)}
+                      onChange={(e) => {
+                        setType(e.target.value);
+                        if (isLandType(e.target.value)) setTransaction("Vente");
+                      }}
                       className="w-full px-3 py-3 rounded-xl bg-muted/50 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-medium transition-all"
                     >
                       {PROPERTY_TYPES.map((type) => (
@@ -336,6 +377,9 @@ export default function PublierPage() {
                     </Field>
                   </div>
 
+                  {isLand && <LandPublishFields value={land} onChange={setLand} city={ville} />}
+
+                  {!isLand && (
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Field
                       label={
@@ -368,7 +412,9 @@ export default function PublierPage() {
                       />
                     </Field>
                   </div>
+                  )}
 
+                  {!isLand && (
                   <div className="grid grid-cols-3 gap-4">
                     <Field label={t("publier.bedrooms")} icon={<Bed size={16} />}>
                       <NumberStepper value={chambres} onChange={setChambres} />
@@ -380,8 +426,9 @@ export default function PublierPage() {
                       <NumberStepper value={sdb} onChange={setSdb} />
                     </Field>
                   </div>
+                  )}
 
-                  {transaction === "Location" && (
+                  {!isLand && transaction === "Location" && (
                     <div className="flex items-center gap-3">
                       <input
                         id="meuble"
@@ -396,6 +443,7 @@ export default function PublierPage() {
                     </div>
                   )}
 
+                  {!isLand && (
                   <Field label={t("publier.features_optional")}>
                     <div className="flex flex-wrap gap-2">
                       {FEATURES_LIST.map((f) => {
@@ -417,6 +465,7 @@ export default function PublierPage() {
                       })}
                     </div>
                   </Field>
+                  )}
 
                   <Field label={t("publier.description")} required>
                     <textarea
@@ -649,6 +698,111 @@ function Pill({ icon, label }: { icon: React.ReactNode; label: string }) {
       {icon}
       {label}
     </span>
+  );
+}
+
+/** The fields of a plot on the public form. Surface in m² or hectares, price as a total or per m² (both shown); the total and the m² are what is sent. */
+function LandPublishFields({ value, onChange, city }: { value: LandFormInput; onChange: (v: LandFormInput) => void; city: string }) {
+  const { t } = useTranslation();
+  const set = <K extends keyof LandFormInput>(k: K, v: LandFormInput[K]) => onChange({ ...value, [k]: v });
+  const m2 = surfaceToM2(value.surface, value.unit);
+  const total = priceToTotal(value.price, value.mode, m2);
+  const per = pricePerM2(total, m2);
+  const warnings = landWarnings({ surfaceM2: m2, totalMad: total, city, use: value.use });
+  const nf = (n: number) => n.toLocaleString("fr-FR");
+  const seg = (active: boolean) =>
+    `flex-1 py-2.5 rounded-xl text-sm font-semibold transition-colors ${active ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:bg-muted/80"}`;
+  const select = "w-full px-3 py-3 rounded-xl bg-muted/50 border border-border focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-medium transition-all";
+  const yesNo = (k: "water" | "electricity" | "sewer" | "avna", label: string) => (
+    <Field label={label}>
+      <select value={value[k]} onChange={(e) => set(k, e.target.value as TriState)} className={select}>
+        <option value="">{t("land.form.optional")}</option>
+        <option value="yes">{t("land.yes")}</option>
+        <option value="no">{t("land.no")}</option>
+      </select>
+    </Field>
+  );
+  return (
+    <div className="space-y-5" data-testid="land-fields">
+      <div className="grid sm:grid-cols-2 gap-4">
+        <Field label={t("land.form.surface")} required icon={<Square size={16} />}>
+          <Input inputMode="decimal" value={value.surface} onChange={(v) => set("surface", v)} placeholder={value.unit === "ha" ? "2,5" : "500"} />
+        </Field>
+        <Field label={t("land.form.unit_label")}>
+          <div role="group" aria-label={t("land.form.unit_label")} className="flex gap-2">
+            <button type="button" aria-pressed={value.unit === "m2"} onClick={() => set("unit", "m2")} className={seg(value.unit === "m2")}>{t("land.form.unit_m2")}</button>
+            <button type="button" aria-pressed={value.unit === "ha"} onClick={() => set("unit", "ha")} className={seg(value.unit === "ha")}>{t("land.form.unit_ha")}</button>
+          </div>
+        </Field>
+      </div>
+      {m2 !== null && value.unit === "ha" && <p className="text-xs text-muted-foreground -mt-3">{t("land.form.surface_shown", { m2: nf(m2) })}</p>}
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <Field label={t("land.form.price")} required icon={<Banknote size={16} />}>
+          <Input inputMode="decimal" value={value.price} onChange={(v) => set("price", v)} placeholder={value.mode === "per_m2" ? "3 000" : "2 500 000"} />
+        </Field>
+        <Field label={t("land.form.mode_label")}>
+          <div role="group" aria-label={t("land.form.mode_label")} className="flex gap-2">
+            <button type="button" aria-pressed={value.mode === "total"} onClick={() => set("mode", "total")} className={seg(value.mode === "total")}>{t("land.form.mode_total")}</button>
+            <button type="button" aria-pressed={value.mode === "per_m2"} onClick={() => set("mode", "per_m2")} className={seg(value.mode === "per_m2")}>{t("land.form.mode_m2")}</button>
+          </div>
+        </Field>
+      </div>
+      {total !== null && (
+        <p className="text-sm font-semibold text-foreground -mt-3" data-testid="land-price-shown">
+          {t("land.form.total_shown", { total: nf(total) })}{per !== null ? ` · ${t("land.form.per_m2_shown", { value: nf(per) })}` : ""}
+        </p>
+      )}
+      {warnings.map((w) => {
+        const missing = LAND_MISSING_CODES.includes(w);
+        return (
+          <p
+            key={w}
+            role="status"
+            data-severity={missing ? "missing" : "warning"}
+            className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-sm ${missing ? "border-red-300 bg-red-50 text-red-900" : "border-amber-300 bg-amber-50 text-amber-900"}`}
+          >
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            <span>
+              {missing && <strong>{t("land.form.missing_prefix")} </strong>}
+              {w === "surface_small" ? t("land.form.warn_surface_small") : w === "price_missing" ? t("land.form.warn_price_missing") : t("land.form.warn_price_low")}
+            </span>
+          </p>
+        );
+      })}
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <Field label={t("land.form.use")} required>
+          <select value={value.use} onChange={(e) => set("use", e.target.value)} className={select}>
+            <option value="">{t("land.form.choose")}</option>
+            {LAND_USE_KEYS.map((u) => <option key={u} value={u}>{t(`land.use.${u}`)}</option>)}
+          </select>
+        </Field>
+        <Field label={t("land.form.legal")} required>
+          <select value={value.legal} onChange={(e) => set("legal", e.target.value)} className={select}>
+            <option value="">{t("land.form.choose")}</option>
+            {LAND_LEGAL_KEYS.map((l) => <option key={l} value={l}>{t(`land.legal.${l}`)}</option>)}
+          </select>
+        </Field>
+      </div>
+
+      <div className="grid sm:grid-cols-3 gap-4">
+        <Field label={t("land.form.height")}><Input inputMode="numeric" value={value.maxFloors} onChange={(v) => set("maxFloors", v)} placeholder="4" /></Field>
+        <Field label={t("land.form.cos")}><Input inputMode="decimal" value={value.cos} onChange={(v) => set("cos", v)} placeholder="2,5" /></Field>
+        <Field label={t("land.form.ces")}><Input inputMode="decimal" value={value.ces} onChange={(v) => set("ces", v)} placeholder="0,6" /></Field>
+        <Field label={t("land.form.frontage")}><Input inputMode="decimal" value={value.frontage} onChange={(v) => set("frontage", v)} placeholder="20" /></Field>
+        <Field label={t("land.form.facades")}><Input inputMode="numeric" value={value.facades} onChange={(v) => set("facades", v)} placeholder="2" /></Field>
+        <Field label={t("land.form.road")}><Input inputMode="decimal" value={value.road} onChange={(v) => set("road", v)} placeholder="12" /></Field>
+      </div>
+      <p className="text-[11px] text-muted-foreground -mt-3">{t("land.form.height_hint")}</p>
+
+      <div className="grid sm:grid-cols-3 gap-4">
+        {yesNo("water", t("land.form.water"))}
+        {yesNo("electricity", t("land.form.electricity"))}
+        {yesNo("sewer", t("land.form.sewer"))}
+      </div>
+      {value.use === "agricole" && <div className="grid sm:grid-cols-2 gap-4">{yesNo("avna", t("land.form.avna"))}</div>}
+    </div>
   );
 }
 

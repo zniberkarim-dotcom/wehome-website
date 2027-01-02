@@ -1,5 +1,8 @@
 // ── Website Property shape (used by all components) ──────────────────────────
 
+import type { LandFacts } from "./land";
+import { isLandType, type LandSubmissionFields } from "./land";
+
 export interface Property {
   id: string;
   title: string;
@@ -37,6 +40,8 @@ export interface Property {
   status?: PropertyStatus;
   /** Manual Pépite du Mois flag set from the CRM. */
   isPepite?: boolean;
+  /** Land facts (use, legal status, height, COS, CES, frontage, road, networks): plots only. */
+  land?: LandFacts;
 }
 
 /** Lifecycle status — mirrors the CRM PropertyStatus type. */
@@ -340,8 +345,17 @@ export function mapSupabaseProperty(p: SupabaseProperty, index: number): Propert
 // mapSupabaseProperty stays for the agent portal, which still reads Supabase
 // directly (a later phase). The two produce the same `Property`.
 export function mapApiProperty(p: ApiProperty, index: number): Property {
-  const surface =
-    p.surfaceConstruite && p.surfaceConstruite > 0 ? p.surfaceConstruite : (p.surface ?? 0);
+  const plot = isLandType(p.type);
+  // A plot's surface is its land surface; anything else reads the built surface first.
+  const surface = plot
+    ? p.surfaceTerrain && p.surfaceTerrain > 0
+      ? p.surfaceTerrain
+      : (p.surface ?? 0) > 0
+        ? (p.surface ?? 0)
+        : (p.surfaceConstruite ?? 0)
+    : p.surfaceConstruite && p.surfaceConstruite > 0
+      ? p.surfaceConstruite
+      : (p.surface ?? 0);
   const cityStr = p.city ?? "";
   const neighborhoodStr = p.neighborhood ?? "";
   const location = [neighborhoodStr, cityStr].filter(Boolean).join(", ") || cityStr;
@@ -388,6 +402,7 @@ export function mapApiProperty(p: ApiProperty, index: number): Property {
     address: undefined,
     status: (p.status as PropertyStatus | undefined) ?? "Disponible",
     isPepite: p.isPepite,
+    ...(plot && p.land ? { land: p.land } : {}),
   };
 }
 
@@ -769,7 +784,7 @@ export async function submitNetworkApplication(data: NetworkApplication): Promis
  * Uses the existing `agent-photos` bucket under a `particuliers/` prefix.
  * ────────────────────────────────────────────────────────────────────────── */
 
-export interface ParticulierSubmission {
+export interface ParticulierSubmission extends Partial<Omit<LandSubmissionFields, "prix" | "surface">> {
   // Bien
   type: string;
   transaction: "Vente" | "Location";
@@ -820,6 +835,7 @@ export const PROPERTY_TYPES = [
   "Studio",
   "Bureau",
   "Terrain",
+  "Terrain industriel",
   "Commerce",
   "Ferme",
   "Rez de jardin",

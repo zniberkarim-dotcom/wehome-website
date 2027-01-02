@@ -108,8 +108,39 @@ describe("buildSitemap", () => {
     expect(xml.startsWith("<?xml")).toBe(true);
     expect(xml).not.toContain("/dashboard");
   });
+  it("lists the land page only when at least one plot is online", () => {
+    expect(xml).not.toContain("https://www.wehome.ma/terrains");
+    const plot = { ...listing, id: "p1", reference: "WEH-CASA-VENTE-TER-0040", type: "Terrain", transaction: "Vente" };
+    expect(buildSitemap([listing, plot], "2026-12-25")).toContain("<loc>https://www.wehome.ma/terrains</loc>");
+    expect(buildSitemap([listing, { ...plot, type: "Terrain industriel" }], "2026-12-25")).toContain("<loc>https://www.wehome.ma/terrains</loc>");
+    expect(buildSitemap([], "2026-12-25")).not.toContain("/terrains");
+  });
   it("slugifies accents", () => {
     expect(slugifyCity("Tétouan")).toBe("tetouan");
+  });
+});
+
+describe("listingHead for a plot", () => {
+  const plot: Listing = {
+    ...listing,
+    id: "p1",
+    reference: "WEH-CASA-VENTE-TER-0040",
+    type: "Terrain",
+    transaction: "Vente",
+    price: 2500000,
+    surface: null,
+    surfaceConstruite: null,
+    surfaceTerrain: 500,
+    chambres: 2,
+    sallesDeBains: 1,
+    title: null,
+    description: null,
+  };
+  it("gives the land surface and never rooms, in the text and in the structured data", () => {
+    const head = listingHead(plot);
+    expect(head.description).toContain("500 m²");
+    expect(head.description).not.toMatch(/chambre/);
+    expect(head.jsonLd).not.toMatch(/numberOfBedrooms|numberOfBathrooms/);
   });
 });
 

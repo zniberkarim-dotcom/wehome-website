@@ -11,6 +11,8 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { useFavorites } from "@/hooks/useFavorites";
+import { useLandOnline } from "@/hooks/useLandOnline";
+import { buildNavLinks, type NavLink } from "@/lib/navLinks";
 
 /** `theme` — declares what the header sits on, per page.
  *
@@ -55,14 +57,8 @@ export function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
     navigate("/");
   };
 
-  const navLinks: { name: string; href: string; external?: boolean }[] = [
-    { name: t("nav.buy"), href: "/acheter" },
-    { name: t("nav.rent"), href: "/louer" },
-    { name: t("nav.sell"), href: "/publier" },
-    { name: t("nav.estimate"), href: "/estimer" },
-    { name: t("nav.financing"), href: "/financement" },
-    { name: t("nav.agents"), href: "/agents" },
-  ];
+  const hasLand = useLandOnline();
+  const navLinks: NavLink[] = buildNavLinks(t, hasLand);
 
   // Appearance is solid whenever we are scrolled OR the page has no dark hero to sit on.
   // Height still follows scroll alone, so "light" pages keep their existing spacing.

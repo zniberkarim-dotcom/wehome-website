@@ -31,6 +31,8 @@ import { ListingImage } from "@/components/biens/ListingImage";
 import { useLoadedPhotos } from "@/hooks/useLoadedPhotos";
 import { motion } from "framer-motion";
 import { useState, useCallback, useEffect, useMemo } from "react";
+import { isLandType } from "@/lib/land";
+import { LandFactsTable } from "@/components/biens/LandFactsTable";
 import { SuccessAnchor } from "@/components/SuccessAnchor";
 import {
   MapPin,
@@ -514,8 +516,8 @@ export default function BienPage() {
                     <p className="text-sm text-muted-foreground mt-1">{property.priceLabel}</p>
                   )}
 
-                  {/* Quick stats bar — like the screenshot */}
-                  {(() => {
+                  {/* Quick stats bar — like the screenshot. A plot has no rooms: its facts table follows the description. */}
+                  {!isLandType(property.type) && (() => {
                     const hasBeds = property.beds && property.beds > 0;
                     const hasSalons = property.salons && property.salons > 0;
                     const hasBaths = property.baths && property.baths > 0;
@@ -583,6 +585,8 @@ export default function BienPage() {
                     );
                   })()}
                 </div>
+
+                {isLandType(property.type) && <LandFactsTable property={property} />}
 
                 {property.description && (
                   <div>
